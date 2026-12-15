@@ -165,6 +165,7 @@
         <li><a href="#apply">Apply</a></li>
         <li><a href="faq/">FAQ</a></li>
         <li><a href="code-of-conduct/">Code of conduct</a></li>
+        <li><a href="previous-editions/">Previous editions</a></li>
       </ul>
     </nav>
 
@@ -523,40 +524,109 @@
           are a straightforward ride away, and the last two are COSYNE's own venues, handy if you are staying on for the
           conference.
         </p>
-        <ul class="hotels">
-          <li class="hotel">
-            <h3>Hôtel de l'ITHQ</h3>
-            <p class="hotel-area">Plateau / Quartier latin</p>
-            <p>3535 Rue Saint-Denis</p>
-            <p class="hotel-transit">Next to Sherbrooke metro; about 25 minutes to Mila on the orange line.</p>
-            <a
-              href="https://www.google.com/maps/search/?api=1&amp;query=H%C3%B4tel+de+l%27ITHQ+3535+Rue+Saint-Denis+Montr%C3%A9al"
-              >View on map</a
-            >
-          </li>
-          <li class="hotel">
-            <h3>HOTEL10</h3>
-            <p class="hotel-area">Boulevard Saint-Laurent</p>
-            <p>10 Rue Sherbrooke Ouest</p>
-            <p class="hotel-transit">The 55 bus runs straight up Saint-Laurent; about 25 minutes to Mila.</p>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=HOTEL10+10+Rue+Sherbrooke+Ouest+Montr%C3%A9al"
-              >View on map</a
-            >
-          </li>
-          <li class="hotel">
-            <h3>Auberge de La Fontaine</h3>
+        <dl class="stay-summary">
+          <div>
+            <dt>Hotels</dt>
+            <dd data-summary="count">5</dd>
+          </div>
+          <div>
+            <dt>Distance from Mila</dt>
+            <dd data-summary="distance">3.3–5.1 km</dd>
+          </div>
+          <div>
+            <dt>Typical nightly rate</dt>
+            <dd data-summary="price">~CA$130–560</dd>
+          </div>
+        </dl>
+        <!-- Drawn by src/ui/hotelMap.ts from src/lib/hotels.ts; hidden until then, so a page without JS
+             shows only the cards below. -->
+        <div id="hotel-map" class="hotel-map" role="region" aria-label="Map of Mila and the hotels below" hidden></div>
+        <ol class="hotels">
+          <li class="hotel" data-hotel="auberge-de-la-fontaine">
+            <div class="hotel-heading">
+              <span class="hotel-pin" aria-hidden="true">1</span>
+              <h3>Auberge de La Fontaine</h3>
+            </div>
             <p class="hotel-area">Plateau Mont-Royal</p>
-            <p>1301 Rue Rachel Est</p>
+            <p class="hotel-address">1301 Rue Rachel Est</p>
+            <dl class="hotel-stats">
+              <div>
+                <dt>From Mila</dt>
+                <dd data-stat="distance">3.3 km</dd>
+              </div>
+              <div>
+                <dt>Nightly</dt>
+                <dd data-stat="price">~CA$130–290</dd>
+              </div>
+            </dl>
             <p class="hotel-transit">By Parc La Fontaine; about 30 minutes to Mila by bus and metro.</p>
             <a
               href="https://www.google.com/maps/search/?api=1&amp;query=Auberge+de+La+Fontaine+1301+Rue+Rachel+Est+Montr%C3%A9al"
-              >View on map</a
+              >Google Maps</a
             >
           </li>
-          <li class="hotel">
-            <h3>Fairmont The Queen Elizabeth</h3>
+          <li class="hotel" data-hotel="ithq">
+            <div class="hotel-heading">
+              <span class="hotel-pin" aria-hidden="true">2</span>
+              <h3>Hôtel de l'ITHQ</h3>
+            </div>
+            <p class="hotel-area">Plateau / Quartier latin</p>
+            <p class="hotel-address">3535 Rue Saint-Denis</p>
+            <dl class="hotel-stats">
+              <div>
+                <dt>From Mila</dt>
+                <dd data-stat="distance">3.8 km</dd>
+              </div>
+              <div>
+                <dt>Nightly</dt>
+                <dd data-stat="price">~CA$135–270</dd>
+              </div>
+            </dl>
+            <p class="hotel-transit">Next to Sherbrooke metro; about 25 minutes to Mila on the orange line.</p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&amp;query=H%C3%B4tel+de+l%27ITHQ+3535+Rue+Saint-Denis+Montr%C3%A9al"
+              >Google Maps</a
+            >
+          </li>
+          <li class="hotel" data-hotel="hotel10">
+            <div class="hotel-heading">
+              <span class="hotel-pin" aria-hidden="true">3</span>
+              <h3>HOTEL10</h3>
+            </div>
+            <p class="hotel-area">Boulevard Saint-Laurent</p>
+            <p class="hotel-address">10 Rue Sherbrooke Ouest</p>
+            <dl class="hotel-stats">
+              <div>
+                <dt>From Mila</dt>
+                <dd data-stat="distance">4.0 km</dd>
+              </div>
+              <div>
+                <dt>Nightly</dt>
+                <dd data-stat="price">~CA$145–300</dd>
+              </div>
+            </dl>
+            <p class="hotel-transit">The 55 bus runs straight up Saint-Laurent; about 25 minutes to Mila.</p>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=HOTEL10+10+Rue+Sherbrooke+Ouest+Montr%C3%A9al"
+              >Google Maps</a
+            >
+          </li>
+          <li class="hotel" data-hotel="queen-elizabeth">
+            <div class="hotel-heading">
+              <span class="hotel-pin" aria-hidden="true">4</span>
+              <h3>Fairmont The Queen Elizabeth</h3>
+            </div>
             <p class="hotel-area">Downtown · COSYNE main meeting</p>
-            <p>900 Boulevard René-Lévesque Ouest</p>
+            <p class="hotel-address">900 Boulevard René-Lévesque Ouest</p>
+            <dl class="hotel-stats">
+              <div>
+                <dt>From Mila</dt>
+                <dd data-stat="distance">4.9 km</dd>
+              </div>
+              <div>
+                <dt>Nightly</dt>
+                <dd data-stat="price">~CA$290–500</dd>
+              </div>
+            </dl>
             <p class="hotel-transit">
               About 40 minutes to Mila by transit. COSYNE's
               <a href="https://www.cosyne.org/venues/montreal-fairmont-qe">group rate</a> is bookable until February 17,
@@ -564,21 +634,38 @@
             </p>
             <a
               href="https://www.google.com/maps/search/?api=1&amp;query=Fairmont+The+Queen+Elizabeth+900+Boulevard+Ren%C3%A9-L%C3%A9vesque+Ouest+Montr%C3%A9al"
-              >View on map</a
+              >Google Maps</a
             >
           </li>
-          <li class="hotel">
-            <h3>Le Westin Montréal</h3>
+          <li class="hotel" data-hotel="westin">
+            <div class="hotel-heading">
+              <span class="hotel-pin" aria-hidden="true">5</span>
+              <h3>Le Westin Montréal</h3>
+            </div>
             <p class="hotel-area">Old Montréal · COSYNE workshops</p>
-            <p>270 Rue Saint-Antoine Ouest</p>
+            <p class="hotel-address">270 Rue Saint-Antoine Ouest</p>
+            <dl class="hotel-stats">
+              <div>
+                <dt>From Mila</dt>
+                <dd data-stat="distance">5.1 km</dd>
+              </div>
+              <div>
+                <dt>Nightly</dt>
+                <dd data-stat="price">~CA$225–560</dd>
+              </div>
+            </dl>
             <p class="hotel-transit">About 40 minutes to Mila by transit, via Place-d'Armes metro.</p>
             <a
               href="https://www.google.com/maps/search/?api=1&amp;query=Le+Westin+Montr%C3%A9al+270+Rue+Saint-Antoine+Ouest"
-              >View on map</a
+              >Google Maps</a
             >
           </li>
-        </ul>
-        <p class="note">Listed for convenience only: we have no arrangement with these hotels.</p>
+        </ol>
+        <p class="note">
+          Distances are in a straight line from Mila. Rates are typical nightly prices before taxes, as booking sites
+          quoted them in December 2026; check current rates for your dates. Listed for convenience only: we have no
+          arrangement with these hotels.
+        </p>
       </section>
 
       <section class="card apply" id="apply" aria-labelledby="apply-title">
@@ -616,10 +703,8 @@
           </li>
         </ul>
         <p class="note">
-          Previous editions:
-          <a href="https://pre-cosyne-brainhack.github.io/hackathon2024/">2024, Lisbon</a> ·
-          <a href="https://pre-cosyne-brainhack.github.io/hackathon2025/">2025, Montréal</a> ·
-          <a href="https://pre-cosyne-brainhack.github.io/hackathon2026/">2026, Lisbon</a>
+          Joining us for the first time? See how the <a href="previous-editions/">previous editions</a> in Lisbon and
+          Montréal went.
         </p>
       </section>
     </main>

@@ -40,18 +40,29 @@
   --cta: #4f46e5;
   --cta-hover: #4338ca;
   --cta-text: #ffffff;
+
+  /* Map tiles are drawn light; the dark theme dims and inverts them rather than glaring. */
+  --map-filter: none;
+  --map-pin-hotel: #1c2333;
+  --map-pin-text: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --track-b: #fb923c;
     --track-b-soft: #3a2417;
+    --map-filter: invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(0.9);
+    --map-pin-hotel: #e8eaf2;
+    --map-pin-text: #12141c;
   }
 }
 
 :root[data-theme="dark"] {
   --track-b: #fb923c;
   --track-b-soft: #3a2417;
+  --map-filter: invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(0.9);
+  --map-pin-hotel: #e8eaf2;
+  --map-pin-text: #12141c;
 }
 
 html {
@@ -772,6 +783,7 @@ main {
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--bg);
+  filter: var(--map-filter);
 }
 .venue-notes li {
   margin-bottom: 0.5rem;
@@ -784,6 +796,96 @@ main {
   .venue-map {
     min-height: 18rem;
   }
+}
+
+.stay-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+.stay-summary div {
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: var(--accent-soft);
+}
+.stay-summary dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.stay-summary dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.hotel-map {
+  height: 26rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  /* Leaflet's panes stack up to z-index 1000; isolating the map keeps them under the sticky
+     navigation. */
+  isolation: isolate;
+  z-index: 0;
+}
+.hotel-map .leaflet-tile-pane {
+  filter: var(--map-filter);
+}
+.hotel-map .leaflet-control-attribution {
+  font-size: 0.7rem;
+}
+
+/* Scoped under .hotel-map so these outrank Leaflet's own rules, whichever stylesheet loads last. */
+.hotel-map .map-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--card);
+  border-radius: 50%;
+  box-shadow: 0 2px 6px var(--shadow);
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.hotel-map .map-pin-hotel {
+  background: var(--map-pin-hotel);
+  color: var(--map-pin-text);
+}
+.hotel-map .map-pin-venue {
+  background: var(--cta);
+  color: var(--cta-text);
+}
+.hotel-map .map-pin:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Leaflet's tooltips, in the page's own colors and type. */
+.hotel-map .leaflet-tooltip {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 4px 14px var(--shadow);
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+.hotel-map .leaflet-tooltip-top::before {
+  border-top-color: var(--card);
+}
+.hotel-map .leaflet-tooltip div {
+  display: flex;
+  flex-direction: column;
+}
+.hotel-map .leaflet-tooltip span {
+  color: var(--muted);
 }
 
 .hotels {
@@ -801,19 +903,72 @@ main {
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--bg);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.hotel.is-highlighted {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.hotel-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+.hotel-pin {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--map-pin-hotel);
+  color: var(--map-pin-text);
+  font-size: 0.8rem;
+  font-weight: 800;
 }
 .hotel h3 {
-  margin: 0;
+  margin: 0.05rem 0 0;
   font-size: 1.05rem;
 }
 .hotel p {
   margin: 0 0 0.35rem;
 }
 .hotel .hotel-area {
-  margin-bottom: 0.5rem;
+  margin: 0.35rem 0 0.5rem;
   color: var(--accent);
   font-size: 0.8rem;
   font-weight: 700;
+}
+.hotel-stats {
+  margin: 0.35rem 0 0.6rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  background: var(--card);
+}
+.hotel-stats div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.15rem 0;
+}
+.hotel-stats dt {
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hotel-stats dd {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .hotel .hotel-transit {
   color: var(--muted);
@@ -824,6 +979,15 @@ main {
   padding-top: 0.35rem;
   font-size: 0.9rem;
   font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .stay-summary {
+    grid-template-columns: 1fr;
+  }
+  .hotel-map {
+    height: 20rem;
+  }
 }
 
 /* ------------------------------------------------------------------------------------------ */
@@ -894,6 +1058,78 @@ details > p {
   margin-bottom: 0.5rem;
 }
 
+.editions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.edition {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1.5rem;
+}
+.edition-year {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.edition-number {
+  color: var(--accent);
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.edition-city {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.edition .edition-when {
+  font-weight: 700;
+}
+.edition-facts {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.edition-facts dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.edition-facts dd {
+  margin: 0.1rem 0 0;
+}
+.edition-link {
+  font-weight: 600;
+}
+.past-projects ul {
+  columns: 2 18rem;
+  column-gap: 2rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.past-projects li {
+  margin-bottom: 0.4rem;
+  break-inside: avoid;
+}
+@media (max-width: 640px) {
+  .edition {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .edition-year {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+}
+
 /* ------------------------------------------------------------------------------------------ */
 /* Hosts and footer */
 /* ------------------------------------------------------------------------------------------ */
@@ -942,7 +1178,8 @@ details > p {
   html {
     scroll-behavior: auto;
   }
-  .cta {
+  .cta,
+  .hotel {
     transition: none;
   }
 }

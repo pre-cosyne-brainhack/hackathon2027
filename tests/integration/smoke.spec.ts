@@ -28,9 +28,32 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
     await expect(map).toHaveAttribute("title", /Mila/);
   });
 
+  test("pins the hotels on a map, revealing each one's distance and price on hover", async ({ page }) => {
+    // The tiles are OpenStreetMap's; the pins and tooltips are the page's own, so the test needs none.
+    await page.route("https://tile.openstreetmap.org/**", (route) => route.abort());
+    // Without smooth scrolling, the page has stopped moving under the pointer before it hovers a pin.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/#stay");
+    const map = page.locator("#hotel-map");
+    await expect(map).toBeVisible();
+    await expect(map.locator(".map-pin")).toHaveCount(6);
+    await expect(map.locator(".leaflet-tooltip")).toHaveText(/Mila/);
+
+    await map.locator(".map-pin-hotel").first().hover();
+    await expect(map.locator(".leaflet-tooltip").last()).toHaveText(
+      /1\. Auberge de La Fontaine.*3\.3 km from Mila · ~CA\$130–290 per night/,
+    );
+    await expect(page.locator('[data-hotel="auberge-de-la-fontaine"]')).toHaveClass(/is-highlighted/);
+
+    await page.locator('[data-hotel="westin"]').hover();
+    await expect(map.locator(".leaflet-tooltip").last()).toHaveText(/5\. Le Westin Montréal/);
+    await expect(page.locator('[data-hotel="auberge-de-la-fontaine"]')).not.toHaveClass(/is-highlighted/);
+  });
+
   for (const { path, title } of [
     { path: "faq/", title: "Frequently asked questions" },
     { path: "code-of-conduct/", title: "Code of conduct" },
+    { path: "previous-editions/", title: "Previous editions" },
   ]) {
     test(`links to the ${path} page, which links back home`, async ({ page }) => {
       await page.goto("/");
@@ -100,11 +123,15 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
     expect(label).toBe('"Track B"');
   });
 
-  for (const path of ["/", "/faq/", "/code-of-conduct/"]) {
+  for (const path of ["/", "/faq/", "/code-of-conduct/", "/previous-editions/"]) {
     for (const viewport of VIEWPORTS) {
       test(`fits ${path} without sideways scrolling at ${viewport.name}`, async ({ page }) => {
         await page.setViewportSize({ width: viewport.width, height: viewport.height });
         await page.goto(path);
+        // The hotel map's tiles reach past its edges, where the map clips them, but the shared check
+        // measures every element whether clipped or not; it still checks that the page itself never
+        // scrolls sideways.
+        await page.addStyleTag({ content: ".leaflet-tile-pane { display: none; }" });
         await expectNoHorizontalOverflow(page);
       });
     }

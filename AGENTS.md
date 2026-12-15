@@ -2,20 +2,21 @@
 
 ## What this repository is
 
-The website of the Pre-COSYNE Brainhack 2027: a home page plus FAQ and code-of-conduct pages, all static, served from GitHub Pages at `pre-cosyne-brainhack.github.io/hackathon2027/`.
+The website of the Pre-COSYNE Brainhack 2027: a home page plus FAQ, code-of-conduct and previous-editions pages, all static, served from GitHub Pages at `pre-cosyne-brainhack.github.io/hackathon2027/`.
 It is built the way the [BBQS web-app template](https://github.com/brain-bbqs/bbqs-web-app-template) builds its apps (Vite and strict TypeScript, the shared `@brain-bbqs/*` packages, Vitest and Playwright), so the conventions below are that template's, minus what a single advertising page has no use for (the footer's version stamp, What's New modal and issue links, Storybook, Chromatic, Codecov, the setup skill).
 
-| Where                                          | What it is                                                                                                                      |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `index.html`                                   | The home page: hero, about and the two tracks, schedule, venue and map, hotels, apply and hosts. It reads fine with no JS.      |
-| `faq/index.html`, `code-of-conduct/index.html` | The other two pages, sharing the home page's header, navigation and footer (copied into each page: keep them in step).          |
-| `src/style.css`                                | The shared tokens, shell and controls from `@brain-bbqs/ui`, then this site's own rules.                                        |
-| `src/main.ts`, `src/page.ts`                   | The entry points: the home page's (the shared shell, then the application state) and the other pages' (the shared shell alone). |
-| `src/lib/applications.ts`                      | `APPLICATION_URL`: null until applications open. Setting it is the one change that opens applications everywhere on the page.   |
-| `src/lib/testInjection.ts`                     | The `?test&...` live test injections (see `docs/development.md`).                                                               |
-| `src/ui/`                                      | The typed id lookups (`elements.ts`), the shared shell (`shell.ts`, the theme toggle) and the DOM work for the apply buttons.   |
-| `src/assets/logo.svg`                          | A placeholder mark until the event logo is provided; replace the file (or point the pages' references at the new one).          |
-| `public/`                                      | Files served as-is: the Montréal skyline photo, used by the hero and as the social-preview image.                               |
+| Where                                            | What it is                                                                                                                                                                            |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.html`                                     | The home page: hero, about and the two tracks, schedule, venue and its map, hotels and their map, apply and hosts. It reads fine with no JS (the hotel map is the one part it lacks). |
+| `faq/`, `code-of-conduct/`, `previous-editions/` | The other pages (each an `index.html`), sharing the home page's header, navigation and footer (copied into each page: keep them in step).                                             |
+| `src/style.css`                                  | The shared tokens, shell and controls from `@brain-bbqs/ui`, then this site's own rules.                                                                                              |
+| `src/main.ts`, `src/page.ts`                     | The entry points: the home page's (the shared shell, then the application state) and the other pages' (the shared shell alone).                                                       |
+| `src/lib/applications.ts`                        | `APPLICATION_URL`: null until applications open. Setting it is the one change that opens applications everywhere on the page.                                                         |
+| `src/lib/hotels.ts`, `src/lib/geo.ts`            | The suggested hotels (coordinates, nightly rates) and the venue, which the hotel map is drawn from and the hotel cards are tested against, and the distance math.                     |
+| `src/lib/testInjection.ts`                       | The `?test&...` live test injections (see `docs/development.md`).                                                                                                                     |
+| `src/ui/`                                        | The typed id lookups (`elements.ts`), the shared shell (`shell.ts`, the theme toggle), the apply buttons (`apply.ts`) and the hotel map (`hotelMap.ts`).                              |
+| `src/assets/logo.svg`                            | A placeholder mark until the event logo is provided; replace the file (or point the pages' references at the new one).                                                                |
+| `public/`                                        | Files served as-is: the Montréal skyline photo, used by the hero and as the social-preview image.                                                                                     |
 
 ## Check the shared components first
 
@@ -28,7 +29,9 @@ If a package already provides it, use it, passing this page's identity (storage 
 - Event facts (dates, times, venue, links) live in the pages' HTML. When one changes, search every page for it: the dates, for one, appear in the hero, the About facts, the schedule, the FAQ and the `<meta>` descriptions.
 - A new page goes in its own folder (`name/index.html`), in the `PAGES` list in `configs/vite.config.ts`, in every page's navigation, and in the id-contract and integration tests.
 - The schedule is tentative until the organizers say otherwise, and says so on the page.
-- Every hotel or venue claim should be checkable: name, street address and a map link, with no prices or availability that go stale.
+- Every hotel or venue claim should be checkable: name, street address and a map link.
+  A hotel lives in `src/lib/hotels.ts` and as a card in `index.html`, and `tests/unit/hotels.test.ts` fails until the two agree (distances are computed from the coordinates; the summary above the map from all of them).
+  Nightly rates are approximate ranges, dated in the note under the cards: refresh them, and that date, when they go stale.
 - Keep the page's spelling in American English, as in the previous editions' sites.
 
 ## Development guidelines
@@ -62,7 +65,7 @@ If a package already provides it, use it, passing this page's identity (storage 
 - TypeScript strict throughout; no `any`.
   The type-aware ESLint rules `configs/eslint.config.js` takes from `@brain-bbqs/config/eslint` are the floor, not a suggestion, and the pre-commit `eslint` hook runs them with `--fix`.
 - Dynamic strings reach the DOM through `.textContent`, never by concatenation into `innerHTML`.
-- No third-party `<script>` tags, CDN includes or embeds in the pages, with one exception: the OpenStreetMap map of the venue, a script-free `<iframe>` loaded lazily with no referrer.
+- No third-party `<script>` tags, CDN includes or embeds in the pages, with two exceptions, both OpenStreetMap: the venue map, a script-free `<iframe>` loaded lazily with no referrer, and the map tiles under the hotel map, which Leaflet (bundled from npm, the site's one runtime dependency besides `@brain-bbqs/ui`) draws.
   Only the site's own bundled modules load at runtime, and other outside services are reached by plain links.
   Keep runtime dependencies minimal and each one justified.
 - Controls and icons are drawn as inline SVG stroked with `currentColor` rather than emoji: Windows renders emoji in color presentation, while a stroked path stays monochrome and follows the theme.

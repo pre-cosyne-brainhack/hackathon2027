@@ -23,6 +23,7 @@
     "@brain-bbqs/test-utils": "^0.3.0",
     "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.48.0",
+    "@types/leaflet": "^1.9.23",
     "@types/node": "^22.9.0",
     "@vitest/coverage-v8": "^5.0.0",
     "eslint": "^9.39.5",
@@ -34,6 +35,7 @@
     "vitest": "^5.0.0"
   },
   "dependencies": {
-    "@brain-bbqs/ui": "^0.4.0"
+    "@brain-bbqs/ui": "^0.4.0",
+    "leaflet": "^1.9.4"
   }
 }
