@@ -45,3 +45,12 @@ On every push, the Chromatic (Playwright) workflow builds those archives into a 
 A fork's pull request, or a branch Dependabot pushed, has no access to that secret, so the Chromatic publish workflow uploads its build instead, from the default branch.
 
 Read the template's [`visual-snapshots` guidance](https://github.com/brain-bbqs/bbqs-web-app-template/blob/main/.claude/skills/visual-snapshots/SKILL.md) before adding a snapshot or reading a diff that no change explains.
+
+## The daily check of the live site
+
+Every day at 13:23 UTC, the Production check workflow runs `tests/production/` against https://pre-cosyne-brainhack.github.io/hackathon2027/: each page answers and loads with no script, console or request errors and no broken images, the hotel map draws its tiles, the venue map's embed loads, and every outside link still answers (a host that refuses automated visitors, with 401, 403, 429 or 999, is given the benefit of the doubt).
+A failure that survives two retries opens an issue labeled `production-check` and assigned to the maintainer (the `PRODUCTION_CHECK_ASSIGNEE` repository variable, or CodyCBakerPhD when it is unset), or comments on the one already open; GitHub emails the assignee either way.
+The first passing run closes it.
+
+Scheduled runs only check the site once `main` is the default branch, since that is what is deployed; run it by hand from the Actions tab at any time.
+Locally, `npm run test:production` does the same, and `PRODUCTION_URL=http://localhost:4173/ npm run test:production` points it at `npm run preview` instead.

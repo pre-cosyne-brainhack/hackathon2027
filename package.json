@@ -14,6 +14,7 @@
     "test:coverage": "vitest run --coverage --config configs/vitest.config.ts",
     "test:integration": "playwright test --config configs/playwright.config.ts",
     "test:chromatic": "playwright test --config configs/playwright.chromatic.config.ts",
+    "test:production": "playwright test --config configs/playwright.production.config.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint --config configs/eslint.config.js .",
     "format": "prettier --config configs/prettier.config.js --write .",

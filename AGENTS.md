@@ -79,7 +79,7 @@ If a package already provides it, use it, passing this page's identity (storage 
 
 ## Tests
 
-- Unit tests live in `tests/unit/` (Vitest, node by default; a suite that needs a DOM starts with `// @vitest-environment jsdom`), integration tests in `tests/integration/` (Playwright against the built page), and the Chromatic snapshots in `tests/chromatic/` (see `docs/development.md`).
+- Unit tests live in `tests/unit/` (Vitest, node by default; a suite that needs a DOM starts with `// @vitest-environment jsdom`), integration tests in `tests/integration/` (Playwright against the built page), the Chromatic snapshots in `tests/chromatic/`, and the daily check of the live site in `tests/production/` (see `docs/development.md` for both).
 - A snapshot must come out the same on every run: capture the home page through `?test&static_maps`, pin the theme with `seedTheme`, and register each state with `forEachViewport`.
 - Every module under `src/lib/` has a unit test.
   DOM modules under `src/ui/` are tested in jsdom against hand-built elements.
