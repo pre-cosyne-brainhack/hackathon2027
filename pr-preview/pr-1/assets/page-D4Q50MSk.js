@@ -1,0 +1,1 @@
+import{t as e}from"./shell-BI1lIPuT.js";e();
