@@ -14,4 +14,20 @@ describe("page.ts boot", () => {
     expect(document.documentElement.dataset.theme).toBe("dark");
     expect(localStorage.getItem(THEME_KEY)).toBe("dark");
   });
+
+  it("prints in the light theme, then puts the visitor's theme back", () => {
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    window.dispatchEvent(new Event("beforeprint"));
+    expect(document.documentElement.dataset.theme).toBe("light");
+    window.dispatchEvent(new Event("afterprint"));
+    expect(document.documentElement.dataset.theme).toBe("dark");
+  });
+
+  it("leaves no theme set after printing when none was set before", () => {
+    document.documentElement.removeAttribute("data-theme");
+    window.dispatchEvent(new Event("beforeprint"));
+    expect(document.documentElement.dataset.theme).toBe("light");
+    window.dispatchEvent(new Event("afterprint"));
+    expect(document.documentElement.hasAttribute("data-theme")).toBe(false);
+  });
 });

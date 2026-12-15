@@ -576,6 +576,32 @@ main {
 /* Schedule */
 /* ------------------------------------------------------------------------------------------ */
 
+.schedule-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+}
+.schedule-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.schedule-action:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.schedule-action.track-a svg {
+  color: var(--track-a);
+}
+.schedule-action.track-b svg {
+  color: var(--track-b);
+}
+
 .schedule-legend {
   display: flex;
   flex-wrap: wrap;
@@ -1294,6 +1320,73 @@ details > p {
 }
 .cohost-logo-con {
   height: 3.5rem;
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Print */
+/* ------------------------------------------------------------------------------------------ */
+
+/* The page prints in the light theme (src/ui/shell.ts sets it while printing), without what only
+   works on screen. The hero's colors are pointed at the page's, since its photo does not print. */
+@media print {
+  .page-nav,
+  .hero-photo,
+  .header-actions,
+  .hero-actions,
+  .schedule-actions,
+  .hotel-map,
+  .map-legend,
+  .venue-map,
+  .cohosts {
+    display: none !important;
+  }
+  .hero {
+    --hero-text: var(--text);
+    --hero-muted: var(--muted);
+    --hero-glass: transparent;
+    --hero-glass-border: var(--border);
+    background: none;
+  }
+  .hero::before {
+    display: none;
+  }
+  .hero-inner {
+    padding-bottom: 1rem;
+  }
+  .card {
+    box-shadow: none;
+  }
+  .schedule tr,
+  .hotel,
+  .track {
+    break-inside: avoid;
+  }
+  .schedule td,
+  .legend::before,
+  .hotel-pin,
+  .stamped-letter {
+    print-color-adjust: exact;
+  }
+
+  /* "Print or save as PDF" from the schedule: the event's name, dates and place, then the schedule. */
+  .print-schedule .site-header,
+  .print-schedule .hero-tagline,
+  .print-schedule main > :not(#schedule),
+  .print-schedule .site-footer {
+    display: none !important;
+  }
+  .print-schedule .hero h1 {
+    margin-top: 0;
+    font-size: 1.8rem;
+  }
+  .print-schedule .hero-facts {
+    margin-top: 0.75rem;
+  }
+  .print-schedule #schedule {
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -25,6 +25,10 @@ describe("main.ts boot", () => {
     expect(el("hotel-map").querySelectorAll(".leaflet-tile-pane .leaflet-layer")).toHaveLength(1);
   });
 
+  it("shows the schedule's print and calendar buttons", () => {
+    expect(el("schedule-actions").hidden).toBe(false);
+  });
+
   it("says applications are not open yet", () => {
     expect(el("apply-status").textContent).toBe(CLOSED_STATE.status);
   });

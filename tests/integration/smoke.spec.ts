@@ -52,6 +52,46 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
     await expect(page.locator('[data-hotel="laurence"]')).not.toHaveClass(/is-highlighted/);
   });
 
+  for (const track of ["a", "b"] as const) {
+    test(`downloads Track ${track.toUpperCase()}'s schedule as a calendar file`, async ({ page }) => {
+      await page.goto("/#schedule");
+      const [download] = await Promise.all([
+        page.waitForEvent("download"),
+        page.locator(`#schedule-calendar-${track}`).click(),
+      ]);
+      expect(download.suggestedFilename()).toBe(`pre-cosyne-brainhack-2027-track-${track}.ics`);
+      const stream = await download.createReadStream();
+      const chunks: Buffer[] = [];
+      for await (const chunk of stream) chunks.push(chunk as Buffer);
+      const calendar = Buffer.concat(chunks).toString("utf-8");
+      expect(calendar.startsWith("BEGIN:VCALENDAR\r\n")).toBe(true);
+      expect(calendar).toContain("DTSTART;TZID=America/Toronto:20270309T083000");
+      const events = calendar.split("BEGIN:VEVENT").length - 1;
+      const rows = await page.locator(`#schedule td[colspan], #schedule td.track-${track}`).count();
+      expect(events).toBe(rows);
+    });
+  }
+
+  test("prints the schedule alone from its print button", async ({ page }) => {
+    await page.goto("/#schedule");
+    // The dialog itself is the browser's; what the button controls is what the print stylesheet keeps.
+    await page.evaluate(() => {
+      window.print = () => undefined;
+    });
+    await page.locator("#schedule-print").click();
+    await expect(page.locator("html")).toHaveClass(/print-schedule/);
+    await page.emulateMedia({ media: "print" });
+    await expect(page.locator("#schedule table").first()).toBeVisible();
+    await expect(page.locator(".hero h1")).toBeVisible();
+    for (const hidden of ["#about", "#venue", "#stay", ".page-nav", ".site-footer", "#schedule-actions"]) {
+      await expect(page.locator(hidden).first()).toBeHidden();
+    }
+
+    await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+    await expect(page.locator("html")).not.toHaveClass(/print-schedule/);
+    await expect(page.locator("#about")).toBeVisible();
+  });
+
   for (const { path, title } of [
     { path: "faq/", title: "Frequently asked questions" },
     { path: "code-of-conduct/", title: "Code of conduct" },

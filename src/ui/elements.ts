@@ -10,9 +10,17 @@ export function getShell() {
   };
 }
 
-/** What only the home page carries: the application calls to action and the two maps. */
+/** What only the home page carries: the application calls to action, the schedule's buttons and the
+ * two maps. */
 export function getElements() {
   return {
+    schedule: required<HTMLElement>("schedule"),
+    scheduleActions: required<HTMLDivElement>("schedule-actions"),
+    schedulePrint: required<HTMLButtonElement>("schedule-print"),
+    scheduleCalendars: [
+      required<HTMLButtonElement>("schedule-calendar-a"),
+      required<HTMLButtonElement>("schedule-calendar-b"),
+    ],
     applyLinks: [required<HTMLAnchorElement>("hero-apply"), required<HTMLAnchorElement>("apply-cta")],
     applyStatus: required<HTMLParagraphElement>("apply-status"),
     venueMap: required<HTMLIFrameElement>("venue-map"),
