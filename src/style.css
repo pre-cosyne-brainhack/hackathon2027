@@ -1,13 +1,12 @@
-/* The theme tokens, page defaults, header grid, theme toggle, footer links, cards and the
-   "What's New" modal come from @brain-bbqs/ui, as in every app built from the BBQS web-app
-   template. Everything below the imports is this page's own: the hero, the section navigation, the
-   two tracks, the schedule, the venue and hotels, and the FAQ.
+/* The theme tokens, page defaults, header grid, theme toggle and cards come from @brain-bbqs/ui,
+   as in every app built from the BBQS web-app template. Everything below the imports is this page's
+   own: the hero, the section navigation, the two tracks, the schedule, the venue and hotels, the
+   FAQ and the footer.
    CSS allows @import only at the top, so every rule below follows the shared ones. */
 @import "@brain-bbqs/ui/styles/tokens.css";
 @import "@brain-bbqs/ui/styles/base.css";
 @import "@brain-bbqs/ui/styles/shell.css";
 @import "@brain-bbqs/ui/styles/controls.css";
-@import "@brain-bbqs/ui/styles/whats-new.css";
 
 /* ------------------------------------------------------------------------------------------ */
 /* Tokens and knobs */
@@ -871,41 +870,17 @@ details > h3 {
   text-transform: uppercase;
 }
 
-/* A long scrolling page rather than an app screen, so the shared footer bar sits in the flow under
-   the content at every width instead of pinned to the viewport's corners. */
-.page-footer-bar {
-  position: static;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: flex-start;
+.site-footer {
   max-width: var(--page-max-width);
   margin: 0 auto;
   padding: 1.5rem 1rem 2rem;
   border-top: 1px solid var(--border);
-}
-.footer-left {
-  align-items: flex-start;
-}
-.footer-meta {
-  max-width: 26rem;
   color: var(--muted);
   font-size: 0.85rem;
-  text-align: right;
+  text-align: center;
 }
-.footer-meta p {
+.site-footer p {
   margin: 0 0 0.35rem;
-}
-@media (max-width: 640px) {
-  .page-footer-bar {
-    flex-direction: column;
-    align-items: center;
-  }
-  .footer-left {
-    align-items: center;
-  }
-  .footer-meta {
-    text-align: center;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

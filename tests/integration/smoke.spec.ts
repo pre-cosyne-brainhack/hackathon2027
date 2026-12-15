@@ -3,14 +3,13 @@ import { VIEWPORTS, expectNoHorizontalOverflow, seedTheme } from "@brain-bbqs/te
 import { THEME_KEY } from "../../src/lib/settings";
 
 test.describe("Pre-COSYNE Brainhack 2027 page", () => {
-  test("renders the event, its version stamp, and every section the navigation links to", async ({ page }) => {
+  test("renders the event and every section the navigation links to", async ({ page }) => {
     await page.goto("/");
     await expect(page).toHaveTitle("Pre-COSYNE Brainhack 2027");
     await expect(page.locator("h1")).toHaveText("Pre-COSYNE Brainhack 2027");
     await expect(page.locator(".hero-facts")).toContainText("March 9–10, 2027");
     await expect(page.locator(".header-logo")).toBeVisible();
     await expect(page.locator(".hero-photo")).toHaveJSProperty("complete", true);
-    await expect(page.locator("#version-indicator")).toHaveText(/^v\d+\.\d+\.\d+$/);
 
     const targets = await page
       .locator(".page-nav a")
@@ -88,21 +87,5 @@ test.describe("Pre-COSYNE Brainhack 2027 page", () => {
     await seedTheme(page, "dark", { storageKey: THEME_KEY });
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  });
-
-  test("opens What's New from the footer and from the #changelog fragment", async ({ page }) => {
-    await page.goto("/");
-    const modal = page.locator("#whats-new-modal");
-    await page.locator("#whats-new-button").click();
-    await expect(modal).toBeVisible();
-    await expect(modal.locator(".changelog-version").first()).toBeVisible();
-    await expect(page).toHaveURL(/#changelog$/);
-
-    await page.locator("#whats-new-close").click();
-    await expect(modal).toBeHidden();
-    await expect(page).not.toHaveURL(/#changelog/);
-
-    await page.goto("/#changelog");
-    await expect(modal).toBeVisible();
   });
 });

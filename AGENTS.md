@@ -3,13 +3,13 @@
 ## What this repository is
 
 The website of the Pre-COSYNE Brainhack 2027: one static page, served from GitHub Pages at `pre-cosyne-brainhack.github.io/hackathon2027/`.
-It is built the way the [BBQS web-app template](https://github.com/brain-bbqs/bbqs-web-app-template) builds its apps (Vite and strict TypeScript, the shared `@brain-bbqs/*` packages, Vitest and Playwright, a version stamp and a What's New modal fed by `CHANGELOG.md`), so the conventions below are that template's, minus what a single advertising page has no use for (Storybook, Chromatic, Codecov, the setup skill).
+It is built the way the [BBQS web-app template](https://github.com/brain-bbqs/bbqs-web-app-template) builds its apps (Vite and strict TypeScript, the shared `@brain-bbqs/*` packages, Vitest and Playwright), so the conventions below are that template's, minus what a single advertising page has no use for (the footer's version stamp, What's New modal and issue links, Storybook, Chromatic, Codecov, the setup skill).
 
 | Where                      | What it is                                                                                                                                 |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | `index.html`               | All of the page's content: hero, tracks, schedule, venue, hotels, apply, FAQ, code of conduct, hosts and footer. It reads fine with no JS. |
 | `src/style.css`            | The shared tokens, shell and controls from `@brain-bbqs/ui`, then this page's own rules.                                                   |
-| `src/main.ts`              | The wiring: the shell's three shared behaviors (version stamp, What's New, theme toggle), then the application state.                      |
+| `src/main.ts`              | The wiring: the theme toggle, then the application state.                                                                                  |
 | `src/lib/applications.ts`  | `APPLICATION_URL`: null until applications open. Setting it is the one change that opens applications everywhere on the page.              |
 | `src/lib/testInjection.ts` | The `?test&...` live test injections (see `docs/README.md`).                                                                               |
 | `src/ui/`                  | The typed id lookups (`elements.ts`) and the DOM work for the apply buttons.                                                               |
@@ -42,7 +42,7 @@ If a package already provides it, use it, passing this page's identity (storage 
   Not why, not how, which belong in the code comments and the PR.
   Prefer a single entry per PR; follow-up commits on the same PR should usually revise that entry rather than add another.
 - Never mention `?test` live test injections (or any other debug-only URL override) in `CHANGELOG.md` entries.
-  The changelog is visitor-facing (it feeds the "What's New" modal); those are developer tooling documented in `docs/README.md` instead.
+  The changelog describes the page for its readers; those are developer tooling documented in `docs/README.md` instead.
 - PR titles should be human-readable and in the past tense; they should NOT use conventional commit style.
 - Keep PR descriptions as short and concise as possible: the fewest words that describe the change accurately.
   No walking the diff file by file, no restating what the code already says, no background the reviewer does not need to review it.

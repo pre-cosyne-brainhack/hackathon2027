@@ -4,10 +4,10 @@
 // the section ids are by the navigation's links).
 import { expectIdContract, readIndexHtml } from "@brain-bbqs/test-utils/vitest";
 import { describe, it } from "vitest";
-import { getElements, getShell } from "../../src/ui/elements";
+import { getElements } from "../../src/ui/elements";
 
 describe("element lookups", () => {
   it("index.html and the element lookups agree", () => {
-    expectIdContract({ html: readIndexHtml(), lookups: [getShell, getElements] });
+    expectIdContract({ html: readIndexHtml(), lookups: [getElements] });
   });
 });
