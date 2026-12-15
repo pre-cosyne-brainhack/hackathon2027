@@ -12,5 +12,3 @@ This repository is the source for the website of the [Pre-COSYNE Brainhack 2027]
 Join us for two days of open hacking and hands-on torch_brain training at Mila, Montréal, on March 9–10, 2027, right before COSYNE!
 
 To work on the site, see [`docs/development.md`](docs/development.md).
-
-The Montréal skyline photo is by Arild Vågen, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons.
