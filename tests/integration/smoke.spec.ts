@@ -1,0 +1,108 @@
+import { test, expect } from "@playwright/test";
+import { VIEWPORTS, expectNoHorizontalOverflow, seedTheme } from "@brain-bbqs/test-utils/playwright";
+import { THEME_KEY } from "../../src/lib/settings";
+
+test.describe("Pre-COSYNE Brainhack 2027 page", () => {
+  test("renders the event, its version stamp, and every section the navigation links to", async ({ page }) => {
+    await page.goto("/");
+    await expect(page).toHaveTitle("Pre-COSYNE Brainhack 2027");
+    await expect(page.locator("h1")).toHaveText("Pre-COSYNE Brainhack 2027");
+    await expect(page.locator(".hero-facts")).toContainText("March 9–10, 2027");
+    await expect(page.locator(".header-logo")).toBeVisible();
+    await expect(page.locator(".hero-photo")).toHaveJSProperty("complete", true);
+    await expect(page.locator("#version-indicator")).toHaveText(/^v\d+\.\d+\.\d+$/);
+
+    const targets = await page
+      .locator(".page-nav a")
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+    expect(targets.length).toBeGreaterThan(0);
+    for (const target of targets) {
+      await expect(page.locator(target ?? "")).toBeVisible();
+    }
+  });
+
+  test("keeps the navigation in view and lands sections below it", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto("/");
+    await page.locator('.page-nav a[href="#venue"]').click();
+    await expect(page).toHaveURL(/#venue$/);
+    await expect(async () => {
+      const nav = await page.locator(".page-nav").boundingBox();
+      const heading = await page.locator("#venue-title").boundingBox();
+      expect(nav?.y).toBe(0);
+      expect(heading && nav ? heading.y >= nav.y + nav.height : false).toBe(true);
+    }).toPass();
+  });
+
+  test("shows applications as opening soon, with nothing to follow", async ({ page }) => {
+    await page.goto("/");
+    for (const id of ["#hero-apply", "#apply-cta"]) {
+      await expect(page.locator(id)).toHaveText("Applications open soon");
+      await expect(page.locator(id)).not.toHaveAttribute("href");
+      await expect(page.locator(id)).toHaveAttribute("aria-disabled", "true");
+    }
+  });
+
+  test("previews the open state from the ?test&applications_open injection", async ({ page }) => {
+    await page.goto("/?test&applications_open");
+    for (const id of ["#hero-apply", "#apply-cta"]) {
+      await expect(page.locator(id)).toHaveText("Apply now");
+      await expect(page.locator(id)).toHaveAttribute("href", /test-injection/);
+    }
+    await expect(page.locator("#apply-status")).toContainText("open");
+  });
+
+  test("boots for real when ?test names nothing to fake", async ({ page }) => {
+    await page.goto("/?test");
+    await expect(page.locator("#hero-apply")).toHaveText("Applications open soon");
+  });
+
+  test("stacks the schedule's tracks on a phone, naming each one", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/#schedule");
+    const firstTrackB = page.locator("td.track-b").first();
+    await expect(firstTrackB).toBeVisible();
+    const label = await firstTrackB.evaluate((cell) => getComputedStyle(cell, "::before").content);
+    expect(label).toBe('"Track B"');
+  });
+
+  for (const viewport of VIEWPORTS) {
+    test(`fits without sideways scrolling at ${viewport.name}`, async ({ page }) => {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      await page.goto("/");
+      await expectNoHorizontalOverflow(page);
+    });
+  }
+
+  test("flips the theme from the header toggle and keeps it across a reload", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/");
+    expect(await page.locator("html").getAttribute("data-theme")).toBe(null);
+    await page.locator("#theme-toggle").click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  });
+
+  test("applies a stored theme before first paint", async ({ page }) => {
+    await seedTheme(page, "dark", { storageKey: THEME_KEY });
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  });
+
+  test("opens What's New from the footer and from the #changelog fragment", async ({ page }) => {
+    await page.goto("/");
+    const modal = page.locator("#whats-new-modal");
+    await page.locator("#whats-new-button").click();
+    await expect(modal).toBeVisible();
+    await expect(modal.locator(".changelog-version").first()).toBeVisible();
+    await expect(page).toHaveURL(/#changelog$/);
+
+    await page.locator("#whats-new-close").click();
+    await expect(modal).toBeHidden();
+    await expect(page).not.toHaveURL(/#changelog/);
+
+    await page.goto("/#changelog");
+    await expect(modal).toBeVisible();
+  });
+});

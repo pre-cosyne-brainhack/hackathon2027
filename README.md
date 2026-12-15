@@ -1,4 +1,5 @@
 <p align="center">
+  <img src="src/assets/logo.svg" width="120" alt="Pre-COSYNE Brainhack 2027 logo"/>
   <h1 align="center">Pre-COSYNE Brainhack 2027</h1>
   <p align="center">
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-yellow.svg" alt="License: MIT"></a>
@@ -10,7 +11,13 @@ The website of the Pre-COSYNE Brainhack 2027: two days of open hacking and hands
 
 It is served at <https://pre-cosyne-brainhack.github.io/hackathon2027/>.
 
-Add a line to `CHANGELOG.md` and bump the version in `package.json` with each change (see [`AGENTS.md`](AGENTS.md)); the Version Check workflow enforces the bump.
+## Common edits
+
+- **Open applications:** set `APPLICATION_URL` in [`src/lib/applications.ts`](src/lib/applications.ts) to the form's URL. Every "apply" button on the page follows it.
+- **Swap in the logo:** replace [`src/assets/logo.svg`](src/assets/logo.svg) (a placeholder for now), or point the two references to it in `index.html` at a new file.
+- **Change the content:** everything a visitor reads is in [`index.html`](index.html).
+
+Bump the version in `package.json` and add a line to `CHANGELOG.md` with each change (see [`AGENTS.md`](AGENTS.md)); the Version Check workflow enforces the bump.
 
 ## Local development
 
@@ -30,3 +37,5 @@ Every push to `main` builds the page and publishes it to the `gh-pages` branch, 
 For both to be served, the repository's Pages settings must deploy from the `gh-pages` branch.
 
 The page follows the conventions of the [BBQS web-app template](https://github.com/brain-bbqs/bbqs-web-app-template) and is built on its shared [`@brain-bbqs/*` packages](https://github.com/brain-bbqs/bbqs-web-components).
+
+The Montréal skyline photo is by Arild Vågen, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons.

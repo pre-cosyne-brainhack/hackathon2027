@@ -6,3 +6,9 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 The Pre-COSYNE Brainhack organizers"
 SPDX-License-Identifier = "MIT"
 
+# The hero and social-preview photo, reused from the 2025 edition's site.
+[[annotations]]
+path = "public/montreal-skyline.webp"
+precedence = "override"
+SPDX-FileCopyrightText = "Arild Vågen, via Wikimedia Commons"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
