@@ -12,6 +12,13 @@ npm run lint && npm run typecheck
 
 Set `PLAYWRIGHT_CHROMIUM_PATH` to reuse a browser already on the machine instead of `npx playwright install`.
 
+## Deployment
+
+Every push to `main` builds the site and publishes it to the `gh-pages` branch, and every pull request gets a preview under `pr-preview/`.
+For both to be served, the repository's Pages settings must deploy from the `gh-pages` branch.
+
+The site follows the conventions of the [BBQS web-app template](https://github.com/brain-bbqs/bbqs-web-app-template) and is built on its shared [`@brain-bbqs/*` packages](https://github.com/brain-bbqs/bbqs-web-components).
+
 ## Live test injections
 
 | URL                       | What it should look like                                                                                                  | Try it                                                                               |
