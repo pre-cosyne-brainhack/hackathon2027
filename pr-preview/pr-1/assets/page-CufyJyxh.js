@@ -1,0 +1,1 @@
+import{t as e}from"./shell-aX8WFa5j.js";e();
