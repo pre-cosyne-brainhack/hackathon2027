@@ -7,17 +7,10 @@
   </p>
 </p>
 
-The website of the Pre-COSYNE Brainhack 2027: two days of open hacking and hands-on torch_brain training at Mila, Montréal, on March 9–10, 2027, right before COSYNE.
+This repository is the source for the website of the [Pre-COSYNE Brainhack 2027](https://pre-cosyne-brainhack.github.io/hackathon2027).
 
-It is served at <https://pre-cosyne-brainhack.github.io/hackathon2027/>.
+Join us for two days of open hacking and hands-on torch_brain training at Mila, Montréal, on March 9–10, 2027, right before COSYNE!
 
-## Common edits
-
-- **Open applications:** set `APPLICATION_URL` in [`src/lib/applications.ts`](src/lib/applications.ts) to the form's URL. Every "apply" button on the page follows it.
-- **Swap in the logo:** replace [`src/assets/logo.svg`](src/assets/logo.svg) (a placeholder for now), or point the two references to it in `index.html` at a new file.
-- **Change the content:** everything a visitor reads is in [`index.html`](index.html).
-
-Bump the version in `package.json` and add a line to `CHANGELOG.md` with each change (see [`AGENTS.md`](AGENTS.md)); the Version Check workflow enforces the bump.
 
 ## Local development
 
