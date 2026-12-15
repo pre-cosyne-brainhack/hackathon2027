@@ -29,7 +29,8 @@ export interface Hotel extends LatLon {
   price: PriceRange;
 }
 
-/** Mila, at 6666 Rue Saint-Urbain. */
+/** Mila, whose two buildings stand side by side at 6650 (the Agora, where the Brainhack is) and 6666 Rue
+ * Saint-Urbain. */
 export const VENUE: LatLon & { name: string } = { name: "Mila", lat: 45.52947, lon: -73.61467 };
 
 /** Numbered in this order, group by group and nearest first within each, as the cards are. */
