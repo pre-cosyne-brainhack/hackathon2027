@@ -1,0 +1,1 @@
+import{t as e}from"./shell-DclYf9Zw.js";e();
