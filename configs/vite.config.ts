@@ -6,7 +6,7 @@ import { createViteConfig, prePaintPlugin } from "@brain-bbqs/config/vite";
 import { THEME_KEY } from "../src/lib/settings.ts";
 
 /** Every page of the site; each is built to the same path under dist/. */
-const PAGES = ["index.html", "faq/index.html", "code-of-conduct/index.html", "previous-editions/index.html"];
+const PAGES = ["index.html", "faq/index.html", "code-of-conduct/index.html"];
 
 export default defineConfig(
   createViteConfig({

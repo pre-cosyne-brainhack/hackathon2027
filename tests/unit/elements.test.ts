@@ -11,10 +11,7 @@ describe("element lookups", () => {
     expectIdContract({ html: readIndexHtml(), lookups: [getShell, getElements] });
   });
 
-  it.each(["faq/index.html", "code-of-conduct/index.html", "previous-editions/index.html"])(
-    "%s and the shell's lookups agree",
-    (file) => {
-      expectIdContract({ html: readIndexHtml(undefined, file), lookups: [getShell] });
-    },
-  );
+  it.each(["faq/index.html", "code-of-conduct/index.html"])("%s and the shell's lookups agree", (file) => {
+    expectIdContract({ html: readIndexHtml(undefined, file), lookups: [getShell] });
+  });
 });

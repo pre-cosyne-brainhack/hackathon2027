@@ -116,7 +116,6 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
   for (const { path, title } of [
     { path: "faq/", title: "Frequently asked questions" },
     { path: "code-of-conduct/", title: "Code of conduct" },
-    { path: "previous-editions/", title: "Previous editions" },
   ]) {
     test(`links to the ${path} page, which links back home`, async ({ page }) => {
       await page.goto("/");
@@ -131,6 +130,16 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
       await expect(page.locator("#schedule")).toBeVisible();
     });
   }
+
+  test("points Past events at the organization's site, from every page", async ({ page }) => {
+    for (const path of ["/", "/faq/", "/code-of-conduct/"]) {
+      await page.goto(path);
+      await expect(page.locator(".page-nav a", { hasText: "Past events" })).toHaveAttribute(
+        "href",
+        "https://pre-cosyne-brainhack.github.io/",
+      );
+    }
+  });
 
   test("keeps a stored theme across pages", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
@@ -208,7 +217,7 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
     expect(label).toBe('"Track B"');
   });
 
-  for (const path of ["/", "/faq/", "/code-of-conduct/", "/previous-editions/"]) {
+  for (const path of ["/", "/faq/", "/code-of-conduct/"]) {
     test(`shows the co-hosts' logos in the footer of ${path}`, async ({ page }) => {
       await page.goto(path);
       for (const href of ["https://centerforopenneuroscience.org", "https://github.com/neuro-galaxy/torch_brain"]) {

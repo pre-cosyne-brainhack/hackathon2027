@@ -37,7 +37,6 @@ forEachViewport(test, "Home - applications open", async ({ page }) => {
 for (const { path, name } of [
   { path: "/faq/", name: "FAQ" },
   { path: "/code-of-conduct/", name: "Code of conduct" },
-  { path: "/previous-editions/", name: "Previous editions" },
 ]) {
   for (const theme of ["light", "dark"] as const) {
     forEachViewport(test, `${name} - ${theme}`, async ({ page }) => {
