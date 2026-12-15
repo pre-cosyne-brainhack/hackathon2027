@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Pre-COSYNE Brainhack 2027">
-  <!-- Placeholder mark until the event logo is provided: replace this file (or point the two
-       references in index.html at the new one). -->
+  <!-- Placeholder mark until the event logo is provided: replace this file (or point the
+       references to it in the site's pages at the new one). -->
   <circle cx="48" cy="48" r="46" fill="#4f46e5"/>
   <circle cx="48" cy="48" r="40" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
   <text x="48" y="47" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="22" font-weight="800" fill="#ffffff">PCB</text>
