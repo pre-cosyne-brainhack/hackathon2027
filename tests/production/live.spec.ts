@@ -3,6 +3,7 @@
 // breaks with no commit here: a deploy that did not happen, an asset that stopped loading, a map
 // service that changed, an outside link that moved or died.
 // Paths are relative ("faq/", not "/faq/"), so they resolve under the site's base URL.
+import { HOTELS } from "../../src/lib/hotels";
 import { test, expect, type Page } from "@playwright/test";
 
 const PAGES = [
@@ -65,7 +66,7 @@ test("the hotel map draws its pins over OpenStreetMap's tiles", async ({ page })
   await page.goto("./#stay");
   await scrollThrough(page);
   const map = page.locator("#hotel-map");
-  await expect(map.locator(".map-pin")).toHaveCount(6);
+  await expect(map.locator(".map-pin")).toHaveCount(HOTELS.length + 1);
   await expect
     .poll(() =>
       map

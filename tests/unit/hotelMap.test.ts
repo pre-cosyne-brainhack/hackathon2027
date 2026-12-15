@@ -7,6 +7,7 @@ import { HIGHLIGHT_CLASS, type HotelMapOptions, initHotelMap } from "../../src/u
 const HOTELS: Hotel[] = [
   {
     id: "near",
+    group: "walk",
     name: "Near Hotel",
     area: "Mile End",
     address: "1 Rue Test",
@@ -16,6 +17,7 @@ const HOTELS: Hotel[] = [
   },
   {
     id: "far",
+    group: "downtown",
     name: "Far Hotel",
     area: "Downtown",
     address: "2 Rue Test",
@@ -52,6 +54,10 @@ describe("initHotelMap", () => {
     expect(container.hidden).toBe(false);
     const pins = Array.from(container.querySelectorAll(".map-pin"), (pin) => pin.textContent);
     expect(pins).toEqual(["M", "1", "2"]);
+    const kinds = Array.from(container.querySelectorAll(".map-pin"), (pin) =>
+      Array.from(pin.classList).find((name) => name.startsWith("map-pin-")),
+    );
+    expect(kinds).toEqual(["map-pin-venue", "map-pin-walk", "map-pin-downtown"]);
   });
 
   it("labels the venue permanently and every pin for screen readers", () => {

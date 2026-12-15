@@ -1,3 +1,4 @@
+import { HOTELS } from "../../src/lib/hotels";
 import { test, expect } from "@chromatic-com/playwright";
 import { expectNoHorizontalOverflow, forEachViewport, seedTheme } from "@brain-bbqs/test-utils/playwright";
 import { THEME_KEY } from "../../src/lib/settings";
@@ -19,7 +20,7 @@ for (const theme of ["light", "dark"] as const) {
   forEachViewport(test, `Home - ${theme}`, async ({ page }) => {
     await seedTheme(page, theme, { storageKey: THEME_KEY });
     await page.goto("/?test&static_maps");
-    await expect(page.locator("#hotel-map .map-pin")).toHaveCount(6);
+    await expect(page.locator("#hotel-map .map-pin")).toHaveCount(HOTELS.length + 1);
     await settle(page);
     await expectNoHorizontalOverflow(page);
   });

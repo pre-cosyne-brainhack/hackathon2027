@@ -68,7 +68,12 @@ export function initHotelMap(
   if (tiles) L.tileLayer(TILE_URL, { attribution: TILE_ATTRIBUTION, maxZoom: 19 }).addTo(map);
 
   const venue = L.marker([VENUE.lat, VENUE.lon], { icon: pin("M", "map-pin-venue"), zIndexOffset: 1000 })
-    .bindTooltip(tooltip(VENUE.name, "Pre-COSYNE Brainhack venue"), { permanent: true, direction: "top" })
+    // On the venue's left: the nearest hotel sits just above it, under where a label on top would go.
+    .bindTooltip(tooltip(VENUE.name, "Pre-COSYNE Brainhack venue"), {
+      permanent: true,
+      direction: "left",
+      offset: [-PIN_SIZE / 2, PIN_SIZE / 2],
+    })
     .addTo(map);
   label(venue, `${VENUE.name}, the venue`);
 
@@ -81,7 +86,7 @@ export function initHotelMap(
     const number = String(index + 1);
     const distance = `${hotelDistance(hotel)} from Mila`;
     const price = `${formatPrice(hotel.price)} per night`;
-    const marker = L.marker([hotel.lat, hotel.lon], { icon: pin(number, "map-pin-hotel") })
+    const marker = L.marker([hotel.lat, hotel.lon], { icon: pin(number, `map-pin-${hotel.group}`) })
       .bindTooltip(tooltip(`${number}. ${hotel.name}`, hotel.area, `${distance} · ${price}`), { direction: "top" })
       .addTo(map);
     label(marker, `${number}. ${hotel.name}, ${distance}, ${price}`);

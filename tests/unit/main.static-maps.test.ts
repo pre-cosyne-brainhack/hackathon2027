@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // Boots main.ts under `?test&static_maps`, the deterministic page the Chromatic snapshots capture.
 import { beforeAll, describe, expect, it } from "vitest";
+import { HOTELS } from "../../src/lib/hotels";
 import { bootMain, el } from "./helpers/mainHarness";
 
 beforeAll(async () => {
@@ -15,7 +16,7 @@ describe("main.ts boot with ?test&static_maps", () => {
   it("draws the hotel map's pins without OpenStreetMap's tiles", () => {
     const map = el("hotel-map");
     expect(map.hidden).toBe(false);
-    expect(map.querySelectorAll(".map-pin")).toHaveLength(6);
+    expect(map.querySelectorAll(".map-pin")).toHaveLength(HOTELS.length + 1);
     expect(map.querySelectorAll(".leaflet-tile-pane .leaflet-layer")).toHaveLength(0);
   });
 });

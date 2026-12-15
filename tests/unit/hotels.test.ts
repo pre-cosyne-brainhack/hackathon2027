@@ -3,7 +3,7 @@
 // them; the map is drawn from src/lib/hotels.ts. These tests keep the two in step.
 import { readIndexHtml } from "@brain-bbqs/test-utils/vitest";
 import { beforeAll, describe, expect, it } from "vitest";
-import { HOTELS, formatPrice, hotelDistance, summarizeHotels } from "../../src/lib/hotels";
+import { HOTELS, HOTEL_GROUPS, formatPrice, hotelDistance, summarizeHotels } from "../../src/lib/hotels";
 
 let page: Document;
 
@@ -26,7 +26,9 @@ describe("the hotel cards in index.html", () => {
       expect(card).not.toBe(null);
       const root = card as Element;
       expect(text(root, ".hotel-pin")).toBe(String(index + 1));
-      expect(text(root, "h3")).toBe(hotel.name);
+      expect(text(root, "h4")).toBe(hotel.name);
+      expect((root as HTMLElement).dataset.group).toBe(hotel.group);
+      expect(root.closest<HTMLElement>(".hotel-group")?.dataset.group).toBe(hotel.group);
       expect(text(root, ".hotel-area")).toBe(hotel.area);
       expect(text(root, ".hotel-address")).toBe(hotel.address);
       expect(text(root, '[data-stat="distance"]')).toBe(hotelDistance(hotel));
@@ -34,9 +36,25 @@ describe("the hotel cards in index.html", () => {
     },
   );
 
-  it("are ordered from nearest to farthest", () => {
-    const distances = HOTELS.map((hotel) => Number.parseFloat(hotelDistance(hotel)));
+  it("come group by group, in the groups' order", () => {
+    const groups = HOTELS.map((hotel) => hotel.group);
+    expect(groups).toEqual([...groups].sort((a, b) => HOTEL_GROUPS.indexOf(a) - HOTEL_GROUPS.indexOf(b)));
+    const sections = Array.from(page.querySelectorAll<HTMLElement>(".hotel-group"), (group) => group.dataset.group);
+    expect(sections).toEqual([...HOTEL_GROUPS]);
+  });
+
+  it.each(HOTEL_GROUPS.map((group) => [group]))("list the %s group from nearest to farthest", (group) => {
+    const distances = HOTELS.filter((hotel) => hotel.group === group).map((hotel) =>
+      Number.parseFloat(hotelDistance(hotel)),
+    );
+    expect(distances.length).toBeGreaterThan(0);
     expect(distances).toEqual([...distances].sort((a, b) => a - b));
+  });
+
+  it("number continuously across the groups' lists", () => {
+    const starts = Array.from(page.querySelectorAll<HTMLOListElement>("ol.hotels"), (list) => list.start);
+    const sizes = Array.from(page.querySelectorAll("ol.hotels"), (list) => list.children.length);
+    expect(starts).toEqual(sizes.map((_, index) => 1 + sizes.slice(0, index).reduce((a, b) => a + b, 0)));
   });
 });
 

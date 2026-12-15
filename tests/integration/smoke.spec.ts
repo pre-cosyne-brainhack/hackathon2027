@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { VIEWPORTS, expectNoHorizontalOverflow, seedTheme } from "@brain-bbqs/test-utils/playwright";
+import { HOTELS } from "../../src/lib/hotels";
 import { THEME_KEY } from "../../src/lib/settings";
 
 test.describe("Pre-COSYNE Brainhack 2027 site", () => {
@@ -37,18 +38,18 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
     await page.goto("/#stay");
     const map = page.locator("#hotel-map");
     await expect(map).toBeVisible();
-    await expect(map.locator(".map-pin")).toHaveCount(6);
+    await expect(map.locator(".map-pin")).toHaveCount(HOTELS.length + 1);
     await expect(map.locator(".leaflet-tooltip")).toHaveText(/Mila/);
 
-    await map.locator(".map-pin-hotel").first().hover();
+    await map.locator(".map-pin-walk").first().hover();
     await expect(map.locator(".leaflet-tooltip").last()).toHaveText(
-      /1\. Auberge de La Fontaine.*3\.3 km from Mila · ~CA\$130–290 per night/,
+      /1\. Hotel Laurence.*0\.4 km from Mila · ~CA\$100–250 per night/,
     );
-    await expect(page.locator('[data-hotel="auberge-de-la-fontaine"]')).toHaveClass(/is-highlighted/);
+    await expect(page.locator('[data-hotel="laurence"]')).toHaveClass(/is-highlighted/);
 
     await page.locator('[data-hotel="westin"]').hover();
-    await expect(map.locator(".leaflet-tooltip").last()).toHaveText(/5\. Le Westin Montréal/);
-    await expect(page.locator('[data-hotel="auberge-de-la-fontaine"]')).not.toHaveClass(/is-highlighted/);
+    await expect(map.locator(".leaflet-tooltip").last()).toHaveText(/8\. Le Westin Montréal/);
+    await expect(page.locator('[data-hotel="laurence"]')).not.toHaveClass(/is-highlighted/);
   });
 
   for (const { path, title } of [
@@ -83,7 +84,7 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
   // empty (the longhands of a shorthand set from a var() beside one of its longhands) loses its value there.
   test("writes every style rule out whole, as Chromatic's archive reads it", async ({ page }) => {
     await page.goto("/?test&static_maps");
-    await expect(page.locator("#hotel-map .map-pin")).toHaveCount(6);
+    await expect(page.locator("#hotel-map .map-pin")).toHaveCount(HOTELS.length + 1);
     const emptied = await page.evaluate(() => {
       const found: string[] = [];
       const walk = (rules: CSSRuleList): void => {

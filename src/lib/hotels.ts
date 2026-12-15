@@ -9,9 +9,19 @@ export interface PriceRange {
   max: number;
 }
 
+/**
+ * How a hotel gets to Mila, whose metro station (De Castelnau) is on the blue line: on foot, by
+ * the blue line directly, or from downtown, changing to the blue line at Jean-Talon.
+ */
+export type HotelGroup = "walk" | "blue-line" | "downtown";
+
+/** The groups, in the order the page lists them. */
+export const HOTEL_GROUPS: readonly HotelGroup[] = ["walk", "blue-line", "downtown"];
+
 export interface Hotel extends LatLon {
   /** Matches the card's `data-hotel` attribute in index.html. */
   id: string;
+  group: HotelGroup;
   name: string;
   area: string;
   address: string;
@@ -21,9 +31,41 @@ export interface Hotel extends LatLon {
 /** Mila, at 6666 Rue Saint-Urbain. */
 export const VENUE: LatLon & { name: string } = { name: "Mila", lat: 45.52947, lon: -73.61467 };
 
+/** Numbered in this order, group by group and nearest first within each, as the cards are. */
 export const HOTELS: readonly Hotel[] = [
   {
+    id: "laurence",
+    group: "walk",
+    name: "Hotel Laurence",
+    area: "Little Italy · aparthotel",
+    address: "6795 Boulevard Saint-Laurent",
+    lat: 45.53252,
+    lon: -73.61322,
+    price: { min: 100, max: 250 },
+  },
+  {
+    id: "maison-du-mile-end",
+    group: "walk",
+    name: "La Maison du Mile-End",
+    area: "Mile End · bed and breakfast",
+    address: "204 Rue Bernard Ouest",
+    lat: 45.52462,
+    lon: -73.60453,
+    price: { min: 60, max: 170 },
+  },
+  {
+    id: "terrasse-royale",
+    group: "blue-line",
+    name: "Hôtel Terrasse Royale",
+    area: "Côte-des-Neiges",
+    address: "5225 Chemin de la Côte-des-Neiges",
+    lat: 45.4955,
+    lon: -73.6203,
+    price: { min: 125, max: 180 },
+  },
+  {
     id: "auberge-de-la-fontaine",
+    group: "downtown",
     name: "Auberge de La Fontaine",
     area: "Plateau Mont-Royal",
     address: "1301 Rue Rachel Est",
@@ -33,6 +75,7 @@ export const HOTELS: readonly Hotel[] = [
   },
   {
     id: "ithq",
+    group: "downtown",
     name: "Hôtel de l'ITHQ",
     area: "Plateau / Quartier latin",
     address: "3535 Rue Saint-Denis",
@@ -42,6 +85,7 @@ export const HOTELS: readonly Hotel[] = [
   },
   {
     id: "hotel10",
+    group: "downtown",
     name: "HOTEL10",
     area: "Boulevard Saint-Laurent",
     address: "10 Rue Sherbrooke Ouest",
@@ -51,6 +95,7 @@ export const HOTELS: readonly Hotel[] = [
   },
   {
     id: "queen-elizabeth",
+    group: "downtown",
     name: "Fairmont The Queen Elizabeth",
     area: "Downtown · COSYNE main meeting",
     address: "900 Boulevard René-Lévesque Ouest",
@@ -60,6 +105,7 @@ export const HOTELS: readonly Hotel[] = [
   },
   {
     id: "westin",
+    group: "downtown",
     name: "Le Westin Montréal",
     area: "Old Montréal · COSYNE workshops",
     address: "270 Rue Saint-Antoine Ouest",

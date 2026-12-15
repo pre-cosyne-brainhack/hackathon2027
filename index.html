@@ -517,7 +517,8 @@
             <ul class="venue-notes">
               <li>
                 Mila is in the Mile-Ex neighborhood, next to Little Italy, about a 10-minute walk from De Castelnau
-                metro (blue line); the 55 bus runs along nearby Boulevard Saint-Laurent.
+                metro (blue line); the 55 bus runs along nearby Boulevard Saint-Laurent. From the orange line, change to
+                the blue line at Jean-Talon.
               </li>
               <li>
                 From downtown and the COSYNE venue, allow about 40 minutes by public transit or 25 minutes by car.
@@ -542,152 +543,264 @@
       <section class="card" id="stay" aria-labelledby="stay-title">
         <h2 id="stay-title">Where to stay</h2>
         <p>
-          We are unable to provide travel or accommodation. The streets right around Mila (Mile-Ex, Little Italy and
-          Mile End) have few hotels but plenty of short-term rentals within walking distance. Otherwise, these hotels
-          are a straightforward ride away, and the last two are COSYNE's own venues, handy if you are staying on for the
-          conference.
+          We are unable to provide travel or accommodation. Mila's nearest metro station is De Castelnau, on the
+          <strong>blue line</strong>, so the easiest places to stay are within walking distance or along the blue line.
+          From downtown, change to the blue line at Jean-Talon.
         </p>
         <dl class="stay-summary">
           <div>
             <dt>Hotels</dt>
-            <dd data-summary="count">5</dd>
+            <dd data-summary="count">8</dd>
           </div>
           <div>
             <dt>Distance from Mila</dt>
-            <dd data-summary="distance">3.3–5.1 km</dd>
+            <dd data-summary="distance">0.4–5.1 km</dd>
           </div>
           <div>
             <dt>Typical nightly rate</dt>
-            <dd data-summary="price">~CA$130–560</dd>
+            <dd data-summary="price">~CA$60–560</dd>
           </div>
         </dl>
         <!-- Drawn by src/ui/hotelMap.ts from src/lib/hotels.ts; hidden until then, so a page without JS
              shows only the cards below. -->
         <div id="hotel-map" class="hotel-map" role="region" aria-label="Map of Mila and the hotels below" hidden></div>
-        <ol class="hotels">
-          <li class="hotel" data-hotel="auberge-de-la-fontaine">
-            <div class="hotel-heading">
-              <span class="hotel-pin" aria-hidden="true">1</span>
-              <h3>Auberge de La Fontaine</h3>
-            </div>
-            <p class="hotel-area">Plateau Mont-Royal</p>
-            <p class="hotel-address">1301 Rue Rachel Est</p>
-            <dl class="hotel-stats">
-              <div>
-                <dt>From Mila</dt>
-                <dd data-stat="distance">3.3 km</dd>
+        <ul class="map-legend" aria-hidden="true">
+          <li class="legend-venue">Mila</li>
+          <li class="legend-walk">Walk to Mila</li>
+          <li class="legend-blue-line">On the blue line</li>
+          <li class="legend-downtown">Downtown and the Plateau</li>
+        </ul>
+        <div class="hotel-group" data-group="walk">
+          <h3 class="hotel-group-title">Walk to Mila</h3>
+          <p class="hotel-group-note">
+            Small places in Little Italy and Mile End. Short-term rentals in these neighborhoods, and in Mile-Ex around
+            Mila itself, are just as close.
+          </p>
+          <ol class="hotels">
+            <li class="hotel" data-hotel="laurence" data-group="walk">
+              <div class="hotel-heading">
+                <span class="hotel-pin" aria-hidden="true">1</span>
+                <h4>Hotel Laurence</h4>
               </div>
-              <div>
-                <dt>Nightly</dt>
-                <dd data-stat="price">~CA$130–290</dd>
+              <p class="hotel-area">Little Italy · aparthotel</p>
+              <p class="hotel-address">6795 Boulevard Saint-Laurent</p>
+              <dl class="hotel-stats">
+                <div>
+                  <dt>From Mila</dt>
+                  <dd data-stat="distance">0.4 km</dd>
+                </div>
+                <div>
+                  <dt>Nightly</dt>
+                  <dd data-stat="price">~CA$100–250</dd>
+                </div>
+              </dl>
+              <p class="hotel-transit">About a 5-minute walk to Mila.</p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Laurence+6795+Boulevard+Saint-Laurent+Montr%C3%A9al"
+                >Google Maps</a
+              >
+            </li>
+            <li class="hotel" data-hotel="maison-du-mile-end" data-group="walk">
+              <div class="hotel-heading">
+                <span class="hotel-pin" aria-hidden="true">2</span>
+                <h4>La Maison du Mile-End</h4>
               </div>
-            </dl>
-            <p class="hotel-transit">By Parc La Fontaine; about 30 minutes to Mila by bus and metro.</p>
-            <a
-              href="https://www.google.com/maps/search/?api=1&amp;query=Auberge+de+La+Fontaine+1301+Rue+Rachel+Est+Montr%C3%A9al"
-              >Google Maps</a
-            >
-          </li>
-          <li class="hotel" data-hotel="ithq">
-            <div class="hotel-heading">
-              <span class="hotel-pin" aria-hidden="true">2</span>
-              <h3>Hôtel de l'ITHQ</h3>
-            </div>
-            <p class="hotel-area">Plateau / Quartier latin</p>
-            <p class="hotel-address">3535 Rue Saint-Denis</p>
-            <dl class="hotel-stats">
-              <div>
-                <dt>From Mila</dt>
-                <dd data-stat="distance">3.8 km</dd>
+              <p class="hotel-area">Mile End · bed and breakfast</p>
+              <p class="hotel-address">204 Rue Bernard Ouest</p>
+              <dl class="hotel-stats">
+                <div>
+                  <dt>From Mila</dt>
+                  <dd data-stat="distance">1.0 km</dd>
+                </div>
+                <div>
+                  <dt>Nightly</dt>
+                  <dd data-stat="price">~CA$60–170</dd>
+                </div>
+              </dl>
+              <p class="hotel-transit">About a 15-minute walk to Mila.</p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&amp;query=La+Maison+du+Mile-End+204+Rue+Bernard+Ouest+Montr%C3%A9al"
+                >Google Maps</a
+              >
+            </li>
+          </ol>
+        </div>
+        <div class="hotel-group" data-group="blue-line">
+          <h3 class="hotel-group-title">On the blue line</h3>
+          <p class="hotel-group-note">
+            Mila's metro station, De Castelnau, is on the blue line, so anywhere near a blue-line station is a direct
+            ride. The line runs mostly through residential neighborhoods, so it has few hotels; short-term rentals near
+            Parc, Outremont or Jean-Talon stations work just as well.
+          </p>
+          <ol class="hotels" start="3">
+            <li class="hotel" data-hotel="terrasse-royale" data-group="blue-line">
+              <div class="hotel-heading">
+                <span class="hotel-pin" aria-hidden="true">3</span>
+                <h4>Hôtel Terrasse Royale</h4>
               </div>
-              <div>
-                <dt>Nightly</dt>
-                <dd data-stat="price">~CA$135–270</dd>
+              <p class="hotel-area">Côte-des-Neiges</p>
+              <p class="hotel-address">5225 Chemin de la Côte-des-Neiges</p>
+              <dl class="hotel-stats">
+                <div>
+                  <dt>From Mila</dt>
+                  <dd data-stat="distance">3.8 km</dd>
+                </div>
+                <div>
+                  <dt>Nightly</dt>
+                  <dd data-stat="price">~CA$125–180</dd>
+                </div>
+              </dl>
+              <p class="hotel-transit">
+                A 10-minute walk to Côte-des-Neiges station, then six stops on the blue line to De Castelnau; about 35
+                minutes to Mila.
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&amp;query=H%C3%B4tel+Terrasse+Royale+5225+Chemin+de+la+C%C3%B4te-des-Neiges+Montr%C3%A9al"
+                >Google Maps</a
+              >
+            </li>
+          </ol>
+        </div>
+        <div class="hotel-group" data-group="downtown">
+          <h3 class="hotel-group-title">Downtown and the Plateau</h3>
+          <p class="hotel-group-note">
+            From the orange line, change to the blue line at Jean-Talon; from the Plateau, the 55 bus runs up
+            Saint-Laurent. The last two are COSYNE's own venues, handy if you are staying on for the conference.
+          </p>
+          <ol class="hotels" start="4">
+            <li class="hotel" data-hotel="auberge-de-la-fontaine" data-group="downtown">
+              <div class="hotel-heading">
+                <span class="hotel-pin" aria-hidden="true">4</span>
+                <h4>Auberge de La Fontaine</h4>
               </div>
-            </dl>
-            <p class="hotel-transit">Next to Sherbrooke metro; about 25 minutes to Mila on the orange line.</p>
-            <a
-              href="https://www.google.com/maps/search/?api=1&amp;query=H%C3%B4tel+de+l%27ITHQ+3535+Rue+Saint-Denis+Montr%C3%A9al"
-              >Google Maps</a
-            >
-          </li>
-          <li class="hotel" data-hotel="hotel10">
-            <div class="hotel-heading">
-              <span class="hotel-pin" aria-hidden="true">3</span>
-              <h3>HOTEL10</h3>
-            </div>
-            <p class="hotel-area">Boulevard Saint-Laurent</p>
-            <p class="hotel-address">10 Rue Sherbrooke Ouest</p>
-            <dl class="hotel-stats">
-              <div>
-                <dt>From Mila</dt>
-                <dd data-stat="distance">4.0 km</dd>
+              <p class="hotel-area">Plateau Mont-Royal</p>
+              <p class="hotel-address">1301 Rue Rachel Est</p>
+              <dl class="hotel-stats">
+                <div>
+                  <dt>From Mila</dt>
+                  <dd data-stat="distance">3.3 km</dd>
+                </div>
+                <div>
+                  <dt>Nightly</dt>
+                  <dd data-stat="price">~CA$130–290</dd>
+                </div>
+              </dl>
+              <p class="hotel-transit">
+                By Parc La Fontaine; from Mont-Royal station on the orange line, change to the blue line at Jean-Talon.
+                About 30 minutes to Mila.
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&amp;query=Auberge+de+La+Fontaine+1301+Rue+Rachel+Est+Montr%C3%A9al"
+                >Google Maps</a
+              >
+            </li>
+            <li class="hotel" data-hotel="ithq" data-group="downtown">
+              <div class="hotel-heading">
+                <span class="hotel-pin" aria-hidden="true">5</span>
+                <h4>Hôtel de l'ITHQ</h4>
               </div>
-              <div>
-                <dt>Nightly</dt>
-                <dd data-stat="price">~CA$145–300</dd>
+              <p class="hotel-area">Plateau / Quartier latin</p>
+              <p class="hotel-address">3535 Rue Saint-Denis</p>
+              <dl class="hotel-stats">
+                <div>
+                  <dt>From Mila</dt>
+                  <dd data-stat="distance">3.8 km</dd>
+                </div>
+                <div>
+                  <dt>Nightly</dt>
+                  <dd data-stat="price">~CA$135–270</dd>
+                </div>
+              </dl>
+              <p class="hotel-transit">
+                Next to Sherbrooke station on the orange line; change to the blue line at Jean-Talon. About 25 minutes
+                to Mila.
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&amp;query=H%C3%B4tel+de+l%27ITHQ+3535+Rue+Saint-Denis+Montr%C3%A9al"
+                >Google Maps</a
+              >
+            </li>
+            <li class="hotel" data-hotel="hotel10" data-group="downtown">
+              <div class="hotel-heading">
+                <span class="hotel-pin" aria-hidden="true">6</span>
+                <h4>HOTEL10</h4>
               </div>
-            </dl>
-            <p class="hotel-transit">The 55 bus runs straight up Saint-Laurent; about 25 minutes to Mila.</p>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=HOTEL10+10+Rue+Sherbrooke+Ouest+Montr%C3%A9al"
-              >Google Maps</a
-            >
-          </li>
-          <li class="hotel" data-hotel="queen-elizabeth">
-            <div class="hotel-heading">
-              <span class="hotel-pin" aria-hidden="true">4</span>
-              <h3>Fairmont The Queen Elizabeth</h3>
-            </div>
-            <p class="hotel-area">Downtown · COSYNE main meeting</p>
-            <p class="hotel-address">900 Boulevard René-Lévesque Ouest</p>
-            <dl class="hotel-stats">
-              <div>
-                <dt>From Mila</dt>
-                <dd data-stat="distance">4.9 km</dd>
+              <p class="hotel-area">Boulevard Saint-Laurent</p>
+              <p class="hotel-address">10 Rue Sherbrooke Ouest</p>
+              <dl class="hotel-stats">
+                <div>
+                  <dt>From Mila</dt>
+                  <dd data-stat="distance">4.0 km</dd>
+                </div>
+                <div>
+                  <dt>Nightly</dt>
+                  <dd data-stat="price">~CA$145–300</dd>
+                </div>
+              </dl>
+              <p class="hotel-transit">The 55 bus runs straight up Saint-Laurent; about 25 minutes to Mila.</p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&amp;query=HOTEL10+10+Rue+Sherbrooke+Ouest+Montr%C3%A9al"
+                >Google Maps</a
+              >
+            </li>
+            <li class="hotel" data-hotel="queen-elizabeth" data-group="downtown">
+              <div class="hotel-heading">
+                <span class="hotel-pin" aria-hidden="true">7</span>
+                <h4>Fairmont The Queen Elizabeth</h4>
               </div>
-              <div>
-                <dt>Nightly</dt>
-                <dd data-stat="price">~CA$290–500</dd>
+              <p class="hotel-area">Downtown · COSYNE main meeting</p>
+              <p class="hotel-address">900 Boulevard René-Lévesque Ouest</p>
+              <dl class="hotel-stats">
+                <div>
+                  <dt>From Mila</dt>
+                  <dd data-stat="distance">4.9 km</dd>
+                </div>
+                <div>
+                  <dt>Nightly</dt>
+                  <dd data-stat="price">~CA$290–500</dd>
+                </div>
+              </dl>
+              <p class="hotel-transit">
+                About 40 minutes to Mila: orange line from Bonaventure, changing to the blue line at Jean-Talon.
+                COSYNE's <a href="https://www.cosyne.org/venues/montreal-fairmont-qe">group rate</a> is bookable until
+                February 17, 2027.
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&amp;query=Fairmont+The+Queen+Elizabeth+900+Boulevard+Ren%C3%A9-L%C3%A9vesque+Ouest+Montr%C3%A9al"
+                >Google Maps</a
+              >
+            </li>
+            <li class="hotel" data-hotel="westin" data-group="downtown">
+              <div class="hotel-heading">
+                <span class="hotel-pin" aria-hidden="true">8</span>
+                <h4>Le Westin Montréal</h4>
               </div>
-            </dl>
-            <p class="hotel-transit">
-              About 40 minutes to Mila by transit. COSYNE's
-              <a href="https://www.cosyne.org/venues/montreal-fairmont-qe">group rate</a> is bookable until February 17,
-              2027.
-            </p>
-            <a
-              href="https://www.google.com/maps/search/?api=1&amp;query=Fairmont+The+Queen+Elizabeth+900+Boulevard+Ren%C3%A9-L%C3%A9vesque+Ouest+Montr%C3%A9al"
-              >Google Maps</a
-            >
-          </li>
-          <li class="hotel" data-hotel="westin">
-            <div class="hotel-heading">
-              <span class="hotel-pin" aria-hidden="true">5</span>
-              <h3>Le Westin Montréal</h3>
-            </div>
-            <p class="hotel-area">Old Montréal · COSYNE workshops</p>
-            <p class="hotel-address">270 Rue Saint-Antoine Ouest</p>
-            <dl class="hotel-stats">
-              <div>
-                <dt>From Mila</dt>
-                <dd data-stat="distance">5.1 km</dd>
-              </div>
-              <div>
-                <dt>Nightly</dt>
-                <dd data-stat="price">~CA$225–560</dd>
-              </div>
-            </dl>
-            <p class="hotel-transit">About 40 minutes to Mila by transit, via Place-d'Armes metro.</p>
-            <a
-              href="https://www.google.com/maps/search/?api=1&amp;query=Le+Westin+Montr%C3%A9al+270+Rue+Saint-Antoine+Ouest"
-              >Google Maps</a
-            >
-          </li>
-        </ol>
+              <p class="hotel-area">Old Montréal · COSYNE workshops</p>
+              <p class="hotel-address">270 Rue Saint-Antoine Ouest</p>
+              <dl class="hotel-stats">
+                <div>
+                  <dt>From Mila</dt>
+                  <dd data-stat="distance">5.1 km</dd>
+                </div>
+                <div>
+                  <dt>Nightly</dt>
+                  <dd data-stat="price">~CA$225–560</dd>
+                </div>
+              </dl>
+              <p class="hotel-transit">
+                About 40 minutes to Mila: orange line from Place-d'Armes, changing to the blue line at Jean-Talon.
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&amp;query=Le+Westin+Montr%C3%A9al+270+Rue+Saint-Antoine+Ouest"
+                >Google Maps</a
+              >
+            </li>
+          </ol>
+        </div>
         <p class="note">
           Distances are in a straight line from Mila. Rates are typical nightly prices before taxes, as booking sites
           quoted them in December 2026; check current rates for your dates. Listed for convenience only: we have no
-          arrangement with these hotels.
+          arrangement with these places.
         </p>
       </section>
 
