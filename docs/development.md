@@ -1,4 +1,16 @@
-# Live Testing
+# Development
+
+## Local development
+
+```bash
+npm ci
+npm run dev              # the page, with hot reload
+npm test                 # unit tests (add `:coverage`, or `:watch`)
+npm run test:integration # Playwright, against a fresh build
+npm run lint && npm run typecheck
+```
+
+Set `PLAYWRIGHT_CHROMIUM_PATH` to reuse a browser already on the machine instead of `npx playwright install`.
 
 ## Live test injections
 

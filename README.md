@@ -11,17 +11,7 @@ This repository is the source for the website of the [Pre-COSYNE Brainhack 2027]
 
 Join us for two days of open hacking and hands-on torch_brain training at Mila, Montréal, on March 9–10, 2027, right before COSYNE!
 
-## Local development
-
-```bash
-npm ci
-npm run dev              # the page, with hot reload
-npm test                 # unit tests (add `:coverage`, or `:watch`)
-npm run test:integration # Playwright, against a fresh build
-npm run lint && npm run typecheck
-```
-
-Set `PLAYWRIGHT_CHROMIUM_PATH` to reuse a browser already on the machine instead of `npx playwright install`.
+To work on the site, see [`docs/development.md`](docs/development.md).
 
 ## Deployment
 

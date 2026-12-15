@@ -1,5 +1,5 @@
 // Live smoketest URL params (`?test&...`), the scheme the BBQS companion apps share (see
-// docs/README.md): a link pasted into the deployed page's address bar drives it into a specific,
+// docs/development.md): a link pasted into the deployed page's address bar drives it into a specific,
 // real state, so a person can eyeball it before it happens for real and Playwright can reach it.
 //
 // This module only parses the query string into a plan; main.ts substitutes the fake at the point

@@ -12,7 +12,7 @@ It is built the way the [BBQS web-app template](https://github.com/brain-bbqs/bb
 | `src/style.css`                                | The shared tokens, shell and controls from `@brain-bbqs/ui`, then this site's own rules.                                        |
 | `src/main.ts`, `src/page.ts`                   | The entry points: the home page's (the shared shell, then the application state) and the other pages' (the shared shell alone). |
 | `src/lib/applications.ts`                      | `APPLICATION_URL`: null until applications open. Setting it is the one change that opens applications everywhere on the page.   |
-| `src/lib/testInjection.ts`                     | The `?test&...` live test injections (see `docs/README.md`).                                                                    |
+| `src/lib/testInjection.ts`                     | The `?test&...` live test injections (see `docs/development.md`).                                                               |
 | `src/ui/`                                      | The typed id lookups (`elements.ts`), the shared shell (`shell.ts`, the theme toggle) and the DOM work for the apply buttons.   |
 | `src/assets/logo.svg`                          | A placeholder mark until the event logo is provided; replace the file (or point the pages' references at the new one).          |
 | `public/`                                      | Files served as-is: the Montréal skyline photo, used by the hero and as the social-preview image.                               |
@@ -44,7 +44,7 @@ If a package already provides it, use it, passing this page's identity (storage 
   Not why, not how, which belong in the code comments and the PR.
   Prefer a single entry per PR; follow-up commits on the same PR should usually revise that entry rather than add another.
 - Never mention `?test` live test injections (or any other debug-only URL override) in `CHANGELOG.md` entries.
-  The changelog describes the page for its readers; those are developer tooling documented in `docs/README.md` instead.
+  The changelog describes the page for its readers; those are developer tooling documented in `docs/development.md` instead.
 - PR titles should be human-readable and in the past tense; they should NOT use conventional commit style.
 - Keep PR descriptions as short and concise as possible: the fewest words that describe the change accurately.
   No walking the diff file by file, no restating what the code already says, no background the reviewer does not need to review it.
@@ -82,7 +82,7 @@ If a package already provides it, use it, passing this page's identity (storage 
   `src/main.ts` is tested by booting it against the real `index.html` through `tests/unit/helpers/mainHarness.ts`, one test file per boot scenario.
   `tests/unit/elements.test.ts` checks the `index.html`/`elements.ts` id contract both ways with `expectIdContract`.
 - The coverage thresholds in `configs/vitest.config.ts` are a ratchet: set just below what is measured, raised as coverage improves, never lowered to make a PR pass.
-- A page state worth looking at before it happens for real gets a `?test&...` injection (see `docs/README.md`).
+- A page state worth looking at before it happens for real gets a `?test&...` injection (see `docs/development.md`).
 - Use `it.each` wherever it reduces duplication.
 
 ## Verifying a change
