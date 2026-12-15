@@ -10,11 +10,12 @@ export function getShell() {
   };
 }
 
-/** What only the home page carries: the application calls to action and the hotel map. */
+/** What only the home page carries: the application calls to action and the two maps. */
 export function getElements() {
   return {
     applyLinks: [required<HTMLAnchorElement>("hero-apply"), required<HTMLAnchorElement>("apply-cta")],
     applyStatus: required<HTMLParagraphElement>("apply-status"),
+    venueMap: required<HTMLIFrameElement>("venue-map"),
     hotelMap: required<HTMLDivElement>("hotel-map"),
     hotelCards: Array.from(document.querySelectorAll<HTMLElement>("[data-hotel]")),
   };

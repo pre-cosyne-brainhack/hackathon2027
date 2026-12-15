@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
 import { type Hotel, VENUE } from "../../src/lib/hotels";
-import { HIGHLIGHT_CLASS, initHotelMap } from "../../src/ui/hotelMap";
+import L from "leaflet";
+import { HIGHLIGHT_CLASS, type HotelMapOptions, initHotelMap } from "../../src/ui/hotelMap";
 
 const HOTELS: Hotel[] = [
   {
@@ -24,7 +25,7 @@ const HOTELS: Hotel[] = [
   },
 ];
 
-function build(cardIds: (string | undefined)[]) {
+function build(cardIds: (string | undefined)[], options?: HotelMapOptions) {
   const container = document.createElement("div");
   container.hidden = true;
   const cards = cardIds.map((id) => {
@@ -34,7 +35,7 @@ function build(cardIds: (string | undefined)[]) {
     return card;
   });
   document.body.append(container);
-  const map = initHotelMap(container, HOTELS, cards);
+  const map = initHotelMap(container, HOTELS, cards, options);
   return { container, cards, map };
 }
 
@@ -88,6 +89,19 @@ describe("initHotelMap", () => {
     container.querySelectorAll(".map-pin")[1].dispatchEvent(new MouseEvent("click", { bubbles: true }));
     expect(tooltips()).toContainEqual(expect.stringContaining("1. Near Hotel"));
     expect(cards[0].classList.contains(HIGHLIGHT_CLASS)).toBe(true);
+  });
+
+  it.each([
+    [undefined, 1],
+    [{ tiles: true }, 1],
+    [{ tiles: false }, 0],
+  ])("with options %j, draws %d tile layer(s) under the pins", (options, expected) => {
+    const { map } = build(["near", "far"], options);
+    let layers = 0;
+    map.eachLayer((layer) => {
+      if (layer instanceof L.TileLayer) layers += 1;
+    });
+    expect(layers).toBe(expected);
   });
 
   it("still pins a hotel whose card is missing, and ignores cards that name no hotel", () => {

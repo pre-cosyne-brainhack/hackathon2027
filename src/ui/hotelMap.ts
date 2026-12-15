@@ -41,11 +41,21 @@ function label(marker: L.Marker, text: string): void {
   marker.getElement()?.setAttribute("aria-label", text);
 }
 
+export interface HotelMapOptions {
+  /** Whether to load OpenStreetMap's tiles under the pins (default true). */
+  tiles?: boolean;
+}
+
 /**
  * Draws the map into `container` (unhiding it) and ties each hotel's pin to its card, matched by
  * the card's `data-hotel` attribute. Hotels are numbered in the order given, as the cards are.
  */
-export function initHotelMap(container: HTMLElement, hotels: readonly Hotel[], cards: Iterable<HTMLElement>): L.Map {
+export function initHotelMap(
+  container: HTMLElement,
+  hotels: readonly Hotel[],
+  cards: Iterable<HTMLElement>,
+  { tiles = true }: HotelMapOptions = {},
+): L.Map {
   container.hidden = false;
   const map = L.map(container, { scrollWheelZoom: false });
   // The view comes first: Leaflet creates a marker's element only once the map has one, and the
@@ -55,7 +65,7 @@ export function initHotelMap(container: HTMLElement, hotels: readonly Hotel[], c
     { padding: [PIN_SIZE * 1.5, PIN_SIZE * 1.5] },
   );
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-  L.tileLayer(TILE_URL, { attribution: TILE_ATTRIBUTION, maxZoom: 19 }).addTo(map);
+  if (tiles) L.tileLayer(TILE_URL, { attribution: TILE_ATTRIBUTION, maxZoom: 19 }).addTo(map);
 
   const venue = L.marker([VENUE.lat, VENUE.lon], { icon: pin("M", "map-pin-venue"), zIndexOffset: 1000 })
     .bindTooltip(tooltip(VENUE.name, "Pre-COSYNE Brainhack venue"), { permanent: true, direction: "top" })

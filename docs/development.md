@@ -14,15 +14,27 @@ Set `PLAYWRIGHT_CHROMIUM_PATH` to reuse a browser already on the machine instead
 
 ## Live test injections
 
-| URL                       | What it should look like                                                             | Try it                                                                               |
-| ------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| `?test&applications_open` | Both "apply" buttons read "Apply now" and point at a placeholder form on example.org | [Open](https://pre-cosyne-brainhack.github.io/hackathon2027/?test&applications_open) |
+| URL                       | What it should look like                                                                                                  | Try it                                                                               |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `?test&applications_open` | Both "apply" buttons read "Apply now" and point at a placeholder form on example.org                                      | [Open](https://pre-cosyne-brainhack.github.io/hackathon2027/?test&applications_open) |
+| `?test&static_maps`       | Both maps without OpenStreetMap's content: the hotel map shows its pins on a plain background, and the venue map is blank | [Open](https://pre-cosyne-brainhack.github.io/hackathon2027/?test&static_maps)       |
 
 `?test` alone (without one of the above) is a no-op that never changes anything by itself.
 
 Every fake is obviously fake (the placeholder form's URL contains `test-injection`) so it is never mistaken for the real thing.
 Nothing is written to `localStorage`, so all of the above are safe to try at any time.
 
+`static_maps` exists for the Chromatic snapshots: map tiles and the embedded map change whenever OpenStreetMap's data does, which would show up as a diff with no change of ours behind it.
+The pins, tooltips and cards are still the real ones.
+
 `applications_open` hands the placeholder URL to the same code that will render the real form's URL once `APPLICATION_URL` is set, so what the page shows is the real open state rather than a mockup beside it.
 
 Add a row here for every injection the page grows.
+
+## Visual snapshots
+
+`npm run test:chromatic` runs `tests/chromatic/` (every page, in both themes, at each of the shared viewports) and writes Chromatic archives under `test-results/`.
+On every push, the Chromatic (Playwright) workflow builds those archives into a Storybook and uploads it to Chromatic with the `CHROMATIC_PLAYWRIGHT_PROJECT_TOKEN` secret; review and accept the changes there, from the check on the pull request.
+A fork's pull request, or a branch Dependabot pushed, has no access to that secret, so the Chromatic publish workflow uploads its build instead, from the default branch.
+
+Read the template's [`visual-snapshots` guidance](https://github.com/brain-bbqs/bbqs-web-app-template/blob/main/.claude/skills/visual-snapshots/SKILL.md) before adding a snapshot or reading a diff that no change explains.

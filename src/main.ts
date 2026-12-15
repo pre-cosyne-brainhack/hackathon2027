@@ -13,8 +13,11 @@ initShell();
 
 const els = getElements();
 
-// `?test&applications_open` previews the open state against a placeholder form.
+// `?test&applications_open` previews the open state against a placeholder form; `?test&static_maps`
+// leaves OpenStreetMap's content out of both maps (see lib/testInjection.ts).
 const injection = readTestInjection(window.location.search);
 renderApply(els, applyState(injection?.applicationsOpen ? MOCK_APPLICATION_URL : APPLICATION_URL));
 
-initHotelMap(els.hotelMap, HOTELS, els.hotelCards);
+// The venue map is lazy-loaded far below the fold, so it has not started loading when this runs.
+if (injection?.staticMaps) els.venueMap.src = "about:blank";
+initHotelMap(els.hotelMap, HOTELS, els.hotelCards, { tiles: !injection?.staticMaps });

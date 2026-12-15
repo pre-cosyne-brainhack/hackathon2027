@@ -3,7 +3,7 @@
 ## What this repository is
 
 The website of the Pre-COSYNE Brainhack 2027: a home page plus FAQ, code-of-conduct and previous-editions pages, all static, served from GitHub Pages at `pre-cosyne-brainhack.github.io/hackathon2027/`.
-It is built the way the [BBQS web-app template](https://github.com/brain-bbqs/bbqs-web-app-template) builds its apps (Vite and strict TypeScript, the shared `@brain-bbqs/*` packages, Vitest and Playwright), so the conventions below are that template's, minus what a single advertising page has no use for (the footer's version stamp, What's New modal and issue links, Storybook, Chromatic, Codecov, the setup skill).
+It is built the way the [BBQS web-app template](https://github.com/brain-bbqs/bbqs-web-app-template) builds its apps (Vite and strict TypeScript, the shared `@brain-bbqs/*` packages, Vitest and Playwright), so the conventions below are that template's, minus what an advertising site has no use for (the footer's version stamp, What's New modal and issue links, component Storybook, Codecov, the setup skill).
 
 | Where                                            | What it is                                                                                                                                                                            |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -79,7 +79,8 @@ If a package already provides it, use it, passing this page's identity (storage 
 
 ## Tests
 
-- Unit tests live in `tests/unit/` (Vitest, node by default; a suite that needs a DOM starts with `// @vitest-environment jsdom`), integration tests in `tests/integration/` (Playwright against the built page).
+- Unit tests live in `tests/unit/` (Vitest, node by default; a suite that needs a DOM starts with `// @vitest-environment jsdom`), integration tests in `tests/integration/` (Playwright against the built page), and the Chromatic snapshots in `tests/chromatic/` (see `docs/development.md`).
+- A snapshot must come out the same on every run: capture the home page through `?test&static_maps`, pin the theme with `seedTheme`, and register each state with `forEachViewport`.
 - Every module under `src/lib/` has a unit test.
   DOM modules under `src/ui/` are tested in jsdom against hand-built elements.
   `src/main.ts` is tested by booting it against the real `index.html` through `tests/unit/helpers/mainHarness.ts`, one test file per boot scenario.
@@ -97,6 +98,7 @@ npm run lint
 npm run test:coverage
 npm run build
 npm run test:integration
+npm run test:chromatic
 pre-commit run --all-files
 ```
 

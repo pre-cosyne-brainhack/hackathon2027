@@ -20,6 +20,11 @@ describe("main.ts boot", () => {
     expect(el(id).textContent).toBe(CLOSED_STATE.label);
   });
 
+  it("loads both maps' OpenStreetMap content", () => {
+    expect(el<HTMLIFrameElement>("venue-map").getAttribute("src")).toMatch(/^https:\/\/www\.openstreetmap\.org\//);
+    expect(el("hotel-map").querySelectorAll(".leaflet-tile-pane .leaflet-layer")).toHaveLength(1);
+  });
+
   it("says applications are not open yet", () => {
     expect(el("apply-status").textContent).toBe(CLOSED_STATE.status);
   });

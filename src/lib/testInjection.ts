@@ -10,6 +10,9 @@
 export interface TestInjection {
   /** Shows the page as it will look once applications open, pointed at a placeholder form. */
   applicationsOpen: boolean;
+  /** Draws both maps without OpenStreetMap's content (the hotel map's tiles, the venue map's embed),
+   * which changes on its own, so a snapshot of the page comes out the same on every run. */
+  staticMaps: boolean;
 }
 
 /** Reads `?test&...` out of a query string, or null when the page was not asked to fake anything. */
@@ -18,6 +21,7 @@ export function readTestInjection(search: string): TestInjection | null {
   if (!params.has("test")) return null;
   return {
     applicationsOpen: params.has("applications_open"),
+    staticMaps: params.has("static_maps"),
   };
 }
 

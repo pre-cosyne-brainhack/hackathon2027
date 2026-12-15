@@ -79,6 +79,28 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   });
 
+  // Chromatic's archive keeps each rule's CSSOM text, not the stylesheet: a declaration that text writes out
+  // empty (the longhands of a shorthand set from a var() beside one of its longhands) loses its value there.
+  test("writes every style rule out whole, as Chromatic's archive reads it", async ({ page }) => {
+    await page.goto("/?test&static_maps");
+    await expect(page.locator("#hotel-map .map-pin")).toHaveCount(6);
+    const emptied = await page.evaluate(() => {
+      const found: string[] = [];
+      const walk = (rules: CSSRuleList): void => {
+        for (const rule of rules) {
+          if (rule instanceof CSSGroupingRule) walk(rule.cssRules);
+          // A property, not a custom one: Lightning CSS leaves custom properties empty on purpose.
+          else if (rule instanceof CSSStyleRule && /(^|;)\s*[a-z][a-z-]*:\s*;/.test(rule.style.cssText)) {
+            found.push(rule.selectorText);
+          }
+        }
+      };
+      for (const sheet of document.styleSheets) walk(sheet.cssRules);
+      return found;
+    });
+    expect(emptied).toEqual([]);
+  });
+
   test("keeps the navigation in view and lands sections below it", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto("/");
