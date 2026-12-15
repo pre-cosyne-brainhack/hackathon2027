@@ -37,8 +37,8 @@ function build(cardIds: (string | undefined)[], options?: HotelMapOptions) {
     return card;
   });
   document.body.append(container);
-  const map = initHotelMap(container, HOTELS, cards, options);
-  return { container, cards, map };
+  const { map, setCurrency } = initHotelMap(container, HOTELS, cards, options);
+  return { container, cards, map, setCurrency };
 }
 
 const tooltips = (): string[] =>
@@ -108,6 +108,19 @@ describe("initHotelMap", () => {
       if (layer instanceof L.TileLayer) layers += 1;
     });
     expect(layers).toBe(expected);
+  });
+
+  it("shows rates in US dollars once told to, in tooltips and labels alike", () => {
+    const { container, cards, setCurrency } = build(["near", "far"]);
+    setCurrency("USD");
+    expect(container.querySelectorAll(".map-pin")[1].getAttribute("aria-label")).toMatch(/~US\$70–140 per night$/);
+    cards[0].dispatchEvent(new MouseEvent("mouseenter"));
+    expect(tooltips()).toContainEqual(expect.stringContaining("~US$70–140 per night"));
+    cards[0].dispatchEvent(new MouseEvent("mouseleave"));
+
+    setCurrency("CAD");
+    cards[0].dispatchEvent(new MouseEvent("mouseenter"));
+    expect(tooltips()).toContainEqual(expect.stringContaining("~CA$100–200 per night"));
   });
 
   it("still pins a hotel whose card is missing, and ignores cards that name no hotel", () => {

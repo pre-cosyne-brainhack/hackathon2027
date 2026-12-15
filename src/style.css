@@ -7,6 +7,7 @@
 @import "@brain-bbqs/ui/styles/base.css";
 @import "@brain-bbqs/ui/styles/shell.css";
 @import "@brain-bbqs/ui/styles/controls.css";
+@import "@brain-bbqs/ui/styles/segmented.css";
 
 /* ------------------------------------------------------------------------------------------ */
 /* Tokens and knobs */
@@ -355,14 +356,10 @@ main {
 .card {
   padding: 1.5rem 1.75rem;
 }
-.card > h2,
-.section-title {
+.card > h2 {
   margin: 0 0 1rem;
   font-size: 1.55rem;
   letter-spacing: -0.01em;
-}
-.section-title {
-  margin-top: 2.25rem;
 }
 .card h3 {
   margin: 0 0 0.5rem;
@@ -836,6 +833,17 @@ main {
   }
 }
 
+.currency-control {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin: 1rem 0 -0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
 .stay-summary {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1245,35 +1253,8 @@ details > p {
 }
 
 /* ------------------------------------------------------------------------------------------ */
-/* Hosts and footer */
+/* Footer */
 /* ------------------------------------------------------------------------------------------ */
-
-.hosts {
-  margin: 2.5rem 0 0;
-  text-align: center;
-}
-.host-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem 2.5rem;
-  margin: 0 0 1rem;
-  padding: 0;
-  list-style: none;
-}
-.host-list li {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-.host-role {
-  color: var(--muted);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
 
 .site-footer {
   max-width: var(--page-max-width);

@@ -6,7 +6,7 @@
 import { throwingStorage } from "@brain-bbqs/test-utils/vitest";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { CLOSED_STATE } from "../../src/lib/applications";
-import { THEME_KEY } from "../../src/lib/settings";
+import { CURRENCY_KEY, THEME_KEY } from "../../src/lib/settings";
 import { bootMain, el } from "./helpers/mainHarness";
 
 beforeAll(async () => {
@@ -23,6 +23,20 @@ describe("main.ts boot", () => {
   it("loads both maps' OpenStreetMap content", () => {
     expect(el<HTMLIFrameElement>("venue-map").getAttribute("src")).toMatch(/^https:\/\/www\.openstreetmap\.org\//);
     expect(el("hotel-map").querySelectorAll(".leaflet-tile-pane .leaflet-layer")).toHaveLength(1);
+  });
+
+  it("shows the currency toggle, on Canadian dollars", () => {
+    expect(el("currency-control").hidden).toBe(false);
+    expect(el("currency-toggle").querySelector('[data-currency="CAD"]')?.getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("switches every rate to US dollars from the toggle, and remembers the choice", () => {
+    const button = el("currency-toggle").querySelector<HTMLButtonElement>('[data-currency="USD"]');
+    button?.click();
+    expect(el("stay").querySelector('[data-summary="price"]')?.textContent).toMatch(/^~US\$/);
+    expect(localStorage.getItem(CURRENCY_KEY)).toBe("USD");
+    el("currency-toggle").querySelector<HTMLButtonElement>('[data-currency="CAD"]')?.click();
+    expect(el("stay").querySelector('[data-summary="price"]')?.textContent).toMatch(/^~CA\$/);
   });
 
   it("shows the schedule's print and calendar buttons", () => {

@@ -68,7 +68,18 @@ describe("the summary above the map", () => {
 });
 
 describe("formatPrice", () => {
-  it("prints a range in Canadian dollars", () => {
+  it("prints a range in Canadian dollars by default", () => {
     expect(formatPrice({ min: 130, max: 290 })).toBe("~CA$130–290");
+  });
+
+  it("converts a range to US dollars, to the nearest 5", () => {
+    expect(formatPrice({ min: 130, max: 290 }, "USD")).toBe("~US$90–200");
+  });
+});
+
+describe("summarizeHotels", () => {
+  it("states the rate range in the currency asked for", () => {
+    expect(summarizeHotels(HOTELS, "USD").price).toMatch(/^~US\$\d+–\d+$/);
+    expect(summarizeHotels(HOTELS, "USD").count).toBe(summarizeHotels(HOTELS).count);
   });
 });

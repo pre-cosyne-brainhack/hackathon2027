@@ -600,6 +600,14 @@
           <strong>blue line</strong>, so the easiest places to stay are within walking distance or along the blue line.
           From downtown, change to the blue line at Jean-Talon.
         </p>
+        <!-- Shown by src/ui/prices.ts, which rewrites every price below in the chosen currency. -->
+        <div id="currency-control" class="currency-control" hidden>
+          <span id="currency-label">Show prices in</span>
+          <div id="currency-toggle" class="seg small" role="group" aria-labelledby="currency-label">
+            <button type="button" data-currency="CAD" class="active" aria-pressed="true">CA$</button>
+            <button type="button" data-currency="USD" aria-pressed="false">US$</button>
+          </div>
+        </div>
         <dl class="stay-summary">
           <div>
             <dt>Hotels</dt>
@@ -852,38 +860,15 @@
         </div>
         <p class="note">
           Distances are in a straight line from Mila. Rates are typical nightly prices before taxes, as booking sites
-          quoted them in December 2026; check current rates for your dates. Listed for convenience only: we have no
-          arrangement with these places.
-        </p>
-      </section>
-
-      <section class="hosts" aria-labelledby="hosts-title">
-        <h2 id="hosts-title" class="section-title">Hosts</h2>
-        <!-- Organizers and sponsors to be added once confirmed. -->
-        <ul class="host-list">
-          <li>
-            <span class="host-role">Hosted by</span>
-            <a href="https://mila.quebec/en">Mila – Quebec AI Institute</a>
-          </li>
-          <li>
-            <span class="host-role">Co-hosted by</span>
-            <a href="https://centerforopenneuroscience.org">the Center for Open Neuroscience</a>
-          </li>
-          <li>
-            <span class="host-role">Co-hosted by</span>
-            <a href="https://github.com/neuro-galaxy/torch_brain">the torch_brain team</a>
-          </li>
-        </ul>
-        <p class="note">
-          Joining us for the first time? See how the <a href="previous-editions/">previous editions</a> in Lisbon and
-          Montréal went.
+          quoted them in December 2026<span data-currency-note></span>; check current rates for your dates. Listed for
+          convenience only: we have no arrangement with these places.
         </p>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="cohosts">
-        <span class="cohosts-label">Co-hosted by</span>
+        <span class="cohosts-label">Organized by</span>
         <a class="cohost" href="https://centerforopenneuroscience.org" title="Center for Open Neuroscience">
           <img class="cohost-logo cohost-logo-con" src="/src/assets/con-logo.png" alt="Center for Open Neuroscience" />
         </a>
