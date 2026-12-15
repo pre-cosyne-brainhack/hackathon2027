@@ -1,0 +1,10 @@
+name: Feature request
+description: Suggest an improvement to the Pre-COSYNE Brainhack 2027 page
+body:
+  - type: textarea
+    id: solution
+    attributes:
+      label: Describe what you would like
+      description: A clear and concise description of what you want to be improved.
+    validations:
+      required: true
