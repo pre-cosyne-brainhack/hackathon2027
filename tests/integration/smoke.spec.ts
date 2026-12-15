@@ -10,6 +10,7 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
     await expect(page.locator(".hero-facts")).toContainText("March 9–10, 2027");
     await expect(page.locator(".header-logo")).toBeVisible();
     await expect(page.locator(".hero-photo")).toHaveJSProperty("complete", true);
+    await expect(page.locator("main > section").first()).toHaveId("apply");
 
     const anchors = await page
       .locator('.page-nav a[href^="#"]')
@@ -124,6 +125,16 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
   });
 
   for (const path of ["/", "/faq/", "/code-of-conduct/", "/previous-editions/"]) {
+    test(`shows the co-hosts' logos in the footer of ${path}`, async ({ page }) => {
+      await page.goto(path);
+      for (const href of ["https://centerforopenneuroscience.org", "https://github.com/neuro-galaxy/torch_brain"]) {
+        const logo = page.locator(`.cohosts a[href="${href}"] img`);
+        await expect(logo).toBeVisible();
+        await expect(logo).toHaveJSProperty("complete", true);
+        expect(await logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+      }
+    });
+
     for (const viewport of VIEWPORTS) {
       test(`fits ${path} without sideways scrolling at ${viewport.name}`, async ({ page }) => {
         await page.setViewportSize({ width: viewport.width, height: viewport.height });

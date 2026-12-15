@@ -15,7 +15,7 @@ It is built the way the [BBQS web-app template](https://github.com/brain-bbqs/bb
 | `src/lib/hotels.ts`, `src/lib/geo.ts`            | The suggested hotels (coordinates, nightly rates) and the venue, which the hotel map is drawn from and the hotel cards are tested against, and the distance math.                     |
 | `src/lib/testInjection.ts`                       | The `?test&...` live test injections (see `docs/development.md`).                                                                                                                     |
 | `src/ui/`                                        | The typed id lookups (`elements.ts`), the shared shell (`shell.ts`, the theme toggle), the apply buttons (`apply.ts`) and the hotel map (`hotelMap.ts`).                              |
-| `src/assets/logo.svg`                            | A placeholder mark until the event logo is provided; replace the file (or point the pages' references at the new one).                                                                |
+| `src/assets/`                                    | `logo.svg`, a placeholder mark until the event logo is provided (replace the file, or point the pages' references at the new one), and the co-hosts' logos in every footer.           |
 | `public/`                                        | Files served as-is: the Montréal skyline photo, used by the hero and as the social-preview image.                                                                                     |
 
 ## Check the shared components first

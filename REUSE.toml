@@ -12,3 +12,17 @@ path = "public/montreal-skyline.webp"
 precedence = "override"
 SPDX-FileCopyrightText = "Arild Vågen, via Wikimedia Commons"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# The co-hosts' logos: the Center for Open Neuroscience's (as in the BBQS web-app template), and
+# torch_brain's, cropped and resized from docs/source/_static/torch_brain_logo.png in its repository.
+[[annotations]]
+path = "src/assets/con-logo.png"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Center for Open Neuroscience"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "src/assets/torch-brain-logo.png"
+precedence = "override"
+SPDX-FileCopyrightText = "The torch_brain authors"
+SPDX-License-Identifier = "Apache-2.0"

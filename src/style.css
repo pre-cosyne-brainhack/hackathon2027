@@ -1174,6 +1174,42 @@ details > p {
   margin: 0 0 0.35rem;
 }
 
+.cohosts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 2.25rem;
+  margin-bottom: 1.5rem;
+}
+.cohosts-label {
+  flex-basis: 100%;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cohost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.cohost:hover .cohost-name {
+  text-decoration: underline;
+}
+.cohost-logo {
+  display: block;
+  width: auto;
+  height: 3rem;
+}
+.cohost-logo-con {
+  height: 3.5rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
