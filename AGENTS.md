@@ -7,7 +7,7 @@ It is built the way the [BBQS web-app template](https://github.com/brain-bbqs/bb
 
 | Where                                            | What it is                                                                                                                                                                                                                                              |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `index.html`                                     | The home page: hero, about and the two tracks, schedule, venue and its map, hotels and their map, apply and hosts. It reads fine with no JS (the hotel map is the one part it lacks).                                                                   |
+| `index.html`                                     | The home page: hero, who/what/when/where cards, apply, about and the two tracks, schedule, venue and its map, hotels and their map, apply and hosts. It reads fine with no JS (the hotel map is the one part it lacks).                                 |
 | `faq/`, `code-of-conduct/`, `previous-editions/` | The other pages (each an `index.html`), sharing the home page's header, navigation and footer (copied into each page: keep them in step).                                                                                                               |
 | `src/style.css`                                  | The shared tokens, shell and controls from `@brain-bbqs/ui`, then this site's own rules.                                                                                                                                                                |
 | `src/main.ts`, `src/page.ts`                     | The entry points: the home page's (the shared shell, then the application state) and the other pages' (the shared shell alone).                                                                                                                         |
@@ -27,7 +27,7 @@ If a package already provides it, use it, passing this page's identity (storage 
 
 ## Content
 
-- Event facts (dates, times, venue, links) live in the pages' HTML. When one changes, search every page for it: the dates, for one, appear in the hero, the About facts, the schedule, the FAQ and the `<meta>` descriptions.
+- Event facts (dates, times, venue, links) live in the pages' HTML. When one changes, search every page for it: the dates, for one, appear in the hero, the at-a-glance cards above Apply, the schedule, the FAQ and the `<meta>` descriptions.
 - A new page goes in its own folder (`name/index.html`), in the `PAGES` list in `configs/vite.config.ts`, in every page's navigation, and in the id-contract and integration tests.
 - The schedule is tentative until the organizers say otherwise, and says so on the page.
   Its tables are also the source of the calendar files (`src/ui/schedule.ts` reads them): each day's block carries its date in `data-date`, a row's first cell is its time (`08:30–09:00`, or a start alone for a one-hour session), and a row away from Mila carries `data-offsite`, so its event has no location.

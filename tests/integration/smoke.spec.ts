@@ -11,7 +11,10 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
     await expect(page.locator(".hero-facts")).toContainText("March 9–10, 2027");
     await expect(page.locator(".header-logo")).toBeVisible();
     await expect(page.locator(".hero-photo")).toHaveJSProperty("complete", true);
-    await expect(page.locator("main > section").first()).toHaveId("apply");
+    const sections = page.locator("main > section");
+    await expect(sections.first()).toHaveAttribute("aria-label", "At a glance");
+    await expect(sections.first().locator("dt")).toHaveText(["Who", "What", "When", "Where"]);
+    await expect(sections.nth(1)).toHaveId("apply");
 
     const anchors = await page
       .locator('.page-nav a[href^="#"]')

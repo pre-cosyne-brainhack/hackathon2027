@@ -392,53 +392,55 @@ main {
   text-transform: uppercase;
 }
 
-.about-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr);
-  gap: 1.5rem;
-  align-items: start;
+/* Who, what, when and where: four cards opening the page, above Apply. */
+.glance {
+  margin: 1.25rem 0;
 }
-.about-intro p:last-child {
-  margin-bottom: 0;
-}
-
 .facts {
   display: grid;
-  gap: 0.6rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
   margin: 0;
 }
-.facts div {
-  padding: 0.85rem 1rem;
-  border-radius: 10px;
-  background: var(--bg);
+.fact {
+  padding: 1rem 1.2rem;
+  /* Longhands only: a border shorthand set from a var() beside a border-top would reach
+     Chromatic's archive with its values emptied. */
+  border-width: 4px 1px 1px;
+  border-style: solid;
+  border-color: var(--accent) var(--border) var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
 }
 .facts dt {
-  color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .facts dd {
-  margin: 0.2rem 0 0;
+  margin: 0.3rem 0 0;
   font-weight: 600;
+  line-height: 1.45;
 }
 
 @media (max-width: 900px) {
-  .about-intro {
-    grid-template-columns: 1fr;
-  }
   .facts {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 720px) {
-  .facts {
-    grid-template-columns: 1fr;
-  }
   .card {
     padding: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .facts {
+    grid-template-columns: 1fr;
   }
 }
 
