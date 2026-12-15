@@ -14,8 +14,8 @@ It is served at <https://pre-cosyne-brainhack.github.io/hackathon2027/>.
 ## Common edits
 
 - **Open applications:** set `APPLICATION_URL` in [`src/lib/applications.ts`](src/lib/applications.ts) to the form's URL. Every "apply" button on the page follows it.
-- **Swap in the logo:** replace [`src/assets/logo.svg`](src/assets/logo.svg) (a placeholder for now), or point the two references to it in `index.html` at a new file.
-- **Change the content:** everything a visitor reads is in [`index.html`](index.html).
+- **Swap in the logo:** replace [`src/assets/logo.svg`](src/assets/logo.svg) (a placeholder for now), or point the pages' references to it at a new file.
+- **Change the content:** everything a visitor reads is in [`index.html`](index.html), [`faq/index.html`](faq/index.html) and [`code-of-conduct/index.html`](code-of-conduct/index.html).
 
 Bump the version in `package.json` and add a line to `CHANGELOG.md` with each change (see [`AGENTS.md`](AGENTS.md)); the Version Check workflow enforces the bump.
 

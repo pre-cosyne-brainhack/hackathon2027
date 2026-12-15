@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { VIEWPORTS, expectNoHorizontalOverflow, seedTheme } from "@brain-bbqs/test-utils/playwright";
 import { THEME_KEY } from "../../src/lib/settings";
 
-test.describe("Pre-COSYNE Brainhack 2027 page", () => {
+test.describe("Pre-COSYNE Brainhack 2027 site", () => {
   test("renders the event and every section the navigation links to", async ({ page }) => {
     await page.goto("/");
     await expect(page).toHaveTitle("Pre-COSYNE Brainhack 2027");
@@ -11,13 +11,48 @@ test.describe("Pre-COSYNE Brainhack 2027 page", () => {
     await expect(page.locator(".header-logo")).toBeVisible();
     await expect(page.locator(".hero-photo")).toHaveJSProperty("complete", true);
 
-    const targets = await page
-      .locator(".page-nav a")
-      .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
-    expect(targets.length).toBeGreaterThan(0);
-    for (const target of targets) {
-      await expect(page.locator(target ?? "")).toBeVisible();
+    const anchors = await page
+      .locator('.page-nav a[href^="#"]')
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""));
+    expect(anchors.length).toBeGreaterThan(0);
+    for (const anchor of anchors) {
+      await expect(page.locator(anchor)).toBeVisible();
     }
+  });
+
+  test("embeds a map of the venue", async ({ page }) => {
+    await page.goto("/#venue");
+    const map = page.locator("iframe.venue-map");
+    await expect(map).toBeVisible();
+    await expect(map).toHaveAttribute("src", /openstreetmap\.org\/export\/embed\.html.*marker=45\.52947/);
+    await expect(map).toHaveAttribute("title", /Mila/);
+  });
+
+  for (const { path, title } of [
+    { path: "faq/", title: "Frequently asked questions" },
+    { path: "code-of-conduct/", title: "Code of conduct" },
+  ]) {
+    test(`links to the ${path} page, which links back home`, async ({ page }) => {
+      await page.goto("/");
+      await page.locator(`.page-nav a[href="${path}"]`).click();
+      await expect(page).toHaveURL(new RegExp(`/${path}$`));
+      await expect(page.locator("h1")).toHaveText(title);
+      await expect(page.locator(`.page-nav a[aria-current="page"]`)).toHaveAttribute("href", `../${path}`);
+      await expect(page.locator(".hero-photo")).toHaveJSProperty("complete", true);
+
+      await page.locator('.page-nav a[href="../#schedule"]').click();
+      await expect(page).toHaveURL(/\/#schedule$/);
+      await expect(page.locator("#schedule")).toBeVisible();
+    });
+  }
+
+  test("keeps a stored theme across pages", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/");
+    await page.locator("#theme-toggle").click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await page.goto("/code-of-conduct/");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   });
 
   test("keeps the navigation in view and lands sections below it", async ({ page }) => {
@@ -65,12 +100,14 @@ test.describe("Pre-COSYNE Brainhack 2027 page", () => {
     expect(label).toBe('"Track B"');
   });
 
-  for (const viewport of VIEWPORTS) {
-    test(`fits without sideways scrolling at ${viewport.name}`, async ({ page }) => {
-      await page.setViewportSize({ width: viewport.width, height: viewport.height });
-      await page.goto("/");
-      await expectNoHorizontalOverflow(page);
-    });
+  for (const path of ["/", "/faq/", "/code-of-conduct/"]) {
+    for (const viewport of VIEWPORTS) {
+      test(`fits ${path} without sideways scrolling at ${viewport.name}`, async ({ page }) => {
+        await page.setViewportSize({ width: viewport.width, height: viewport.height });
+        await page.goto(path);
+        await expectNoHorizontalOverflow(page);
+      });
+    }
   }
 
   test("flips the theme from the header toggle and keeps it across a reload", async ({ page }) => {

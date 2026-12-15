@@ -4,4 +4,4 @@
 
 #### 🚀 Enhancement
 
-- Launched the Pre-COSYNE Brainhack 2027 page: dates, the two tracks, the tentative schedule, the venue at Mila, nearby hotels, FAQ and code of conduct ([#1](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/1))
+- Launched the Pre-COSYNE Brainhack 2027 site: dates, both tracks, the schedule, a venue map, nearby hotels, and FAQ and code-of-conduct pages ([#1](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/1))

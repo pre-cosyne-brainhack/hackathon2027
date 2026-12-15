@@ -1,11 +1,18 @@
-// Typed lookups for the static markup in index.html. Every id the page's script touches is
-// registered here, so a renamed or dropped element fails on import (and in the boot smoke test)
-// rather than as a null dereference later.
+// Typed lookups for the static markup in the site's pages. Every id a script touches is registered
+// here, so a renamed or dropped element fails on import (and in the boot smoke tests) rather than as
+// a null dereference later.
 import { required } from "@brain-bbqs/ui";
 
-export function getElements() {
+/** What every page carries: the header's theme toggle. */
+export function getShell() {
   return {
     themeToggle: required<HTMLButtonElement>("theme-toggle"),
+  };
+}
+
+/** What only the home page carries: the application calls to action. */
+export function getElements() {
+  return {
     applyLinks: [required<HTMLAnchorElement>("hero-apply"), required<HTMLAnchorElement>("apply-cta")],
     applyStatus: required<HTMLParagraphElement>("apply-status"),
   };
