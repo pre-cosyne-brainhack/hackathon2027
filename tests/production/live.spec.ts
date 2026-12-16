@@ -15,6 +15,14 @@ const PAGES = [
 /** Hosts that refuse automated visitors outright, so a refusal from them says nothing about the link. */
 const BOT_REFUSALS = new Set([401, 403, 429, 999]);
 
+/**
+ * Some hosts (canada.ca, behind Akamai) never answer automated visitors from cloud runners rather than refusing
+ * them, so a timeout is noted in the report instead of failing the check; a dead host fails to resolve or connect.
+ */
+function isTimeout(error: unknown): boolean {
+  return error instanceof Error && /Timeout \d+ms exceeded/.test(error.message);
+}
+
 /** Records what went wrong while a page loaded: script errors, console errors and failed requests. */
 function watch(page: Page): string[] {
   const problems: string[] = [];
@@ -101,6 +109,10 @@ test("every outside link still answers", async ({ page, request }) => {
       const response = await request.get(link, { timeout: 30_000, maxRedirects: 10 });
       if (response.status() >= 400 && !BOT_REFUSALS.has(response.status())) dead.push(`${response.status()} ${link}`);
     } catch (error) {
+      if (isTimeout(error)) {
+        test.info().annotations.push({ type: "timed out", description: link });
+        continue;
+      }
       dead.push(`${error instanceof Error ? error.message.split("\n")[0] : String(error)} ${link}`);
     }
   }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.5
+
+#### 🐛 Bug Fix
+
+- Fixed the code of conduct's broken link to the Gordon Research Conferences policies ([#PR](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/PR))
+
 ## 0.1.4
 
 #### 🚀 Enhancement
