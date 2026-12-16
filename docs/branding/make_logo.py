@@ -9,8 +9,8 @@ Usage: python make_logo.py    (needs shapely)
 import math
 from pathlib import Path
 
-from shapely.geometry import LineString, Point, Polygon
-from shapely.ops import unary_union
+from shapely.geometry import LineString, Point, Polygon, box
+from shapely.ops import polylabel, unary_union
 
 from geometry import FOLDS, GLYPHS
 
@@ -21,6 +21,8 @@ DARK = {"ink": "#EAF0F8", "blue": "#5B8FE0", "pale": "#22395C", "red": "#FF5A5F"
 MONO = {key: "#14263F" for key in LIGHT} | {"paper": "none", "blue": "none"}
 
 CORNER_RADIUS = 2.4
+# The smallest a motif may shrink to, as a share of its full size, to fit a tile a fold or the outline cuts.
+MOTIF_MIN = 0.6
 
 
 def n(value):
@@ -80,11 +82,14 @@ def tiles(free, pitch, theme):
 
     The motifs answer the right side's content: a diamond for 1, a ring for 0, and a hollow accent diamond
     on the tiles opposite the red squares.
+    A tile cut by a fold or the outline keeps its motif, moved into the part left showing and shrunk if it must be:
+    only slivers too thin for one stay bare.
     """
+    reach = math.ceil(50 / pitch)
     joints = []
-    for k in range(-6, 7):
+    for k in range(-reach, reach + 1):
         joints.append(LineString([(50 + pitch * k, 0), (50 + pitch * k, 100)]))
-        joints.append(LineString([(50, 50 + pitch * (k + 0.5)), (100, 50 + pitch * (k + 0.5))]))
+        joints.append(LineString([(50, 50 + pitch * k), (100, 50 + pitch * k)]))
     data = ""
     for joint in joints:
         clipped = joint.intersection(free)
@@ -94,18 +99,27 @@ def tiles(free, pitch, theme):
                 data += f"M{n(x1)} {n(y1)}L{n(x2)} {n(y2)}"
     out = f'<path d="{data}" stroke="{theme["pale"]}" stroke-width="{n(pitch * 0.07)}"/>'
 
-    centers = [
-        (50 + pitch * (a + 0.5), 50 + pitch * b, a + b)
-        for a in range(6)
-        for b in range(-6, 7)
-        if Point(50 + pitch * (a + 0.5), 50 + pitch * b).buffer(pitch * 0.3).within(free)
-    ]
+    full = pitch * 0.3
+    smallest = full * MOTIF_MIN
+    inset = pitch * 0.1
+    motifs = []
+    for a in range(reach):
+        for b in range(-reach, reach):
+            x, y = 50 + pitch * (a + 0.5), 50 + pitch * (b + 0.5)
+            cell = box(x - pitch / 2 + inset, y - pitch / 2 + inset, x + pitch / 2 - inset, y + pitch / 2 - inset)
+            shown = cell.intersection(free)
+            for piece in getattr(shown, "geoms", [shown]):
+                if piece.geom_type != "Polygon" or piece.is_empty:
+                    continue
+                spot = Point(x, y) if Point(x, y).buffer(full).within(piece) else polylabel(piece, 0.02)
+                half = min(full, piece.boundary.distance(spot))
+                if half >= smallest:
+                    motifs.append((spot.x, spot.y, half, a + b))
     accents = set()
     for kind, gx, gy, *_ in GLYPHS:
         if kind == "red":
-            accents.add(min(centers, key=lambda c: math.dist(c[:2], (gx, gy)))[:2])
-    half = pitch * 0.3
-    for x, y, parity in centers:
+            accents.add(min(motifs, key=lambda m: math.dist(m[:2], (gx, gy)))[:2])
+    for x, y, half, parity in motifs:
         mx = 100 - x
         diamond = f"M{n(mx)} {n(y - half)}L{n(mx + half)} {n(y)}L{n(mx)} {n(y + half)}L{n(mx - half)} {n(y)}Z"
         if (x, y) in accents:
@@ -113,12 +127,15 @@ def tiles(free, pitch, theme):
         elif parity % 2 == 0:
             out += f'<path d="{diamond}" fill="{theme["pale"]}"/>'
         else:
-            out += f'<circle cx="{n(mx)}" cy="{n(y)}" r="{n(pitch * 0.2)}" fill="none" stroke="{theme["pale"]}" stroke-width="{n(pitch * 0.13)}"/>'
+            out += f'<circle cx="{n(mx)}" cy="{n(y)}" r="{n(half * 2 / 3)}" fill="none" stroke="{theme["pale"]}" stroke-width="{n(pitch * 0.13)}"/>'
     return out
 
 
-def brain(theme, fold_width=2.0, glyph_weight=1.1, pitch=5.4):
-    """The logo's drawing, as SVG elements on a 100 x 100 canvas."""
+def brain(theme, fold_width=2.0, glyph_weight=1.1, pitch=5.6):
+    """The logo's drawing, as SVG elements on a 100 x 100 canvas.
+
+    The tile pitch is picked to leave the fewest slivers between the tiles' joints and the folds.
+    """
     paths = [rounded(fold) for fold in FOLDS]
     lines = [LineString(dense) for _, dense in paths]
     # The outline is drawn as separate strokes that meet at the junctions: a small buffer joins them into one ring.
@@ -156,7 +173,7 @@ def main():
     (HERE / "logo-dark.svg").write_text(svg(brain(DARK), title))
     (HERE / "logo-mono.svg").write_text(svg(brain(MONO), title))
     # Heavier lines and larger tiles, for avatars and favicons at 40 px and under.
-    (HERE / "logo-small.svg").write_text(svg(brain(LIGHT, fold_width=2.8, glyph_weight=1.4, pitch=9.0), title))
+    (HERE / "logo-small.svg").write_text(svg(brain(LIGHT, fold_width=2.8, glyph_weight=1.4, pitch=8.75), title))
 
 
 if __name__ == "__main__":
