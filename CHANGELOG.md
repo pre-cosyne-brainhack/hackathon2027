@@ -4,7 +4,7 @@
 
 #### 🚀 Enhancement
 
-- Spelled the co-host's name TorchBrain throughout the site, its schedule and calendar files ([#10](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/10))
+- Spelled the co-host's name TorchBrain throughout the site, its schedule and calendar files ([#12](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/12))
 
 ## 0.1.4
 
