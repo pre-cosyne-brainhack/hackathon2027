@@ -1,10 +1,16 @@
 # Changelog
 
-## 0.1.3
+## 0.1.4
 
 #### 🏠 Internal
 
 - Added the organization logo, its DANDI and torch_brain edition, the scripts that draw them and an artist's statement, under `docs/branding` ([#2](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/2))
+
+## 0.1.3
+
+#### 🚀 Enhancement
+
+- Made clear that organizing Track A projects in advance is optional, added FAQ answers on visas, meals, and attendance, and gave every FAQ question its own address ([#5](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/5))
 
 ## 0.1.2
 

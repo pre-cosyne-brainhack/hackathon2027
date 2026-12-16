@@ -11,7 +11,12 @@ describe("element lookups", () => {
     expectIdContract({ html: readIndexHtml(), lookups: [getShell, getElements] });
   });
 
+  // An FAQ question's id is there to be linked to from outside (`faq/#visa`); src/ui/faq.ts finds
+  // it through the URL's fragment, not through a lookup.
   it.each(["faq/index.html", "code-of-conduct/index.html"])("%s and the shell's lookups agree", (file) => {
-    expectIdContract({ html: readIndexHtml(undefined, file), lookups: [getShell] });
+    const html = readIndexHtml(undefined, file);
+    const page = new DOMParser().parseFromString(html, "text/html");
+    const questionIds = Array.from(page.querySelectorAll(".faq details[id]"), (question) => question.id);
+    expectIdContract({ html, lookups: [getShell], pageOnly: questionIds });
   });
 });
