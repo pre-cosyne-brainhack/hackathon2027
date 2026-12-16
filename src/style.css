@@ -1126,10 +1126,6 @@ details summary::marker {
 details > p {
   margin-left: 1.1rem;
 }
-.faq-more {
-  margin: 1rem 0 0 !important;
-}
-
 .conduct {
   max-width: 54rem;
   margin-right: auto;
