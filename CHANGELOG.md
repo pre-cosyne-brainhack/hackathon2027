@@ -1,10 +1,16 @@
 # Changelog
 
-## 0.1.4
+## 0.1.5
 
 #### 🏠 Internal
 
 - Added the organization logo, its DANDI and torch_brain edition, the scripts that draw them from a YAML geometry file and an artistic statement, under `docs/branding` ([#2](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/2))
+
+## 0.1.4
+
+#### 🚀 Enhancement
+
+- Listed the organizers' contact email in every page's footer, the FAQ and the code of conduct's reporting section ([#9](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/9))
 
 ## 0.1.3
 
