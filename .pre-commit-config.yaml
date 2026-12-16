@@ -23,10 +23,10 @@ repos:
     hooks:
       - id: prettier
         name: prettier
-        # The repo's own prettier rather than an isolated hook environment: the config
-        # re-exports @brain-bbqs/config/prettier, which resolves only from the app's
-        # node_modules. Requires `npm ci` first.
-        entry: npx --no -- prettier --write --ignore-unknown --config configs/prettier.config.js
+        # The repo's own prettier rather than an isolated hook environment: package.json's
+        # `prettier` key names @brain-bbqs/config/prettier, which resolves only from the
+        # app's node_modules. Requires `npm ci` first.
+        entry: npx --no -- prettier --write --ignore-unknown
         language: system
         types: [text]
       - id: eslint
