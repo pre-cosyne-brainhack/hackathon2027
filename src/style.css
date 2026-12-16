@@ -82,7 +82,6 @@ html {
   scroll-margin-top: 4.5rem;
 }
 
-/* An underline at the font's default depth hides the underscore in torch_brain. */
 a {
   text-underline-offset: 0.25em;
 }
