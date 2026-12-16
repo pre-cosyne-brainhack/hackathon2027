@@ -45,10 +45,10 @@
   /* Map tiles are drawn light; the dark theme dims and inverts them rather than glaring. */
   --map-filter: none;
   --map-pin-text: #ffffff;
-  /* One pin color per way of getting to Mila; the blue line's is the metro line's own blue. */
+  /* One pin color per way of getting to Mila, the metro's blue and orange lines in their own colors. */
   --map-pin-walk: #15803d;
   --map-pin-blue-line: #0369a1;
-  --map-pin-downtown: #1c2333;
+  --map-pin-downtown: #c2410c;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -59,7 +59,7 @@
     --map-pin-text: #12141c;
     --map-pin-walk: #4ade80;
     --map-pin-blue-line: #38bdf8;
-    --map-pin-downtown: #e8eaf2;
+    --map-pin-downtown: #fb923c;
   }
 }
 
@@ -70,7 +70,7 @@
   --map-pin-text: #12141c;
   --map-pin-walk: #4ade80;
   --map-pin-blue-line: #38bdf8;
-  --map-pin-downtown: #e8eaf2;
+  --map-pin-downtown: #fb923c;
 }
 
 html {
@@ -200,14 +200,6 @@ a {
   backdrop-filter: blur(6px);
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-top: 2rem;
-}
-
 a.hero-kicker {
   text-decoration: none;
 }
@@ -273,21 +265,6 @@ a.hero-kicker:hover {
   color: var(--muted);
   cursor: default;
 }
-.hero .cta[aria-disabled="true"] {
-  border-color: var(--hero-glass-border);
-  background: var(--hero-glass);
-  color: var(--hero-muted);
-}
-
-.cta-secondary {
-  border-color: var(--hero-glass-border);
-  background: var(--hero-glass);
-  color: var(--hero-text);
-}
-.cta-secondary:hover {
-  background: var(--hero-glass-hover);
-}
-
 .cta-outline {
   border-color: var(--accent);
   color: var(--accent);
@@ -1327,7 +1304,6 @@ details > p {
   .page-nav,
   .hero-photo,
   .header-actions,
-  .hero-actions,
   .schedule-actions,
   .hotel-map,
   .map-legend,

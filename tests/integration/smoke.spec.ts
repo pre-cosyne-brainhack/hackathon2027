@@ -187,25 +187,22 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
 
   test("shows applications as opening soon, with nothing to follow", async ({ page }) => {
     await page.goto("/");
-    for (const id of ["#hero-apply", "#apply-cta"]) {
-      await expect(page.locator(id)).toHaveText("Applications open soon");
-      await expect(page.locator(id)).not.toHaveAttribute("href");
-      await expect(page.locator(id)).toHaveAttribute("aria-disabled", "true");
-    }
+    const cta = page.locator("#apply-cta");
+    await expect(cta).toHaveText("Applications open soon");
+    await expect(cta).not.toHaveAttribute("href");
+    await expect(cta).toHaveAttribute("aria-disabled", "true");
   });
 
   test("previews the open state from the ?test&applications_open injection", async ({ page }) => {
     await page.goto("/?test&applications_open");
-    for (const id of ["#hero-apply", "#apply-cta"]) {
-      await expect(page.locator(id)).toHaveText("Apply now");
-      await expect(page.locator(id)).toHaveAttribute("href", /test-injection/);
-    }
+    await expect(page.locator("#apply-cta")).toHaveText("Apply now");
+    await expect(page.locator("#apply-cta")).toHaveAttribute("href", /test-injection/);
     await expect(page.locator("#apply-status")).toContainText("open");
   });
 
   test("boots for real when ?test names nothing to fake", async ({ page }) => {
     await page.goto("/?test");
-    await expect(page.locator("#hero-apply")).toHaveText("Applications open soon");
+    await expect(page.locator("#apply-cta")).toHaveText("Applications open soon");
   });
 
   test("stacks the schedule's tracks on a phone, naming each one", async ({ page }) => {

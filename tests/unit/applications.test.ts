@@ -11,7 +11,7 @@ describe("applyState", () => {
     const state = applyState("https://forms.example/apply");
     expect(state.href).toBe("https://forms.example/apply");
     expect(state.label).toBe("Apply now");
-    expect(state.status).toMatch(/open/i);
+    expect(state.status.join(" ")).toMatch(/open/i);
   });
 
   it("ships with applications closed until the form is announced", () => {

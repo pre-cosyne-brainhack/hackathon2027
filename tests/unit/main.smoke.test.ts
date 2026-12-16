@@ -14,10 +14,10 @@ beforeAll(async () => {
 });
 
 describe("main.ts boot", () => {
-  it.each(["hero-apply", "apply-cta"])("leaves %s disabled while applications are closed", (id) => {
-    expect(el(id).hasAttribute("href")).toBe(false);
-    expect(el(id).getAttribute("aria-disabled")).toBe("true");
-    expect(el(id).textContent).toBe(CLOSED_STATE.label);
+  it("leaves the call to action disabled while applications are closed", () => {
+    expect(el("apply-cta").hasAttribute("href")).toBe(false);
+    expect(el("apply-cta").getAttribute("aria-disabled")).toBe("true");
+    expect(el("apply-cta").textContent).toBe(CLOSED_STATE.label);
   });
 
   it("loads both maps' OpenStreetMap content", () => {
@@ -44,7 +44,7 @@ describe("main.ts boot", () => {
   });
 
   it("says applications are not open yet", () => {
-    expect(el("apply-status").textContent).toBe(CLOSED_STATE.status);
+    expect(el("apply-status").innerHTML).toBe(CLOSED_STATE.status.join("<br>"));
   });
 
   it("flips the theme from the header toggle and remembers the choice", () => {

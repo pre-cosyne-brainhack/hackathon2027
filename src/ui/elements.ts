@@ -10,7 +10,7 @@ export function getShell() {
   };
 }
 
-/** What only the home page carries: the application calls to action, the schedule's buttons, the
+/** What only the home page carries: the application's call to action, the schedule's buttons, the
  * currency toggle and the two maps. */
 export function getElements() {
   return {
@@ -21,7 +21,7 @@ export function getElements() {
       required<HTMLButtonElement>("schedule-calendar-a"),
       required<HTMLButtonElement>("schedule-calendar-b"),
     ],
-    applyLinks: [required<HTMLAnchorElement>("hero-apply"), required<HTMLAnchorElement>("apply-cta")],
+    applyLink: required<HTMLAnchorElement>("apply-cta"),
     applyStatus: required<HTMLParagraphElement>("apply-status"),
     venueMap: required<HTMLIFrameElement>("venue-map"),
     stay: required<HTMLElement>("stay"),
