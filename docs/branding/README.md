@@ -32,12 +32,12 @@ Its tiles answer the right side's content: a diamond for 1, a ring for 0, and a 
 ## Redrawing it
 
 ```bash
-pip install shapely
+pip install shapely pyyaml
 python docs/branding/make_logo.py
 python docs/branding/make_logo_dandi_torchbrain.py
 ```
 
-`geometry.py` holds the numbers both scripts draw from: the fold centerlines and the digits' positions, the flame's outline and the hat's shapes.
+`geometry.yaml` holds the numbers both scripts draw from: the fold centerlines and the digits' positions, the flame's outline and the hat's shapes.
 `make_logo.py` draws the organization logo in its four versions, and `make_logo_dandi_torchbrain.py` draws the 2027 edition around it.
 The colors, and how far a motif may shrink to fit a cut tile, are constants at the top of `make_logo.py`; the line weights and tile size are the arguments of its `brain()`.
 `logo-avatar.png` is rendered from `logo.svg` by hand; redo it after changing the logo.

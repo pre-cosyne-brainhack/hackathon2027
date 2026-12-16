@@ -1,14 +1,15 @@
 """Draws the DANDI and torch_brain edition of the logo: the organization logo inside the torch_brain flame, wearing the DANDI hat.
 
-Usage: python make_logo_dandi_torchbrain.py    (needs shapely)
+Usage: python make_logo_dandi_torchbrain.py    (needs shapely and pyyaml)
 """
 
 from pathlib import Path
 
-from geometry import FLAME, HAT_BAND, HAT_BRIM, HAT_CROWN, HAT_TOP
-from make_logo import DARK, LIGHT, brain, n
+from make_logo import DARK, GEOMETRY, LIGHT, brain, n
 
 HERE = Path(__file__).parent
+FLAME = GEOMETRY["flame"]
+HAT = GEOMETRY["hat"]
 
 # Where the brain sits in the flame, and the hat on the brain (position, tilt in degrees, scale).
 BRAIN_AT = (21.0, 21.0, 0.67)
@@ -35,15 +36,12 @@ def flame():
 def hat(halo):
     """The DANDI hat, with a halo so it stays clear of the brain's outline."""
     x, y, tilt, scale = HAT_AT
-    shapes = (
-        f'<ellipse cx="{HAT_BRIM[0]}" cy="{HAT_BRIM[1]}" rx="{HAT_BRIM[2]}" ry="{HAT_BRIM[3]}"/>'
-        f'<path d="{HAT_BAND}"/>'
-        f'<ellipse cx="{HAT_TOP[0]}" cy="{HAT_TOP[1]}" rx="{HAT_TOP[2]}" ry="{HAT_TOP[3]}"/>'
-    )
+    brim, top = (" ".join(f'{k}="{v}"' for k, v in HAT[part].items()) for part in ("brim", "top"))
+    shapes = f'<ellipse {brim}/><path d="{HAT["band"]}"/><ellipse {top}/>'
     body = (
-        f'<ellipse cx="{HAT_BRIM[0]}" cy="{HAT_BRIM[1]}" rx="{HAT_BRIM[2]}" ry="{HAT_BRIM[3]}" fill="#000000"/>'
-        f'<path d="{HAT_BAND}" fill="#FFFFFF"/><path d="{HAT_CROWN}" fill="#000000"/>'
-        f'<ellipse cx="{HAT_TOP[0]}" cy="{HAT_TOP[1]}" rx="{HAT_TOP[2]}" ry="{HAT_TOP[3]}" fill="#000000"/>'
+        f'<ellipse {brim} fill="#000000"/>'
+        f'<path d="{HAT["band"]}" fill="#FFFFFF"/><path d="{HAT["crown"]}" fill="#000000"/>'
+        f'<ellipse {top} fill="#000000"/>'
     )
     return (
         f'<g transform="translate({x} {y}) rotate({tilt}) scale({scale}) translate(-368 -452)">'

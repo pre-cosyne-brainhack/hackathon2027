@@ -3,7 +3,7 @@
 The right hemisphere is the 2025 (Montreal) logo's: its folds, digits and red squares.
 The left hemisphere mirrors those folds and swaps the digits for tilework, after the 2026 (Lisbon) logo.
 
-Usage: python make_logo.py    (needs shapely)
+Usage: python make_logo.py    (needs shapely and pyyaml)
 """
 
 import math
@@ -12,9 +12,12 @@ from pathlib import Path
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import polylabel, unary_union
 
-from geometry import FOLDS, GLYPHS
+import yaml
 
 HERE = Path(__file__).parent
+GEOMETRY = yaml.safe_load((HERE / "geometry.yaml").read_text())
+FOLDS = GEOMETRY["folds"]
+GLYPHS = GEOMETRY["glyphs"]
 
 LIGHT = {"ink": "#14263F", "blue": "#2A5CA8", "pale": "#DCE7F5", "red": "#E5383B", "gold": "#F0BD52", "paper": "#FFFFFF"}
 DARK = {"ink": "#EAF0F8", "blue": "#5B8FE0", "pale": "#22395C", "red": "#FF5A5F", "gold": "#FFE2A0", "paper": "#0E1A2B"}
@@ -116,9 +119,9 @@ def tiles(free, pitch, theme):
                 if half >= smallest:
                     motifs.append((spot.x, spot.y, half, a + b))
     accents = set()
-    for kind, gx, gy, *_ in GLYPHS:
-        if kind == "red":
-            accents.add(min(motifs, key=lambda m: math.dist(m[:2], (gx, gy)))[:2])
+    for g in GLYPHS:
+        if g["kind"] == "red":
+            accents.add(min(motifs, key=lambda m: math.dist(m[:2], (g["x"], g["y"])))[:2])
     for x, y, half, parity in motifs:
         mx = 100 - x
         diamond = f"M{n(mx)} {n(y - half)}L{n(mx + half)} {n(y)}L{n(mx)} {n(y + half)}L{n(mx - half)} {n(y)}Z"
@@ -155,8 +158,8 @@ def brain(theme, fold_width=2.0, glyph_weight=1.1, pitch=5.6):
     out += f'<path d="{left_folds}" {stroke}/>'
     out += f'<path d="{right_fill}" fill="{theme["paper"]}"/>'
     out += f'<path d="{right_folds}" {stroke}/>'
-    for kind, x, y, *rest in GLYPHS:
-        out += glyph(kind, x, y, rest[0] if rest else 0, theme, glyph_weight)
+    for g in GLYPHS:
+        out += glyph(g["kind"], g["x"], g["y"], g.get("length", 0), theme, glyph_weight)
     return out
 
 

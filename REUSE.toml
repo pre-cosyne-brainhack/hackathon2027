@@ -31,7 +31,7 @@ SPDX-License-Identifier = "Apache-2.0"
 # pics/dandi-logo-square.svg in dandi/artwork) and the outline of the torch_brain logo's flame.
 [[annotations]]
 path = [
-  "docs/branding/geometry.py",
+  "docs/branding/geometry.yaml",
   "docs/branding/logo-dandi-torchbrain.svg",
   "docs/branding/logo-dandi-torchbrain-dark.svg",
 ]
