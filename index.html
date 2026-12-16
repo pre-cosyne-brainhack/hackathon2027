@@ -598,23 +598,6 @@
           <strong>blue line</strong>, so the easiest places to stay are within walking distance or along the blue line.
           From downtown, change to the blue line at Jean-Talon.
         </p>
-        <!-- Shown by src/ui/units.ts, which rewrites every distance and rate below in the chosen units. -->
-        <div id="unit-controls" class="unit-controls" hidden>
-          <div class="unit-control">
-            <span id="distance-label">Distances in</span>
-            <div id="distance-toggle" class="seg small" role="group" aria-labelledby="distance-label">
-              <button type="button" data-distance="km" class="active" aria-pressed="true">km</button>
-              <button type="button" data-distance="mi" aria-pressed="false">mi</button>
-            </div>
-          </div>
-          <div class="unit-control">
-            <span id="currency-label">Prices in</span>
-            <div id="currency-toggle" class="seg small" role="group" aria-labelledby="currency-label">
-              <button type="button" data-currency="CAD" class="active" aria-pressed="true">CA$</button>
-              <button type="button" data-currency="USD" aria-pressed="false">US$</button>
-            </div>
-          </div>
-        </div>
         <!-- Drawn by src/ui/hotelMap.ts from src/lib/hotels.ts; hidden until then, so a page without JS
              shows only the cards below. -->
         <div
@@ -632,6 +615,23 @@
           <li class="legend-line legend-metro-blue">Blue metro line</li>
           <li class="legend-line legend-metro-orange">Orange metro line</li>
         </ul>
+        <!-- Shown by src/ui/units.ts, which rewrites the distances and rates on the map and cards in these units. -->
+        <div id="unit-controls" class="unit-controls" hidden>
+          <div class="unit-control">
+            <span id="distance-label">Distances in</span>
+            <div id="distance-toggle" class="seg small" role="group" aria-labelledby="distance-label">
+              <button type="button" data-distance="km" class="active" aria-pressed="true">km</button>
+              <button type="button" data-distance="mi" aria-pressed="false">mi</button>
+            </div>
+          </div>
+          <div class="unit-control">
+            <span id="currency-label">Prices in</span>
+            <div id="currency-toggle" class="seg small" role="group" aria-labelledby="currency-label">
+              <button type="button" data-currency="CAD" class="active" aria-pressed="true">CA$</button>
+              <button type="button" data-currency="USD" aria-pressed="false">US$</button>
+            </div>
+          </div>
+        </div>
         <div class="hotel-group" data-group="walk">
           <h3 class="hotel-group-title">Walk to Mila</h3>
           <p class="hotel-group-note">
