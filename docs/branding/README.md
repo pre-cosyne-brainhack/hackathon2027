@@ -16,10 +16,10 @@ The Pre-COSYNE Brainhack organization logo, and the scripts that draw it.
 
 COSYNE alternates between Lisbon and Montreal.
 So our logo reflects the spirit of both cities:
-Lisbon's, in 2026, covered it in blue tile.
-That was a nod to the azulejo, the painted, glazed tile that has dressed Lisbon's churches, palaces and house fronts for five centuries, most famously in cobalt blue on white.
-Montréal's, in 2025, wrote the brain in binary: 0s and 1s tucked between the folds, and a few red squares where something stands out - the original design of the 2025 hackathon logo.
-It was a nod to the city's place in machine learning: Montréal is home to Mila, the institute Yoshua Bengio founded and one of the largest academic deep-learning labs in the world.
+
+- Lisbon's, covered it in blue tile - a nod to the azulejo, the painted, glazed tile that has dressed Lisbon's churches, palaces and house fronts for five centuries, most famously in cobalt blue on white.
+- Montréal's, the brain in binary, inspired by Mila, the institute Yoshua Bengio founded and one of the largest academic deep-learning labs in the world - the original design of the 2025 hackathon logo.
+
 For 2027 the event is co-organized by the Center for Open Neuroscience (CON) and torch_brain.
 CON leads the DANDI project, whose hat is recognizable; likewise, the unique aspect of the torch_brain logo is the background aflame.
 
