@@ -16,7 +16,9 @@ The Pre-COSYNE Brainhack organization logo, and the scripts that draw it.
 
 The Pre-COSYNE Brainhack follows COSYNE from city to city, and its logo has changed with it.
 Montréal's, in 2025, wrote the brain in binary: 0s and 1s tucked between the folds, and a few red squares where something stands out.
+It was a nod to the city's place in machine learning: Montréal is home to Mila, the institute Yoshua Bengio founded and one of the largest academic deep-learning labs in the world.
 Lisbon's, in 2026, covered it in blue tile.
+That was a nod to the azulejo, the painted, glazed tile that has dressed Lisbon's churches, palaces and house fronts for five centuries, most famously in cobalt blue on white.
 For 2027 the event comes back to Montréal, so this logo keeps both, one to a hemisphere.
 
 The two halves say the same thing in different hands.
