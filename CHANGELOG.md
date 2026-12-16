@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3
+
+#### 🚀 Enhancement
+
+- Listed the organizers' contact email in every page's footer, the FAQ and the code of conduct's reporting section ([#9](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/9))
+
 ## 0.1.2
 
 #### 🚀 Enhancement
