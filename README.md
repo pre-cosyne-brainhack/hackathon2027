@@ -7,6 +7,6 @@
   </p>
 </p>
 
-This repository is the source for the website of the [Pre-COSYNE Brainhack 2027](https://pre-cosyne-brainhack.github.io/hackathon2027).
+This repository contains the source for the [Pre-COSYNE Brainhack 2027](https://pre-cosyne-brainhack.github.io/hackathon2027) website.
 
-Join us for two days of open hacking and hands-on torch_brain training at Mila, Montréal, on March 9–10, 2027, right before COSYNE!
+The event offers two days of open hacking and hands-on torch_brain training at Mila in Montréal on March 9–10, 2027, just before COSYNE.

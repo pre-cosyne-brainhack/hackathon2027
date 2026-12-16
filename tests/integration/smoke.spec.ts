@@ -88,6 +88,17 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
     await expect(distance).toHaveText(/ mi$/);
   });
 
+  test("opens a shared link in its units, and keeps the address in step with the toggles", async ({ page }) => {
+    await page.route("https://tile.openstreetmap.org/**", (route) => route.abort());
+    await page.goto("/?distance=mi&currency=USD#stay");
+    await expect(page.locator('[data-hotel="laurence"] [data-stat="price"]')).toHaveText("~US$70–175");
+    await expect(page.locator('[data-hotel="laurence"] [data-stat="distance"]')).toHaveText(/ mi$/);
+    await page.locator('#currency-toggle [data-currency="CAD"]').click();
+    await expect(page).toHaveURL(/\/\?distance=mi#stay$/);
+    await page.locator('#distance-toggle [data-distance="km"]').click();
+    await expect(page).toHaveURL(/\/#stay$/);
+  });
+
   for (const track of ["a", "b"] as const) {
     test(`downloads Track ${track.toUpperCase()}'s schedule as a calendar file`, async ({ page }) => {
       await page.goto("/#schedule");

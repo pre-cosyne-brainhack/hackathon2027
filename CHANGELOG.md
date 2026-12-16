@@ -1,10 +1,26 @@
 # Changelog
 
-## 0.1.1
+## 0.1.3
 
 #### 🏠 Internal
 
 - Added the organization logo, its DANDI and torch_brain edition, and the scripts that draw them, under `docs/branding` ([#2](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/2))
+
+## 0.1.2
+
+#### 🚀 Enhancement
+
+- Moved the distance and currency toggles below the hotel map, and kept their choice in the page's address so a shared link opens in it ([#8](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/8))
+
+#### 🏠 Internal
+
+- Moved the spell checker's and formatter's settings into the pre-commit config and `package.json`, and folded the TypeScript config into the root `tsconfig.json` ([#8](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/8))
+
+## 0.1.1
+
+#### 🚀 Enhancement
+
+- Tightened the wording of the home page, FAQ and code of conduct, and clarified that the event fills the two days before COSYNE ([#4](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/4))
 
 ## 0.1.0
 

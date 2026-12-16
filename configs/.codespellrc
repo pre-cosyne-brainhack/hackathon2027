@@ -1,4 +1,0 @@
-[codespell]
-skip = package-lock.json,LICENSES/*,./LICENSES/*,*.svg,*.png,*.jpg,*.jpeg,*.gif,*.ico,dist,node_modules
-# vitest's afterAll hook reads as "after all" to codespell.
-ignore-words-list = afterall
