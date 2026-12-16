@@ -1,10 +1,16 @@
 # Changelog
 
-## 0.1.3
+## 0.1.4
 
 #### 🚀 Enhancement
 
 - Listed the organizers' contact email in every page's footer, the FAQ and the code of conduct's reporting section ([#9](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/9))
+
+## 0.1.3
+
+#### 🚀 Enhancement
+
+- Made clear that organizing Track A projects in advance is optional, added FAQ answers on visas, meals, and attendance, and gave every FAQ question its own address ([#5](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/5))
 
 ## 0.1.2
 
