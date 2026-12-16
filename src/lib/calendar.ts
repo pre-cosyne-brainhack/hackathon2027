@@ -32,7 +32,7 @@ export interface CalendarOptions {
 
 export const TRACK_NAMES: Record<Track, string> = {
   a: "Track A (open hacking)",
-  b: "Track B (torch_brain training)",
+  b: "Track B (TorchBrain training)",
 };
 
 /** A session the page gives no end time for is put down as this long. */

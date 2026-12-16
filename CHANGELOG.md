@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.5
+
+#### 🚀 Enhancement
+
+- Spelled the co-host's name TorchBrain throughout the site, its schedule and calendar files ([#10](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/10))
+
 ## 0.1.4
 
 #### 🚀 Enhancement
