@@ -1,1 +1,0 @@
-import{t as e}from"./shell-upS_MQ60.js";function t(){let e=()=>{let e=document.getElementById(window.location.hash.slice(1));e instanceof HTMLDetailsElement&&(e.open=!0)};e(),window.addEventListener(`hashchange`,e)}e(),t();
