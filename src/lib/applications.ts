@@ -18,7 +18,7 @@ export interface ApplyState {
 export const CLOSED_STATE: ApplyState = {
   href: null,
   label: "Applications open soon",
-  status: ["Applications are not open yet.", "Join the mailing list to hear the moment they are."],
+  status: ["Applications are not yet open.", "Join the mailing list to be notified when they open."],
 };
 
 /** The state for a given application form, closed when there is none. */
@@ -27,6 +27,6 @@ export function applyState(url: string | null): ApplyState {
   return {
     href: url,
     label: "Apply now",
-    status: ["Applications are open!", "Space is limited, so apply early."],
+    status: ["Applications are open.", "Space is limited, so apply early."],
   };
 }
