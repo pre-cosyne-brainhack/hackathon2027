@@ -6,3 +6,30 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 The Pre-COSYNE Brainhack organizers"
 SPDX-License-Identifier = "MIT"
 
+# The hero and social-preview photo, reused from the 2025 edition's site.
+[[annotations]]
+path = "public/montreal-skyline.webp"
+precedence = "override"
+SPDX-FileCopyrightText = "Arild Vågen, via Wikimedia Commons"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# The co-hosts' logos: the Center for Open Neuroscience's (as in the BBQS web-app template), and
+# torch_brain's, cropped and resized from docs/source/_static/torch_brain_logo.png in its repository.
+[[annotations]]
+path = "src/assets/con-logo.png"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Center for Open Neuroscience"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "src/assets/torch-brain-logo.png"
+precedence = "override"
+SPDX-FileCopyrightText = "The torch_brain authors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# The hotel map's metro stations, from the STM's open GTFS feed; the code around them stays MIT.
+[[annotations]]
+path = "src/lib/metro.ts"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Société de transport de Montréal"
+SPDX-License-Identifier = "CC-BY-4.0"

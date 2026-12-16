@@ -1,6 +1,6 @@
 {
   "name": "hackathon2027",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "The website of the Pre-COSYNE Brainhack 2027, a two-day hackathon at Mila in Montréal before COSYNE 2027.",
   "type": "module",
   "license": "MIT",
@@ -13,6 +13,8 @@
     "test:watch": "vitest --config configs/vitest.config.ts",
     "test:coverage": "vitest run --coverage --config configs/vitest.config.ts",
     "test:integration": "playwright test --config configs/playwright.config.ts",
+    "test:chromatic": "playwright test --config configs/playwright.chromatic.config.ts",
+    "test:production": "playwright test --config configs/playwright.production.config.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint --config configs/eslint.config.js .",
     "format": "prettier --config configs/prettier.config.js --write .",
@@ -21,10 +23,13 @@
   "devDependencies": {
     "@brain-bbqs/config": "^0.2.1",
     "@brain-bbqs/test-utils": "^0.3.0",
+    "@chromatic-com/playwright": "^0.14.12",
     "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.48.0",
+    "@types/leaflet": "^1.9.23",
     "@types/node": "^22.9.0",
     "@vitest/coverage-v8": "^5.0.0",
+    "chromatic": "^18.19.1",
     "eslint": "^9.39.5",
     "jsdom": "^25.0.0",
     "prettier": "^3.3.0",
@@ -34,6 +39,8 @@
     "vitest": "^5.0.0"
   },
   "dependencies": {
-    "@brain-bbqs/ui": "^0.4.0"
+    "@brain-bbqs/ui": "^0.4.0",
+    "@brain-bbqs/utils": "^0.2.0",
+    "leaflet": "^1.9.4"
   }
 }

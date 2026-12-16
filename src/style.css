@@ -1,0 +1,1374 @@
+/* The theme tokens, page defaults, header grid, theme toggle and cards come from @brain-bbqs/ui,
+   as in every app built from the BBQS web-app template. Everything below the imports is this site's
+   own: the hero, the navigation, the about section and its tracks, the schedule, the venue and
+   hotels, the FAQ and code-of-conduct pages, and the footer.
+   CSS allows @import only at the top, so every rule below follows the shared ones. */
+@import "@brain-bbqs/ui/styles/tokens.css";
+@import "@brain-bbqs/ui/styles/base.css";
+@import "@brain-bbqs/ui/styles/shell.css";
+@import "@brain-bbqs/ui/styles/controls.css";
+@import "@brain-bbqs/ui/styles/segmented.css";
+
+/* ------------------------------------------------------------------------------------------ */
+/* Tokens and knobs */
+/* ------------------------------------------------------------------------------------------ */
+
+:root {
+  --page-max-width: 1200px;
+  --page-padding: 0.5rem 1rem 2rem;
+  --code-font: var(--mono);
+
+  /* Track A follows the shared accent; Track B is an orange far enough from it in hue that the
+     two stay apart for a blue-yellow colour deficiency too. */
+  --track-a: var(--accent);
+  --track-a-soft: var(--accent-soft);
+  --track-b: #c2410c;
+  --track-b-soft: #fdece1;
+
+  /* The hero sits on a night photo in both themes, so its colours are the same in both. */
+  --hero-bg: #0d1024;
+  --hero-text: #ffffff;
+  --hero-muted: rgb(255 255 255 / 0.84);
+  --hero-scrim-top: rgb(9 11 28 / 0.62);
+  --hero-scrim-mid: rgb(9 11 28 / 0.38);
+  --hero-scrim-bottom: rgb(9 11 28 / 0.9);
+  --hero-glass: rgb(255 255 255 / 0.12);
+  --hero-glass-hover: rgb(255 255 255 / 0.22);
+  --hero-glass-border: rgb(255 255 255 / 0.38);
+
+  /* The primary call to action keeps the light theme's indigo in both themes: white text on the
+     dark theme's lighter accent would fall short of AA contrast. */
+  --cta: #4f46e5;
+  --cta-hover: #4338ca;
+  --cta-text: #ffffff;
+
+  /* Map tiles are drawn light; the dark theme dims and inverts them rather than glaring. */
+  --map-filter: none;
+  --map-pin-text: #ffffff;
+  /* One pin color per way of getting to Mila; the blue and orange ones also draw those metro lines. */
+  --map-pin-walk: #15803d;
+  --map-pin-blue-line: #0369a1;
+  --map-pin-downtown: #c2410c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --track-b: #fb923c;
+    --track-b-soft: #3a2417;
+    --map-filter: invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(0.9);
+    --map-pin-text: #12141c;
+    --map-pin-walk: #4ade80;
+    --map-pin-blue-line: #38bdf8;
+    --map-pin-downtown: #fb923c;
+  }
+}
+
+:root[data-theme="dark"] {
+  --track-b: #fb923c;
+  --track-b-soft: #3a2417;
+  --map-filter: invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(0.9);
+  --map-pin-text: #12141c;
+  --map-pin-walk: #4ade80;
+  --map-pin-blue-line: #38bdf8;
+  --map-pin-downtown: #fb923c;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Section headings land below the sticky navigation rather than under it. */
+[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+/* An underline at the font's default depth hides the underscore in torch_brain. */
+a {
+  text-underline-offset: 0.25em;
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Hero */
+/* ------------------------------------------------------------------------------------------ */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--hero-bg);
+  color: var(--hero-text);
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    var(--hero-scrim-top) 0%,
+    var(--hero-scrim-mid) 45%,
+    var(--hero-scrim-bottom) 100%
+  );
+}
+
+.hero-inner {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 1rem 1rem 3.5rem;
+  text-align: center;
+}
+
+.hero .header-logo {
+  height: 3.5rem;
+}
+
+.hero-kicker {
+  margin: 0;
+  color: var(--hero-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero .theme-toggle {
+  background: var(--hero-glass);
+  border-color: var(--hero-glass-border);
+  color: var(--hero-text);
+}
+.hero .theme-toggle:hover {
+  background: var(--hero-glass-hover);
+  color: var(--hero-text);
+}
+
+.hero h1 {
+  margin: 3rem 0 1rem;
+  font-size: clamp(2.3rem, 6.5vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.hero-year {
+  color: var(--hero-muted);
+  font-weight: 300;
+}
+
+.hero-tagline {
+  max-width: 42rem;
+  margin: 0 auto;
+  color: var(--hero-muted);
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  text-wrap: balance;
+}
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hero-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--hero-glass-border);
+  border-radius: 999px;
+  background: var(--hero-glass);
+  font-size: 0.95rem;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+a.hero-kicker {
+  text-decoration: none;
+}
+a.hero-kicker:hover {
+  color: var(--hero-text);
+}
+
+/* The FAQ and code-of-conduct pages: the same header, shorter, with the page's own title. */
+.hero-compact .hero-inner {
+  padding-bottom: 2.25rem;
+}
+.hero-compact h1 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+}
+
+/* On a phone the header keeps the logo and the toggle; the kicker repeats the facts below. */
+@media (max-width: 600px) {
+  .hero-kicker {
+    display: none;
+  }
+  .hero h1 {
+    margin-top: 2rem;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Calls to action */
+/* ------------------------------------------------------------------------------------------ */
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.3rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+.cta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cta-primary {
+  background: var(--cta);
+  color: var(--cta-text);
+}
+.cta-primary:hover {
+  background: var(--cta-hover);
+}
+
+/* Applications not open yet: an anchor with no href, drawn as a placeholder rather than a button. */
+.cta[aria-disabled="true"] {
+  border-style: dashed;
+  border-color: var(--border);
+  background: var(--accent-soft);
+  color: var(--muted);
+  cursor: default;
+}
+.cta-outline {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.cta-outline:hover {
+  background: var(--accent-soft);
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Section navigation */
+/* ------------------------------------------------------------------------------------------ */
+
+.page-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  backdrop-filter: blur(8px);
+}
+.page-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  list-style: none;
+}
+.page-nav a {
+  display: block;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.page-nav a:hover,
+.page-nav a[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* On a phone the links wrap onto a few rows, too tall to keep pinned over the page. */
+@media (max-width: 640px) {
+  .page-nav {
+    position: static;
+  }
+  .page-nav ul {
+    padding: 0.5rem;
+  }
+  .page-nav a {
+    padding: 0.3rem 0.6rem;
+  }
+  [id] {
+    scroll-margin-top: 1rem;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Sections */
+/* ------------------------------------------------------------------------------------------ */
+
+main {
+  font-size: 1.02rem;
+}
+
+.card {
+  padding: 1.5rem 1.75rem;
+}
+.card > h2 {
+  margin: 0 0 1rem;
+  font-size: 1.55rem;
+  letter-spacing: -0.01em;
+}
+.card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+.card p {
+  margin: 0 0 0.85rem;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.hotel-group + p.note {
+  margin-top: 1.5rem;
+}
+.card p.note:last-child {
+  margin-bottom: 0;
+}
+
+.eyebrow {
+  margin: 0 0 0.2rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Who, what, when and where: four cards opening the page, above Apply. */
+.glance {
+  margin: 1.25rem 0;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 0;
+}
+.fact {
+  padding: 1rem 1.2rem;
+  /* Longhands only: a border shorthand set from a var() beside a border-top would reach
+     Chromatic's archive with its values emptied. */
+  border-width: 4px 1px 1px;
+  border-style: solid;
+  border-color: var(--accent) var(--border) var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
+}
+.facts dt {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.facts dd {
+  margin: 0.3rem 0 0;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.facts address {
+  font-style: normal;
+}
+.fact-list {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+@media (max-width: 900px) {
+  .facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .card {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Tracks, and the shared DataLad and STAMPED start */
+/* ------------------------------------------------------------------------------------------ */
+
+.panel {
+  margin-top: 1.25rem;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.shared-start {
+  border-top: 4px solid var(--accent);
+  background: linear-gradient(160deg, var(--accent-soft), var(--card) 55%);
+}
+
+.stamped {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 0.6rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.stamped li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+}
+.stamped-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin-bottom: 0.3rem;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--card);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.stamped strong {
+  font-size: 0.92rem;
+}
+.stamped li > span:last-child {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.tracks {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.tracks .panel {
+  margin-top: 1.25rem;
+}
+@media (max-width: 760px) {
+  .tracks {
+    grid-template-columns: 1fr;
+  }
+}
+
+.track {
+  display: flex;
+  flex-direction: column;
+  border-top: 4px solid var(--track-color);
+}
+.track-a {
+  --track-color: var(--track-a);
+  --track-color-soft: var(--track-a-soft);
+}
+.track-b {
+  --track-color: var(--track-b);
+  --track-color-soft: var(--track-b-soft);
+}
+.track-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+.track-heading h3 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+.track .eyebrow {
+  color: var(--track-color);
+}
+.track-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--track-color-soft);
+  color: var(--track-color);
+}
+.track-lede {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.track ul {
+  margin: 0 0 1rem;
+  padding-left: 1.2rem;
+}
+.track li {
+  margin-bottom: 0.5rem;
+}
+.track li::marker {
+  color: var(--track-color);
+}
+.track-aside {
+  margin-top: auto !important;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  background: var(--track-color-soft);
+  font-size: 0.9rem;
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Schedule */
+/* ------------------------------------------------------------------------------------------ */
+
+.schedule-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+}
+.schedule-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.schedule-action:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.schedule-action.track-a svg {
+  color: var(--track-a);
+}
+.schedule-action.track-b svg {
+  color: var(--track-b);
+}
+
+.schedule-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.legend::before {
+  content: "";
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 3px;
+  background: var(--legend-color);
+}
+.legend-both {
+  --legend-color: var(--border);
+}
+.legend-a {
+  --legend-color: var(--track-a);
+}
+.legend-b {
+  --legend-color: var(--track-b);
+}
+
+.day {
+  margin-top: 1.75rem;
+}
+.day h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.day-tag {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pre-event {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pre-event li {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.pre-event li:last-child {
+  border-bottom: none;
+}
+.pre-event-when {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.schedule {
+  border-collapse: separate;
+  border-spacing: 0.35rem;
+  margin: 0 -0.35rem;
+  width: calc(100% + 0.7rem);
+}
+.schedule th {
+  padding: 0 0.75rem 0.15rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+}
+.schedule th.track-a {
+  color: var(--track-a);
+}
+.schedule th.track-b {
+  color: var(--track-b);
+}
+.schedule td {
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  background: var(--bg);
+  vertical-align: top;
+}
+.schedule td:first-child {
+  width: 8.25rem;
+  padding-left: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.schedule td.track-a,
+.schedule td.track-b {
+  width: 42%;
+  border-left: 4px solid var(--track-color);
+  background: var(--track-color-soft);
+}
+.schedule td.track-a {
+  --track-color: var(--track-a);
+  --track-color-soft: var(--track-a-soft);
+}
+.schedule td.track-b {
+  --track-color: var(--track-b);
+  --track-color-soft: var(--track-b-soft);
+}
+.schedule tr.featured td:not(:first-child) {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* On a phone the three columns become stacked blocks: each split row names its track in place of
+   the column headings it can no longer line up under. */
+@media (max-width: 640px) {
+  .schedule,
+  .schedule tbody,
+  .schedule tr,
+  .schedule td {
+    display: block;
+  }
+  .schedule {
+    width: 100%;
+    margin: 0;
+  }
+  .schedule thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .schedule tr {
+    display: grid;
+    grid-template-columns: 6.25rem 1fr;
+    gap: 0.35rem;
+    margin-bottom: 0.35rem;
+  }
+  .schedule td:first-child {
+    width: auto;
+    padding-top: 0.6rem;
+    font-size: 0.82rem;
+  }
+  .schedule tr.split td:first-child {
+    grid-row: span 2;
+  }
+  .schedule td.track-a,
+  .schedule td.track-b {
+    grid-column: 2;
+    width: auto;
+  }
+  .schedule td[data-track]::before {
+    content: attr(data-track);
+    display: block;
+    color: var(--track-color);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .pre-event li {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Venue and hotels */
+/* ------------------------------------------------------------------------------------------ */
+
+.venue {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 1.75rem;
+}
+.venue-name {
+  margin: 0 0 0.35rem !important;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.venue address {
+  font-style: normal;
+  line-height: 1.6;
+}
+.venue-links {
+  margin-top: 0.6rem !important;
+  font-size: 0.92rem;
+}
+.venue-notes {
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+}
+.venue-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 22rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  filter: var(--map-filter);
+}
+.venue-notes li {
+  margin-bottom: 0.5rem;
+}
+@media (max-width: 820px) {
+  .venue {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .venue-map {
+    min-height: 18rem;
+  }
+}
+
+.unit-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem 1.5rem;
+  margin: 1rem 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.unit-control {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hotel-map {
+  height: 26rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  /* Leaflet's panes stack up to z-index 1000; isolating the map keeps them under the sticky
+     navigation. */
+  isolation: isolate;
+  z-index: 0;
+}
+.hotel-map .leaflet-tile-pane {
+  filter: var(--map-filter);
+}
+.hotel-map .leaflet-control-attribution {
+  font-size: 0.7rem;
+}
+
+/* Scoped under .hotel-map so these outrank Leaflet's own rules, whichever stylesheet loads last. */
+.hotel-map .map-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--card);
+  border-radius: 50%;
+  box-shadow: 0 2px 6px var(--shadow);
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.hotel-map .map-pin-walk,
+.hotel-map .map-pin-blue-line,
+.hotel-map .map-pin-downtown {
+  background: var(--pin-color);
+  color: var(--map-pin-text);
+}
+.map-pin-walk,
+[data-group="walk"] {
+  --pin-color: var(--map-pin-walk);
+}
+.map-pin-blue-line,
+[data-group="blue-line"] {
+  --pin-color: var(--map-pin-blue-line);
+}
+.map-pin-downtown,
+[data-group="downtown"] {
+  --pin-color: var(--map-pin-downtown);
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  list-style: none;
+}
+.map-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.map-legend li::before {
+  content: "";
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--legend-color);
+}
+.legend-venue {
+  --legend-color: var(--cta);
+}
+.legend-walk {
+  --legend-color: var(--map-pin-walk);
+}
+.legend-blue-line {
+  --legend-color: var(--map-pin-blue-line);
+}
+.legend-downtown {
+  --legend-color: var(--map-pin-downtown);
+}
+.map-legend .legend-line::before {
+  width: 1.2rem;
+  height: 0.3rem;
+  border-radius: 2px;
+}
+.legend-metro-blue {
+  --legend-color: var(--map-pin-blue-line);
+}
+.legend-metro-orange {
+  --legend-color: var(--map-pin-downtown);
+}
+
+/* The metro lines and their stations, drawn by Leaflet as SVG under the pins. */
+.hotel-map .metro-line {
+  stroke-opacity: 0.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hotel-map .metro-line-blue {
+  stroke: var(--map-pin-blue-line);
+}
+.hotel-map .metro-line-orange {
+  stroke: var(--map-pin-downtown);
+}
+.hotel-map .metro-station {
+  fill: var(--card);
+  fill-opacity: 1;
+  stroke: var(--text);
+}
+
+.hotel-group {
+  margin-top: 1.75rem;
+}
+.hotel-group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.25rem;
+}
+.hotel-group-title::before {
+  content: "";
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--pin-color);
+}
+.card p.hotel-group-note {
+  max-width: 60rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.hotel-map .map-pin-venue {
+  background: var(--cta);
+  color: var(--cta-text);
+}
+.hotel-map .map-pin:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Leaflet's tooltips, in the page's own colors and type. */
+.hotel-map .leaflet-tooltip {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 4px 14px var(--shadow);
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+.hotel-map .leaflet-tooltip-top::before {
+  border-top-color: var(--card);
+}
+.hotel-map .leaflet-tooltip-left::before {
+  border-left-color: var(--card);
+}
+.hotel-map .leaflet-tooltip div {
+  display: flex;
+  flex-direction: column;
+}
+.hotel-map .leaflet-tooltip span {
+  color: var(--muted);
+}
+
+.hotels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.85rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hotel {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.hotel.is-highlighted {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.hotel-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+.hotel-pin {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--pin-color);
+  color: var(--map-pin-text);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.hotel h4 {
+  margin: 0.05rem 0 0;
+  font-size: 1.05rem;
+}
+.hotel p {
+  margin: 0 0 0.35rem;
+}
+.hotel .hotel-area {
+  margin: 0.35rem 0 0.5rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.hotel-stats {
+  margin: 0.35rem 0 0.6rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  background: var(--card);
+}
+.hotel-stats div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.15rem 0;
+}
+.hotel-stats dt {
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hotel-stats dd {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hotel .hotel-transit {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.hotel > a {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .hotel-map {
+    height: 20rem;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Apply */
+/* ------------------------------------------------------------------------------------------ */
+
+.apply {
+  border-top: 4px solid var(--accent);
+  background: linear-gradient(160deg, var(--accent-soft), var(--card) 60%);
+  text-align: center;
+}
+.apply p {
+  max-width: 40rem;
+  margin-right: auto;
+  margin-left: auto;
+}
+.apply-status {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.apply-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* FAQ and code of conduct */
+/* ------------------------------------------------------------------------------------------ */
+
+.faq details {
+  border-bottom: 1px solid var(--border);
+}
+.faq details:last-of-type {
+  border-bottom: none;
+}
+details summary {
+  padding: 0.85rem 0;
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+details summary::marker {
+  color: var(--accent);
+}
+details > p {
+  margin-left: 1.1rem;
+}
+.conduct {
+  max-width: 54rem;
+  margin-right: auto;
+  margin-left: auto;
+}
+.conduct > h2 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.2rem;
+}
+.conduct > h2:first-child {
+  margin-top: 0;
+}
+.conduct li {
+  margin-bottom: 0.5rem;
+}
+
+.editions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.edition {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1.5rem;
+}
+.edition-year {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.edition-number {
+  color: var(--accent);
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.edition-city {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.edition .edition-when {
+  font-weight: 700;
+}
+.edition-facts {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.edition-facts dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.edition-facts dd {
+  margin: 0.1rem 0 0;
+}
+.edition-link {
+  font-weight: 600;
+}
+.past-projects ul {
+  columns: 2 18rem;
+  column-gap: 2rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.past-projects li {
+  margin-bottom: 0.4rem;
+  break-inside: avoid;
+}
+@media (max-width: 640px) {
+  .edition {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .edition-year {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Footer */
+/* ------------------------------------------------------------------------------------------ */
+
+.site-footer {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.site-footer p {
+  margin: 0 0 0.35rem;
+}
+
+.cohosts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 2.25rem;
+  margin-bottom: 1.5rem;
+}
+.cohosts-label {
+  flex-basis: 100%;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cohost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.cohost:hover .cohost-name {
+  text-decoration: underline;
+}
+.cohost-logo {
+  display: block;
+  width: auto;
+  height: 3rem;
+}
+.cohost-logo-con {
+  height: 3.5rem;
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Print */
+/* ------------------------------------------------------------------------------------------ */
+
+/* The page prints in the light theme (src/ui/shell.ts sets it while printing), without what only
+   works on screen. The hero's colors are pointed at the page's, since its photo does not print. */
+@media print {
+  .page-nav,
+  .hero-photo,
+  .header-actions,
+  .schedule-actions,
+  .unit-controls,
+  .hotel-map,
+  .map-legend,
+  .venue-map,
+  .cohosts {
+    display: none !important;
+  }
+  .hero {
+    --hero-text: var(--text);
+    --hero-muted: var(--muted);
+    --hero-glass: transparent;
+    --hero-glass-border: var(--border);
+    background: none;
+  }
+  .hero::before {
+    display: none;
+  }
+  .hero-inner {
+    padding-bottom: 1rem;
+  }
+  .card {
+    box-shadow: none;
+  }
+  .schedule tr,
+  .hotel,
+  .track {
+    break-inside: avoid;
+  }
+  .schedule td,
+  .legend::before,
+  .hotel-pin,
+  .stamped-letter {
+    print-color-adjust: exact;
+  }
+
+  /* "Print or save as PDF" from the schedule: the event's name, dates and place, then the schedule. */
+  .print-schedule .site-header,
+  .print-schedule .hero-tagline,
+  .print-schedule main > :not(#schedule),
+  .print-schedule .site-footer {
+    display: none !important;
+  }
+  .print-schedule .hero h1 {
+    margin-top: 0;
+    font-size: 1.8rem;
+  }
+  .print-schedule .hero-facts {
+    margin-top: 0.75rem;
+  }
+  .print-schedule #schedule {
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cta,
+  .hotel {
+    transition: none;
+  }
+}

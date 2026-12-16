@@ -1,0 +1,20 @@
+import { describe, expect, it } from "vitest";
+import { APPLICATION_URL, CLOSED_STATE, applyState } from "../../src/lib/applications";
+
+describe("applyState", () => {
+  it("stays closed while there is no application form", () => {
+    expect(applyState(null)).toEqual(CLOSED_STATE);
+    expect(applyState(null).href).toBe(null);
+  });
+
+  it("points at the form once there is one", () => {
+    const state = applyState("https://forms.example/apply");
+    expect(state.href).toBe("https://forms.example/apply");
+    expect(state.label).toBe("Apply now");
+    expect(state.status.join(" ")).toMatch(/open/i);
+  });
+
+  it("ships with applications closed until the form is announced", () => {
+    expect(APPLICATION_URL).toBe(null);
+  });
+});

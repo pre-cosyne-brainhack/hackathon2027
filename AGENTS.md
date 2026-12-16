@@ -2,19 +2,24 @@
 
 ## What this repository is
 
-The website of the Pre-COSYNE Brainhack 2027: one static page, served from GitHub Pages at `pre-cosyne-brainhack.github.io/hackathon2027/`.
-It is built the way the [BBQS web-app template](https://github.com/brain-bbqs/bbqs-web-app-template) builds its apps (Vite and strict TypeScript, the shared `@brain-bbqs/*` packages, Vitest and Playwright, a version stamp and a What's New modal fed by `CHANGELOG.md`), so the conventions below are that template's, minus what a single advertising page has no use for (Storybook, Chromatic, Codecov, the setup skill).
+The website of the Pre-COSYNE Brainhack 2027: a home page plus FAQ and code-of-conduct pages, all static, served from GitHub Pages at `pre-cosyne-brainhack.github.io/hackathon2027/`.
+It is built the way the [BBQS web-app template](https://github.com/brain-bbqs/bbqs-web-app-template) builds its apps (Vite and strict TypeScript, the shared `@brain-bbqs/*` packages, Vitest and Playwright), so the conventions below are that template's, minus what an advertising site has no use for (the footer's version stamp, What's New modal and issue links, component Storybook, Codecov, the setup skill).
 
-| Where                      | What it is                                                                                                                                 |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `index.html`               | All of the page's content: hero, tracks, schedule, venue, hotels, apply, FAQ, code of conduct, hosts and footer. It reads fine with no JS. |
-| `src/style.css`            | The shared tokens, shell and controls from `@brain-bbqs/ui`, then this page's own rules.                                                   |
-| `src/main.ts`              | The wiring: the shell's three shared behaviors (version stamp, What's New, theme toggle), then the application state.                      |
-| `src/lib/applications.ts`  | `APPLICATION_URL`: null until applications open. Setting it is the one change that opens applications everywhere on the page.              |
-| `src/lib/testInjection.ts` | The `?test&...` live test injections (see `docs/README.md`).                                                                               |
-| `src/ui/`                  | The typed id lookups (`elements.ts`) and the DOM work for the apply buttons.                                                               |
-| `src/assets/logo.svg`      | A placeholder mark until the event logo is provided; replace the file (or point `index.html`'s two references at the new one).             |
-| `public/`                  | Files served as-is: the Montréal skyline photo, used by the hero and as the social-preview image.                                          |
+| Where                                 | What it is                                                                                                                                                                                                                                                                                              |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.html`                          | The home page: hero, who/what/when/where cards, apply, about and the two tracks, schedule, venue and its map, hotels and their map. It reads fine with no JS (the hotel map is the one part it lacks).                                                                                                  |
+| `faq/`, `code-of-conduct/`            | The other pages (each an `index.html`), sharing the home page's header, navigation and footer (copied into each page: keep them in step).                                                                                                                                                               |
+| `src/style.css`                       | The shared tokens, shell and controls from `@brain-bbqs/ui`, then this site's own rules.                                                                                                                                                                                                                |
+| `src/main.ts`, `src/page.ts`          | The entry points: the home page's (the shared shell, then the application state) and the other pages' (the shared shell alone).                                                                                                                                                                         |
+| `src/lib/applications.ts`             | `APPLICATION_URL`: null until applications open. Setting it is the one change that opens applications everywhere on the page.                                                                                                                                                                           |
+| `src/lib/hotels.ts`, `src/lib/geo.ts` | The suggested hotels (coordinates, nightly rates) and the venue, which the hotel map is drawn from and the hotel cards are tested against, and the distance math (kilometers or miles).                                                                                                                 |
+| `src/lib/metro.ts`                    | The blue and orange metro lines' stations, which the hotel map draws, from the STM's open GTFS feed (CC BY 4.0, credited in the map's attribution).                                                                                                                                                     |
+| `src/lib/calendar.ts`                 | Builds a track's `.ics` calendar file from the schedule's sessions.                                                                                                                                                                                                                                     |
+| `src/lib/currency.ts`                 | The Canadian/US dollar conversion behind the hotel rates' currency toggle, at a fixed, dated rate.                                                                                                                                                                                                      |
+| `src/lib/testInjection.ts`            | The `?test&...` live test injections (see `docs/development.md`).                                                                                                                                                                                                                                       |
+| `src/ui/`                             | The typed id lookups (`elements.ts`), the shared shell (`shell.ts`: the theme toggle, and the light theme while printing), the apply buttons (`apply.ts`), the hotel map (`hotelMap.ts`), the distance and currency toggles (`units.ts`) and the schedule's print and calendar buttons (`schedule.ts`). |
+| `src/assets/`                         | `logo.svg`, a placeholder mark until the event logo is provided (replace the file, or point the pages' references at the new one), and the co-hosts' logos in every footer.                                                                                                                             |
+| `public/`                             | Files served as-is: the Montréal skyline photo, used by the hero and as the social-preview image.                                                                                                                                                                                                       |
 
 ## Check the shared components first
 
@@ -24,9 +29,14 @@ If a package already provides it, use it, passing this page's identity (storage 
 
 ## Content
 
-- Event facts (dates, times, venue, links) are written once, in `index.html`. When one changes, search the whole page for it: the dates, for one, appear in the hero, the About facts, the schedule, the FAQ and the `<meta>` descriptions.
+- Event facts (dates, times, venue, links) live in the pages' HTML. When one changes, search every page for it: the dates, for one, appear in the hero, the at-a-glance cards above Apply, the schedule, the FAQ and the `<meta>` descriptions.
+- Past events live on the organization's site, https://pre-cosyne-brainhack.github.io/, which the navigation's Past events link points to.
+- A new page goes in its own folder (`name/index.html`), in the `PAGES` list in `configs/vite.config.ts`, in every page's navigation, and in the id-contract and integration tests.
 - The schedule is tentative until the organizers say otherwise, and says so on the page.
-- Every hotel or venue claim should be checkable: name, street address and a map link, with no prices or availability that go stale.
+  Its tables are also the source of the calendar files (`src/ui/schedule.ts` reads them): each day's block carries its date in `data-date`, a row's first cell is its time (`08:30–09:00`, or a start alone for a one-hour session), and a row away from Mila carries `data-offsite`, so its event has no location.
+- Every hotel or venue claim should be checkable: name, street address and a map link.
+  A hotel lives in `src/lib/hotels.ts` and as a card in `index.html`, and `tests/unit/hotels.test.ts` fails until the two agree (distances are computed from the coordinates).
+  Nightly rates are approximate ranges in Canadian dollars, dated in the note under the cards: refresh them, and that date, when they go stale, and `CAD_PER_USD` and `RATE_AS_OF` in `src/lib/currency.ts` with them.
 - Keep the page's spelling in American English, as in the previous editions' sites.
 
 ## Development guidelines
@@ -42,7 +52,7 @@ If a package already provides it, use it, passing this page's identity (storage 
   Not why, not how, which belong in the code comments and the PR.
   Prefer a single entry per PR; follow-up commits on the same PR should usually revise that entry rather than add another.
 - Never mention `?test` live test injections (or any other debug-only URL override) in `CHANGELOG.md` entries.
-  The changelog is visitor-facing (it feeds the "What's New" modal); those are developer tooling documented in `docs/README.md` instead.
+  The changelog describes the page for its readers; those are developer tooling documented in `docs/development.md` instead.
 - PR titles should be human-readable and in the past tense; they should NOT use conventional commit style.
 - Keep PR descriptions as short and concise as possible: the fewest words that describe the change accurately.
   No walking the diff file by file, no restating what the code already says, no background the reviewer does not need to review it.
@@ -60,7 +70,8 @@ If a package already provides it, use it, passing this page's identity (storage 
 - TypeScript strict throughout; no `any`.
   The type-aware ESLint rules `configs/eslint.config.js` takes from `@brain-bbqs/config/eslint` are the floor, not a suggestion, and the pre-commit `eslint` hook runs them with `--fix`.
 - Dynamic strings reach the DOM through `.textContent`, never by concatenation into `innerHTML`.
-- No third-party `<script>` tags, CDN includes or embeds (maps, video, analytics) in `index.html`; only this page's own bundled module loads at runtime, and outside services are reached by plain links.
+- No third-party `<script>` tags, CDN includes or embeds in the pages, with two exceptions, both OpenStreetMap: the venue map, a script-free `<iframe>` loaded lazily with no referrer, and the map tiles under the hotel map, which Leaflet (bundled from npm, the site's one runtime dependency besides `@brain-bbqs/ui`) draws.
+  Only the site's own bundled modules load at runtime, and other outside services are reached by plain links.
   Keep runtime dependencies minimal and each one justified.
 - Controls and icons are drawn as inline SVG stroked with `currentColor` rather than emoji: Windows renders emoji in color presentation, while a stroked path stays monochrome and follows the theme.
   Decorative emoji in body text, marked `aria-hidden`, are fine.
@@ -73,13 +84,14 @@ If a package already provides it, use it, passing this page's identity (storage 
 
 ## Tests
 
-- Unit tests live in `tests/unit/` (Vitest, node by default; a suite that needs a DOM starts with `// @vitest-environment jsdom`), integration tests in `tests/integration/` (Playwright against the built page).
+- Unit tests live in `tests/unit/` (Vitest, node by default; a suite that needs a DOM starts with `// @vitest-environment jsdom`), integration tests in `tests/integration/` (Playwright against the built page), the Chromatic snapshots in `tests/chromatic/`, and the daily check of the live site in `tests/production/` (see `docs/development.md` for both).
+- A snapshot must come out the same on every run: capture the home page through `?test&static_maps`, pin the theme with `seedTheme`, and register each state with `forEachViewport`.
 - Every module under `src/lib/` has a unit test.
   DOM modules under `src/ui/` are tested in jsdom against hand-built elements.
   `src/main.ts` is tested by booting it against the real `index.html` through `tests/unit/helpers/mainHarness.ts`, one test file per boot scenario.
   `tests/unit/elements.test.ts` checks the `index.html`/`elements.ts` id contract both ways with `expectIdContract`.
 - The coverage thresholds in `configs/vitest.config.ts` are a ratchet: set just below what is measured, raised as coverage improves, never lowered to make a PR pass.
-- A page state worth looking at before it happens for real gets a `?test&...` injection (see `docs/README.md`).
+- A page state worth looking at before it happens for real gets a `?test&...` injection (see `docs/development.md`).
 - Use `it.each` wherever it reduces duplication.
 
 ## Verifying a change
@@ -91,6 +103,7 @@ npm run lint
 npm run test:coverage
 npm run build
 npm run test:integration
+npm run test:chromatic
 pre-commit run --all-files
 ```
 
