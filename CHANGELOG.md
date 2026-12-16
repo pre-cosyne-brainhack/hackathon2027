@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+#### 🏠 Internal
+
+- Moved the spell checker's settings into the pre-commit config and removed its separate config file ([#8](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/8))
+
 ## 0.1.0
 
 #### 🚀 Enhancement

@@ -44,7 +44,9 @@ repos:
     rev: v2.4.3
     hooks:
       - id: codespell
-        args: [--config, configs/.codespellrc]
+        exclude: ^package-lock\.json$|\.svg$
+        # vitest's afterAll hook reads as "after all" to codespell.
+        args: [--ignore-words-list=afterall]
 
   - repo: https://github.com/fsfe/reuse-tool
     rev: v6.2.0
