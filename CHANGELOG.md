@@ -1,10 +1,16 @@
 # Changelog
 
-## 0.1.5
+## 0.1.6
 
 #### 🐛 Bug Fix
 
 - Fixed the code of conduct's broken link to the Gordon Research Conferences policies ([#15](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/15))
+
+## 0.1.5
+
+#### 🚀 Enhancement
+
+- Pointed participants staying for COSYNE to its Fairmont The Queen Elizabeth room block and travel discounts, which also cover the Brainhack's nights and travel days ([#13](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/13))
 
 ## 0.1.4
 
