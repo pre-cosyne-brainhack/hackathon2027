@@ -12,24 +12,16 @@ The Pre-COSYNE Brainhack organization logo, and the scripts that draw it.
 | `logo-dandi-torchbrain.svg`      | The 2027 edition: the logo inside the torch_brain flame, wearing the DANDI hat. |
 | `logo-dandi-torchbrain-dark.svg` | The same, for dark backgrounds.                                                 |
 
-## Artist's statement
+## Artistic statement
 
-The Pre-COSYNE Brainhack follows COSYNE from city to city, and its logo has changed with it.
-Montréal's, in 2025, wrote the brain in binary: 0s and 1s tucked between the folds, and a few red squares where something stands out.
-It was a nod to the city's place in machine learning: Montréal is home to Mila, the institute Yoshua Bengio founded and one of the largest academic deep-learning labs in the world.
+COSYNE alternates between Lisbon and Montreal.
+So our logo reflects the spirit of both cities:
 Lisbon's, in 2026, covered it in blue tile.
 That was a nod to the azulejo, the painted, glazed tile that has dressed Lisbon's churches, palaces and house fronts for five centuries, most famously in cobalt blue on white.
-For 2027 the event comes back to Montréal, so this logo keeps both, one to a hemisphere.
-
-The two halves say the same thing in different hands.
-Every 1 on the right becomes a diamond on the left, every 0 a ring, and each red square is answered by a gold one across the midline.
-It is the hackathon's work in miniature: taking raw numbers and making something by hand out of them.
-
-The tiles are meant to read as a mosaic: many small pieces, each cut to fit where it lands, that only make a picture together.
-That is the brainhack, too: people from different labs and fields, each bringing one piece for two days.
-
-The logo carries no year, so it can stay with the organization while each edition dresses it for its own.
-The 2027 edition sets it in torch_brain's flame, wearing DANDI's hat.
+Montréal's, in 2025, wrote the brain in binary: 0s and 1s tucked between the folds, and a few red squares where something stands out - the original design of the 2025 hackathon logo.
+It was a nod to the city's place in machine learning: Montréal is home to Mila, the institute Yoshua Bengio founded and one of the largest academic deep-learning labs in the world.
+For 2027 the event is co-organized by the Center for Open Neuroscience (CON) and torch_brain.
+CON leads the DANDI project, whose hat is recognizable; likewise, the unique aspect of the torch_brain logo is the background aflame.
 
 ## What the logo says
 
