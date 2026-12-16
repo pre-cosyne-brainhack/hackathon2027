@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+#### 🚀 Enhancement
+
+- Tightened the wording of the home page, FAQ and code of conduct, and clarified that the event fills the two days before COSYNE ([#4](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/4))
+
 ## 0.1.0
 
 #### 🚀 Enhancement
