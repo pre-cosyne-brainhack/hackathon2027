@@ -82,6 +82,11 @@ html {
   scroll-margin-top: 4.5rem;
 }
 
+/* An underline at the font's default depth hides the underscore in torch_brain. */
+a {
+  text-underline-offset: 0.25em;
+}
+
 /* ------------------------------------------------------------------------------------------ */
 /* Hero */
 /* ------------------------------------------------------------------------------------------ */
@@ -421,6 +426,13 @@ main {
   margin: 0.3rem 0 0;
   font-weight: 600;
   line-height: 1.45;
+}
+.facts address {
+  font-style: normal;
+}
+.fact-list {
+  margin: 0;
+  padding-left: 1.1rem;
 }
 
 @media (max-width: 900px) {
