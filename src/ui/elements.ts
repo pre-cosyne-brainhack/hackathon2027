@@ -11,7 +11,7 @@ export function getShell() {
 }
 
 /** What only the home page carries: the application's call to action, the schedule's buttons, the
- * currency toggle and the two maps. */
+ * unit toggles and the two maps. */
 export function getElements() {
   return {
     schedule: required<HTMLElement>("schedule"),
@@ -25,7 +25,8 @@ export function getElements() {
     applyStatus: required<HTMLParagraphElement>("apply-status"),
     venueMap: required<HTMLIFrameElement>("venue-map"),
     stay: required<HTMLElement>("stay"),
-    currencyControl: required<HTMLDivElement>("currency-control"),
+    unitControls: required<HTMLDivElement>("unit-controls"),
+    distanceToggle: required<HTMLDivElement>("distance-toggle"),
     currencyToggle: required<HTMLDivElement>("currency-toggle"),
     hotelMap: required<HTMLDivElement>("hotel-map"),
     hotelCards: Array.from(document.querySelectorAll<HTMLElement>("[data-hotel]")),

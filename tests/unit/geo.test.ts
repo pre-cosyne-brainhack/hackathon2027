@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { distanceKm, formatKm } from "../../src/lib/geo";
+import { KM_PER_MILE, distanceKm, formatDistance } from "../../src/lib/geo";
 
 describe("distanceKm", () => {
   it("is zero from a point to itself", () => {
@@ -17,12 +17,20 @@ describe("distanceKm", () => {
   });
 });
 
-describe("formatKm", () => {
+describe("formatDistance", () => {
   it.each([
     [3.26, "3.3 km"],
     [4, "4.0 km"],
     [0.04, "0.0 km"],
-  ])("prints %d as %s", (km, expected) => {
-    expect(formatKm(km)).toBe(expected);
+  ])("prints %d km as %s by default", (km, expected) => {
+    expect(formatDistance(km)).toBe(expected);
+  });
+
+  it.each([
+    [KM_PER_MILE, "1.0 mi"],
+    [3.26, "2.0 mi"],
+    [5.1, "3.2 mi"],
+  ])("prints %d km as %s in miles", (km, expected) => {
+    expect(formatDistance(km, "mi")).toBe(expected);
   });
 });

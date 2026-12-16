@@ -4,15 +4,16 @@ import "./style.css";
 import { createChoiceStore } from "@brain-bbqs/utils";
 import { APPLICATION_URL, applyState } from "./lib/applications";
 import { CURRENCIES, type Currency } from "./lib/currency";
-import { HOTELS } from "./lib/hotels";
-import { CURRENCY_KEY } from "./lib/settings";
+import { DISTANCE_UNITS, type DistanceUnit } from "./lib/geo";
+import { DEFAULT_UNITS, HOTELS, type Units } from "./lib/hotels";
+import { CURRENCY_KEY, DISTANCE_KEY } from "./lib/settings";
 import { MOCK_APPLICATION_URL, readTestInjection } from "./lib/testInjection";
 import { renderApply } from "./ui/apply";
 import { getElements } from "./ui/elements";
 import { initHotelMap } from "./ui/hotelMap";
-import { initCurrencyToggle, renderPrices } from "./ui/prices";
 import { initScheduleExport } from "./ui/schedule";
 import { initShell } from "./ui/shell";
+import { initUnitToggle, renderUnits } from "./ui/units";
 
 initShell();
 
@@ -28,9 +29,24 @@ initScheduleExport(els);
 if (injection?.staticMaps) els.venueMap.src = "about:blank";
 const hotelMap = initHotelMap(els.hotelMap, HOTELS, els.hotelCards, { tiles: !injection?.staticMaps });
 
-const showPrices = (currency: Currency): void => {
-  renderPrices(els.stay, HOTELS, currency);
-  hotelMap.setCurrency(currency);
+let units = DEFAULT_UNITS;
+const showUnits = (change: Partial<Units>): void => {
+  units = { ...units, ...change };
+  renderUnits(els.stay, HOTELS, units);
+  hotelMap.setUnits(units);
 };
-const currencyStore = createChoiceStore<Currency>(CURRENCY_KEY, CURRENCIES);
-showPrices(initCurrencyToggle({ control: els.currencyControl, toggle: els.currencyToggle }, currencyStore, showPrices));
+const control = els.unitControls;
+showUnits({
+  distance: initUnitToggle(
+    { control, toggle: els.distanceToggle },
+    createChoiceStore<DistanceUnit>(DISTANCE_KEY, DISTANCE_UNITS),
+    DISTANCE_UNITS,
+    (distance) => showUnits({ distance }),
+  ),
+  currency: initUnitToggle(
+    { control, toggle: els.currencyToggle },
+    createChoiceStore<Currency>(CURRENCY_KEY, CURRENCIES),
+    CURRENCIES,
+    (currency) => showUnits({ currency }),
+  ),
+});

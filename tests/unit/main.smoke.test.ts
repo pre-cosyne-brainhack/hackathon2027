@@ -6,7 +6,7 @@
 import { throwingStorage } from "@brain-bbqs/test-utils/vitest";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { CLOSED_STATE } from "../../src/lib/applications";
-import { CURRENCY_KEY, THEME_KEY } from "../../src/lib/settings";
+import { CURRENCY_KEY, DISTANCE_KEY, THEME_KEY } from "../../src/lib/settings";
 import { bootMain, el } from "./helpers/mainHarness";
 
 beforeAll(async () => {
@@ -25,18 +25,30 @@ describe("main.ts boot", () => {
     expect(el("hotel-map").querySelectorAll(".leaflet-tile-pane .leaflet-layer")).toHaveLength(1);
   });
 
-  it("shows the currency toggle, on Canadian dollars", () => {
-    expect(el("currency-control").hidden).toBe(false);
+  it("shows the unit toggles, on kilometers and Canadian dollars", () => {
+    expect(el("unit-controls").hidden).toBe(false);
+    expect(el("distance-toggle").querySelector('[data-distance="km"]')?.getAttribute("aria-pressed")).toBe("true");
     expect(el("currency-toggle").querySelector('[data-currency="CAD"]')?.getAttribute("aria-pressed")).toBe("true");
   });
 
   it("switches every rate to US dollars from the toggle, and remembers the choice", () => {
-    const button = el("currency-toggle").querySelector<HTMLButtonElement>('[data-currency="USD"]');
-    button?.click();
-    expect(el("stay").querySelector('[data-summary="price"]')?.textContent).toMatch(/^~US\$/);
+    const price = (): string | null | undefined => el("stay").querySelector('[data-stat="price"]')?.textContent;
+    el("currency-toggle").querySelector<HTMLButtonElement>('[data-currency="USD"]')?.click();
+    expect(price()).toMatch(/^~US\$/);
     expect(localStorage.getItem(CURRENCY_KEY)).toBe("USD");
     el("currency-toggle").querySelector<HTMLButtonElement>('[data-currency="CAD"]')?.click();
-    expect(el("stay").querySelector('[data-summary="price"]')?.textContent).toMatch(/^~CA\$/);
+    expect(price()).toMatch(/^~CA\$/);
+  });
+
+  it("switches every distance to miles from the toggle, keeping the currency, and remembers the choice", () => {
+    const stat = (name: string): string | null | undefined =>
+      el("stay").querySelector(`[data-stat="${name}"]`)?.textContent;
+    el("distance-toggle").querySelector<HTMLButtonElement>('[data-distance="mi"]')?.click();
+    expect(stat("distance")).toMatch(/^\d+\.\d mi$/);
+    expect(stat("price")).toMatch(/^~CA\$/);
+    expect(localStorage.getItem(DISTANCE_KEY)).toBe("mi");
+    el("distance-toggle").querySelector<HTMLButtonElement>('[data-distance="km"]')?.click();
+    expect(stat("distance")).toMatch(/^\d+\.\d km$/);
   });
 
   it("shows the schedule's print and calendar buttons", () => {

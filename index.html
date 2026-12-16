@@ -432,10 +432,6 @@
                 ><strong>Pre-meeting:</strong> Track A project pitches and team formation. Date to be announced.</span
               >
             </li>
-            <li>
-              <span class="pre-event-when">Mon, March 8 · 19:00</span>
-              <span>Dinner social for early arrivals (optional, at your own expense)</span>
-            </li>
           </ul>
         </div>
 
@@ -556,12 +552,8 @@
         <div class="venue">
           <div class="venue-details">
             <p class="venue-name"><a href="https://mila.quebec/en">Mila – Quebec AI Institute</a></p>
-            <address>Agora, floor 1<br />6650 Rue Saint-Urbain<br />Montréal, QC H2S 3G9<br />Canada</address>
+            <address>Agora, floor 1<br />6650 Rue Saint-Urbain<br />Montréal, QC H2S 3G9</address>
             <p class="venue-links">
-              <a href="https://www.openstreetmap.org/?mlat=45.52947&amp;mlon=-73.61467#map=17/45.52947/-73.61467"
-                >Larger map</a
-              >
-              ·
               <a
                 href="https://www.google.com/maps/dir/?api=1&amp;destination=6650+Rue+Saint-Urbain,+Montr%C3%A9al,+QC+H2S+3G9"
                 >Directions</a
@@ -605,28 +597,23 @@
           <strong>blue line</strong>, so the easiest places to stay are within walking distance or along the blue line.
           From downtown, change to the blue line at Jean-Talon.
         </p>
-        <!-- Shown by src/ui/prices.ts, which rewrites every price below in the chosen currency. -->
-        <div id="currency-control" class="currency-control" hidden>
-          <span id="currency-label">Show prices in</span>
-          <div id="currency-toggle" class="seg small" role="group" aria-labelledby="currency-label">
-            <button type="button" data-currency="CAD" class="active" aria-pressed="true">CA$</button>
-            <button type="button" data-currency="USD" aria-pressed="false">US$</button>
+        <!-- Shown by src/ui/units.ts, which rewrites every distance and rate below in the chosen units. -->
+        <div id="unit-controls" class="unit-controls" hidden>
+          <div class="unit-control">
+            <span id="distance-label">Distances in</span>
+            <div id="distance-toggle" class="seg small" role="group" aria-labelledby="distance-label">
+              <button type="button" data-distance="km" class="active" aria-pressed="true">km</button>
+              <button type="button" data-distance="mi" aria-pressed="false">mi</button>
+            </div>
+          </div>
+          <div class="unit-control">
+            <span id="currency-label">Prices in</span>
+            <div id="currency-toggle" class="seg small" role="group" aria-labelledby="currency-label">
+              <button type="button" data-currency="CAD" class="active" aria-pressed="true">CA$</button>
+              <button type="button" data-currency="USD" aria-pressed="false">US$</button>
+            </div>
           </div>
         </div>
-        <dl class="stay-summary">
-          <div>
-            <dt>Hotels</dt>
-            <dd data-summary="count">8</dd>
-          </div>
-          <div>
-            <dt>Distance from Mila</dt>
-            <dd data-summary="distance">0.4–5.1 km</dd>
-          </div>
-          <div>
-            <dt>Typical nightly rate</dt>
-            <dd data-summary="price">~CA$60–560</dd>
-          </div>
-        </dl>
         <!-- Drawn by src/ui/hotelMap.ts from src/lib/hotels.ts; hidden until then, so a page without JS
              shows only the cards below. -->
         <div id="hotel-map" class="hotel-map" role="region" aria-label="Map of Mila and the hotels below" hidden></div>

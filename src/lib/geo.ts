@@ -16,7 +16,15 @@ export function distanceKm(a: LatLon, b: LatLon): number {
   return 2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(h));
 }
 
-/** A distance as the page prints it: one decimal, in kilometers ("3.8 km"). */
-export function formatKm(km: number): string {
-  return `${km.toFixed(1)} km`;
+/** The units a distance can be shown in. */
+export type DistanceUnit = "km" | "mi";
+
+export const DISTANCE_UNITS = ["km", "mi"] as const satisfies readonly DistanceUnit[];
+
+/** Kilometers in a mile, exactly. */
+export const KM_PER_MILE = 1.609344;
+
+/** A distance in kilometers as the page prints it, to one decimal in `unit` ("3.8 km", "2.4 mi"). */
+export function formatDistance(km: number, unit: DistanceUnit = "km"): string {
+  return `${(unit === "km" ? km : km / KM_PER_MILE).toFixed(1)} ${unit}`;
 }

@@ -59,18 +59,33 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
     await page.route("https://tile.openstreetmap.org/**", (route) => route.abort());
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/#stay");
-    const summary = page.locator('[data-summary="price"]');
-    await expect(summary).toHaveText(/^~CA\$/);
+    const price = page.locator('[data-hotel="laurence"] [data-stat="price"]');
+    await expect(price).toHaveText(/^~CA\$/);
     await page.locator('#currency-toggle [data-currency="USD"]').click();
-    await expect(summary).toHaveText(/^~US\$/);
-    await expect(page.locator('[data-hotel="laurence"] [data-stat="price"]')).toHaveText("~US$70–175");
+    await expect(price).toHaveText("~US$70–175");
     await expect(page.locator("[data-currency-note]")).toContainText("US$1 = CA$");
 
     await page.locator("#hotel-map .map-pin-walk").first().hover();
     await expect(page.locator("#hotel-map .leaflet-tooltip").last()).toContainText("~US$70–175 per night");
 
     await page.reload();
-    await expect(summary).toHaveText(/^~US\$/);
+    await expect(price).toHaveText("~US$70–175");
+  });
+
+  test("switches hotel distances between kilometers and miles, and remembers the choice", async ({ page }) => {
+    await page.route("https://tile.openstreetmap.org/**", (route) => route.abort());
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/#stay");
+    const distance = page.locator('[data-hotel="laurence"] [data-stat="distance"]');
+    await expect(distance).toHaveText(/^\d+\.\d km$/);
+    await page.locator('#distance-toggle [data-distance="mi"]').click();
+    await expect(distance).toHaveText(/^\d+\.\d mi$/);
+
+    await page.locator("#hotel-map .map-pin-walk").first().hover();
+    await expect(page.locator("#hotel-map .leaflet-tooltip").last()).toContainText(/\d mi from Mila/);
+
+    await page.reload();
+    await expect(distance).toHaveText(/ mi$/);
   });
 
   for (const track of ["a", "b"] as const) {

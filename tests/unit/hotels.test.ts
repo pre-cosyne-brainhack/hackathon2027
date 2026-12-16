@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
-// The hotel cards and the summary in index.html are static markup, so a page without JS still lists
-// them; the map is drawn from src/lib/hotels.ts. These tests keep the two in step.
+// The hotel cards in index.html are static markup, so a page without JS still lists them; the map is
+// drawn from src/lib/hotels.ts. These tests keep the two in step.
 import { readIndexHtml } from "@brain-bbqs/test-utils/vitest";
 import { beforeAll, describe, expect, it } from "vitest";
-import { HOTELS, HOTEL_GROUPS, formatPrice, hotelDistance, summarizeHotels } from "../../src/lib/hotels";
+import { HOTELS, HOTEL_GROUPS, formatPrice, hotelDistance } from "../../src/lib/hotels";
 
 let page: Document;
 
@@ -58,15 +58,6 @@ describe("the hotel cards in index.html", () => {
   });
 });
 
-describe("the summary above the map", () => {
-  it("agrees with the hotels it summarizes", () => {
-    const summary = summarizeHotels(HOTELS);
-    expect(text(page, '[data-summary="count"]')).toBe(String(summary.count));
-    expect(text(page, '[data-summary="distance"]')).toBe(summary.distance);
-    expect(text(page, '[data-summary="price"]')).toBe(summary.price);
-  });
-});
-
 describe("formatPrice", () => {
   it("prints a range in Canadian dollars by default", () => {
     expect(formatPrice({ min: 130, max: 290 })).toBe("~CA$130–290");
@@ -77,9 +68,10 @@ describe("formatPrice", () => {
   });
 });
 
-describe("summarizeHotels", () => {
-  it("states the rate range in the currency asked for", () => {
-    expect(summarizeHotels(HOTELS, "USD").price).toMatch(/^~US\$\d+–\d+$/);
-    expect(summarizeHotels(HOTELS, "USD").count).toBe(summarizeHotels(HOTELS).count);
+describe("hotelDistance", () => {
+  it("prints a hotel's distance from Mila in kilometers by default, or in miles", () => {
+    const [hotel] = HOTELS;
+    expect(hotelDistance(hotel)).toMatch(/^\d+\.\d km$/);
+    expect(hotelDistance(hotel, "mi")).toMatch(/^\d+\.\d mi$/);
   });
 });

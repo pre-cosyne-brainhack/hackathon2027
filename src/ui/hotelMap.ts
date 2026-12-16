@@ -2,8 +2,7 @@
 // Hovering (or focusing, or tapping) a pin reveals the hotel's distance and nightly rate, and the
 // pin and its card highlight each other, so the map and the list below it read as one.
 import L from "leaflet";
-import type { Currency } from "../lib/currency";
-import { type Hotel, VENUE, formatPrice, hotelDistance } from "../lib/hotels";
+import { DEFAULT_UNITS, type Hotel, type Units, VENUE, formatPrice, hotelDistance } from "../lib/hotels";
 
 const TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const TILE_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
@@ -49,14 +48,14 @@ export interface HotelMapOptions {
 
 export interface HotelMap {
   map: L.Map;
-  /** Shows rates in `currency` from now on, in the tooltips and the pins' labels alike. */
-  setCurrency(currency: Currency): void;
+  /** Shows rates and distances in `units` from now on, in the tooltips and the pins' labels alike. */
+  setUnits(units: Units): void;
 }
 
 /**
  * Draws the map into `container` (unhiding it) and ties each hotel's pin to its card, matched by
  * the card's `data-hotel` attribute. Hotels are numbered in the order given, as the cards are.
- * Rates show in Canadian dollars until `setCurrency` says otherwise.
+ * Rates and distances show in DEFAULT_UNITS until `setUnits` says otherwise.
  */
 export function initHotelMap(
   container: HTMLElement,
@@ -90,20 +89,20 @@ export function initHotelMap(
     if (card.dataset.hotel) cardsById.set(card.dataset.hotel, card);
   }
 
-  let currency: Currency = "CAD";
+  let units = DEFAULT_UNITS;
   const relabels: (() => void)[] = [];
 
   hotels.forEach((hotel, index) => {
     const number = String(index + 1);
-    const distance = `${hotelDistance(hotel)} from Mila`;
-    const price = (): string => `${formatPrice(hotel.price, currency)} per night`;
-    // The tooltip is drawn afresh each time it opens, so it shows the currency of the moment.
+    const distance = (): string => `${hotelDistance(hotel, units.distance)} from Mila`;
+    const price = (): string => `${formatPrice(hotel.price, units.currency)} per night`;
+    // The tooltip is drawn afresh each time it opens, so it shows the units of the moment.
     const marker = L.marker([hotel.lat, hotel.lon], { icon: pin(number, `map-pin-${hotel.group}`) })
-      .bindTooltip(() => tooltip(`${number}. ${hotel.name}`, hotel.area, `${distance} · ${price()}`), {
+      .bindTooltip(() => tooltip(`${number}. ${hotel.name}`, hotel.area, `${distance()} · ${price()}`), {
         direction: "top",
       })
       .addTo(map);
-    const relabel = (): void => label(marker, `${number}. ${hotel.name}, ${distance}, ${price()}`);
+    const relabel = (): void => label(marker, `${number}. ${hotel.name}, ${distance()}, ${price()}`);
     relabel();
     relabels.push(relabel);
     marker.on("click", () => marker.openTooltip());
@@ -120,8 +119,8 @@ export function initHotelMap(
 
   return {
     map,
-    setCurrency(next) {
-      currency = next;
+    setUnits(next) {
+      units = next;
       for (const relabel of relabels) relabel();
     },
   };

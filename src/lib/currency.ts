@@ -4,7 +4,7 @@
 
 export type Currency = "CAD" | "USD";
 
-export const CURRENCIES: readonly Currency[] = ["CAD", "USD"];
+export const CURRENCIES = ["CAD", "USD"] as const satisfies readonly Currency[];
 
 /** Canadian dollars per US dollar, mid-December 2026. Refresh it with the rates, and the date below. */
 export const CAD_PER_USD = 1.44;
