@@ -54,3 +54,8 @@ The first passing run closes it.
 
 Scheduled runs only check the site once `main` is the default branch, since that is what is deployed; run it by hand from the Actions tab at any time.
 Locally, `npm run test:production` does the same, and `PRODUCTION_URL=http://localhost:4173/ npm run test:production` points it at `npm run preview` instead.
+
+## The organizing reminder
+
+On October 15, 2027, the Organizing reminder workflow comments on [issue #16](https://github.com/pre-cosyne-brainhack/hackathon2027/issues/16), reopening it if needed, and mentions the same maintainer as the daily check, so GitHub emails them to start organizing the 2028 edition.
+Run it by hand from the Actions tab to test it.

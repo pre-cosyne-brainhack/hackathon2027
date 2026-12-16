@@ -1,0 +1,42 @@
+name: Organizing reminder
+
+# On October 15, 2027, two months earlier than planning for the 2027 edition began, pings the
+# maintainer on issue #16 to start organizing the 2028 edition. A comment that mentions them on an
+# issue assigned to them makes GitHub email them; the issue is reopened first if it was closed.
+
+on:
+  schedule:
+    # October 15 at 13:00 UTC (09:00 in Montréal).
+    - cron: "0 13 15 10 *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  remind:
+    # Like the daily check, a scheduled run acts only from main.
+    if: github.event_name != 'schedule' || github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: 16
+      YEAR: 2027
+      # The repository variable PRODUCTION_CHECK_ASSIGNEE when set, as for the daily check.
+      ASSIGNEE: ${{ vars.PRODUCTION_CHECK_ASSIGNEE || 'CodyCBakerPhD' }}
+    steps:
+      - name: Ping the organizers
+        # Cron has no year, so a scheduled run acts only in the year the reminder is for.
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" && "$(date -u +%Y)" != "$YEAR" ]]; then
+            echo "Reminder is for $YEAR; nothing to do in $(date -u +%Y)."
+            exit 0
+          fi
+          if [[ "$(gh issue view "$ISSUE" --repo "$GITHUB_REPOSITORY" --json state --jq .state)" != "OPEN" ]]; then
+            gh issue reopen "$ISSUE" --repo "$GITHUB_REPOSITORY"
+          fi
+          gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-assignee "$ASSIGNEE"
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" \
+            --body "@$ASSIGNEE it's time to start organizing the next Pre-COSYNE Brainhack: two months earlier than last year's start in mid-December."
