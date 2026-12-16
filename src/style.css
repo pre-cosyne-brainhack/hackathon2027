@@ -1143,6 +1143,9 @@ main {
 .faq details:last-of-type {
   border-bottom: none;
 }
+.faq-contact {
+  margin: 2rem 0 0;
+}
 details summary {
   padding: 0.85rem 0;
   cursor: pointer;
