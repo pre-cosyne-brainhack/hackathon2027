@@ -68,7 +68,7 @@ If a package already provides it, use it, passing this page's identity (storage 
 ## Code style
 
 - TypeScript strict throughout; no `any`.
-  The type-aware ESLint rules `configs/eslint.config.js` takes from `@brain-bbqs/config/eslint` are the floor, not a suggestion, and the pre-commit `eslint` hook runs them with `--fix`.
+  The type-aware ESLint rules `eslint.config.js` takes from `@brain-bbqs/config/eslint` are the floor, not a suggestion, and the pre-commit `eslint` hook runs them with `--fix`.
 - Dynamic strings reach the DOM through `.textContent`, never by concatenation into `innerHTML`.
 - No third-party `<script>` tags, CDN includes or embeds in the pages, with two exceptions, both OpenStreetMap: the venue map, a script-free `<iframe>` loaded lazily with no referrer, and the map tiles under the hotel map, which Leaflet (bundled from npm, the site's one runtime dependency besides `@brain-bbqs/ui`) draws.
   Only the site's own bundled modules load at runtime, and other outside services are reached by plain links.

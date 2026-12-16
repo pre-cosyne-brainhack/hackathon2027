@@ -35,7 +35,7 @@ repos:
         # uses), not an isolated hook environment: type-aware rules need the app's
         # node_modules for real type information, and TypeScript does not honor the
         # NODE_PATH an isolated environment would rely on. Requires `npm ci` first.
-        entry: npx --no -- eslint --fix --config configs/eslint.config.js
+        entry: npx --no -- eslint --fix
         language: system
         types: [file]
         files: \.(js|cjs|mjs|ts|tsx)$

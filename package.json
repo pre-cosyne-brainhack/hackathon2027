@@ -16,7 +16,7 @@
     "test:chromatic": "playwright test --config configs/playwright.chromatic.config.ts",
     "test:production": "playwright test --config configs/playwright.production.config.ts",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint --config configs/eslint.config.js .",
+    "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
