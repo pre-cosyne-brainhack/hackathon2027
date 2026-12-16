@@ -12,7 +12,7 @@ import {
 const SESSIONS: Session[] = [
   { date: "2027-03-09", start: "08:30", end: "09:00", title: "Breakfast, coffee; check-in", track: "both" },
   { date: "2027-03-09", start: "10:45", end: "12:30", title: "Hacking", track: "a" },
-  { date: "2027-03-09", start: "10:45", end: "12:30", title: "torch_brain I", track: "b" },
+  { date: "2027-03-09", start: "10:45", end: "12:30", title: "TorchBrain I", track: "b" },
   { date: "2027-03-09", start: "18:30", title: "Group dinner", track: "both", offsite: true },
 ];
 
@@ -60,7 +60,7 @@ describe("addMinutes", () => {
 describe("sessionsFor", () => {
   it.each([
     ["a", ["Breakfast, coffee; check-in", "Hacking", "Group dinner"]],
-    ["b", ["Breakfast, coffee; check-in", "torch_brain I", "Group dinner"]],
+    ["b", ["Breakfast, coffee; check-in", "TorchBrain I", "Group dinner"]],
   ] as const)("keeps the shared sessions and Track %s's own", (track, titles) => {
     expect(sessionsFor(SESSIONS, track).map((session) => session.title)).toEqual(titles);
   });

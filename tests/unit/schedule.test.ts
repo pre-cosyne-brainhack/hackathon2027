@@ -131,7 +131,7 @@ describe("initScheduleExport", () => {
     expect(clicked[0].isConnected).toBe(false);
     const calendar = await readBlob(blobs[0]);
     expect(blobs[0].type).toBe("text/calendar;charset=utf-8");
-    expect(calendar).toContain(track === "a" ? "Track A (open hacking)" : "Track B (torch_brain training)");
+    expect(calendar).toContain(track === "a" ? "Track A (open hacking)" : "Track B (TorchBrain training)");
     expect(calendar.replace(/\r\n /g, "")).toContain(`URL:${SCHEDULE_URL}`);
     expect(calendar.replace(/\r\n /g, "")).toContain(VENUE_ADDRESS.replace(/,/g, "\\,"));
 
