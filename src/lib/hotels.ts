@@ -1,7 +1,8 @@
 // The hotels the "Where to stay" section suggests, and the venue they are measured from. The cards
 // in index.html are static markup that reads without JS; this module is what the map is drawn from,
 // and tests/unit/hotels.test.ts checks the cards against it, so the two cannot drift apart.
-import { distanceKm, formatKm, type LatLon } from "./geo";
+import { CURRENCY_SYMBOLS, type Currency, fromCad } from "./currency";
+import { type DistanceUnit, type LatLon, distanceKm, formatDistance } from "./geo";
 
 /** A typical nightly rate, in Canadian dollars before taxes, as booking sites quoted it. */
 export interface PriceRange {
@@ -28,7 +29,8 @@ export interface Hotel extends LatLon {
   price: PriceRange;
 }
 
-/** Mila, at 6666 Rue Saint-Urbain. */
+/** Mila, whose two buildings stand side by side at 6650 (the Agora, where the Brainhack is) and 6666 Rue
+ * Saint-Urbain. */
 export const VENUE: LatLon & { name: string } = { name: "Mila", lat: 45.52947, lon: -73.61467 };
 
 /** Numbered in this order, group by group and nearest first within each, as the cards are. */
@@ -115,31 +117,20 @@ export const HOTELS: readonly Hotel[] = [
   },
 ];
 
+/** How the page shows rates and distances: the visitor's choice, or these defaults until they make one. */
+export interface Units {
+  currency: Currency;
+  distance: DistanceUnit;
+}
+
+export const DEFAULT_UNITS: Units = { currency: "CAD", distance: "km" };
+
 /** A hotel's straight-line distance from the venue, as the page prints it. */
-export function hotelDistance(hotel: LatLon): string {
-  return formatKm(distanceKm(VENUE, hotel));
+export function hotelDistance(hotel: LatLon, unit: DistanceUnit = "km"): string {
+  return formatDistance(distanceKm(VENUE, hotel), unit);
 }
 
-/** A nightly price range as the page prints it ("~CA$130–290"). */
-export function formatPrice({ min, max }: PriceRange): string {
-  return `~CA$${min}–${max}`;
-}
-
-/** The summary above the map: how many hotels, how far, and what they cost. */
-export interface HotelSummary {
-  count: number;
-  distance: string;
-  price: string;
-}
-
-export function summarizeHotels(hotels: readonly Hotel[]): HotelSummary {
-  const distances = hotels.map((hotel) => distanceKm(VENUE, hotel));
-  return {
-    count: hotels.length,
-    distance: `${Math.min(...distances).toFixed(1)}–${formatKm(Math.max(...distances))}`,
-    price: formatPrice({
-      min: Math.min(...hotels.map((hotel) => hotel.price.min)),
-      max: Math.max(...hotels.map((hotel) => hotel.price.max)),
-    }),
-  };
+/** A nightly price range as the page prints it ("~CA$130–290", or "~US$90–200"). */
+export function formatPrice({ min, max }: PriceRange, currency: Currency = "CAD"): string {
+  return `~${CURRENCY_SYMBOLS[currency]}${fromCad(min, currency)}–${fromCad(max, currency)}`;
 }

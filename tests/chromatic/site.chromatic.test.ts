@@ -29,7 +29,7 @@ for (const theme of ["light", "dark"] as const) {
 forEachViewport(test, "Home - applications open", async ({ page }) => {
   await seedTheme(page, "light", { storageKey: THEME_KEY });
   await page.goto("/?test&static_maps&applications_open");
-  await expect(page.locator("#hero-apply")).toHaveText("Apply now");
+  await expect(page.locator("#apply-cta")).toHaveText("Apply now");
   await settle(page);
   await expectNoHorizontalOverflow(page);
 });
@@ -37,7 +37,6 @@ forEachViewport(test, "Home - applications open", async ({ page }) => {
 for (const { path, name } of [
   { path: "/faq/", name: "FAQ" },
   { path: "/code-of-conduct/", name: "Code of conduct" },
-  { path: "/previous-editions/", name: "Previous editions" },
 ]) {
   for (const theme of ["light", "dark"] as const) {
     forEachViewport(test, `${name} - ${theme}`, async ({ page }) => {

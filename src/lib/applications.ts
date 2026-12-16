@@ -5,20 +5,20 @@
 /** The application form. Null until applications open. */
 export const APPLICATION_URL: string | null = null;
 
-/** What every "apply" call to action on the page shows. */
+/** What the Apply section shows. */
 export interface ApplyState {
   /** Where the call to action goes, or null while it is disabled. */
   href: string | null;
   /** The call to action's own text. */
   label: string;
-  /** The line under the Apply section's heading. */
-  status: string;
+  /** The status under the Apply section's heading, one entry per line. */
+  status: readonly string[];
 }
 
 export const CLOSED_STATE: ApplyState = {
   href: null,
   label: "Applications open soon",
-  status: "Applications are not open yet. Join the mailing list to hear the moment they are.",
+  status: ["Applications are not open yet.", "Join the mailing list to hear the moment they are."],
 };
 
 /** The state for a given application form, closed when there is none. */
@@ -27,6 +27,6 @@ export function applyState(url: string | null): ApplyState {
   return {
     href: url,
     label: "Apply now",
-    status: "Applications are open! Space is limited, so apply early.",
+    status: ["Applications are open!", "Space is limited, so apply early."],
   };
 }

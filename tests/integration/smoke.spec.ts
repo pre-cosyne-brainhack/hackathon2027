@@ -11,7 +11,10 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
     await expect(page.locator(".hero-facts")).toContainText("March 9–10, 2027");
     await expect(page.locator(".header-logo")).toBeVisible();
     await expect(page.locator(".hero-photo")).toHaveJSProperty("complete", true);
-    await expect(page.locator("main > section").first()).toHaveId("apply");
+    const sections = page.locator("main > section");
+    await expect(sections.first()).toHaveAttribute("aria-label", "At a glance");
+    await expect(sections.first().locator("dt")).toHaveText(["Who", "What", "When", "Where"]);
+    await expect(sections.nth(1)).toHaveId("apply");
 
     const anchors = await page
       .locator('.page-nav a[href^="#"]')
@@ -50,6 +53,39 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
     await page.locator('[data-hotel="westin"]').hover();
     await expect(map.locator(".leaflet-tooltip").last()).toHaveText(/8\. Le Westin Montréal/);
     await expect(page.locator('[data-hotel="laurence"]')).not.toHaveClass(/is-highlighted/);
+  });
+
+  test("switches hotel rates between Canadian and US dollars, and remembers the choice", async ({ page }) => {
+    await page.route("https://tile.openstreetmap.org/**", (route) => route.abort());
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/#stay");
+    const price = page.locator('[data-hotel="laurence"] [data-stat="price"]');
+    await expect(price).toHaveText(/^~CA\$/);
+    await page.locator('#currency-toggle [data-currency="USD"]').click();
+    await expect(price).toHaveText("~US$70–175");
+    await expect(page.locator("[data-currency-note]")).toContainText("US$1 = CA$");
+
+    await page.locator("#hotel-map .map-pin-walk").first().hover();
+    await expect(page.locator("#hotel-map .leaflet-tooltip").last()).toContainText("~US$70–175 per night");
+
+    await page.reload();
+    await expect(price).toHaveText("~US$70–175");
+  });
+
+  test("switches hotel distances between kilometers and miles, and remembers the choice", async ({ page }) => {
+    await page.route("https://tile.openstreetmap.org/**", (route) => route.abort());
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/#stay");
+    const distance = page.locator('[data-hotel="laurence"] [data-stat="distance"]');
+    await expect(distance).toHaveText(/^\d+\.\d km$/);
+    await page.locator('#distance-toggle [data-distance="mi"]').click();
+    await expect(distance).toHaveText(/^\d+\.\d mi$/);
+
+    await page.locator("#hotel-map .map-pin-walk").first().hover();
+    await expect(page.locator("#hotel-map .leaflet-tooltip").last()).toContainText(/\d mi from Mila/);
+
+    await page.reload();
+    await expect(distance).toHaveText(/ mi$/);
   });
 
   for (const track of ["a", "b"] as const) {
@@ -95,7 +131,6 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
   for (const { path, title } of [
     { path: "faq/", title: "Frequently asked questions" },
     { path: "code-of-conduct/", title: "Code of conduct" },
-    { path: "previous-editions/", title: "Previous editions" },
   ]) {
     test(`links to the ${path} page, which links back home`, async ({ page }) => {
       await page.goto("/");
@@ -110,6 +145,16 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
       await expect(page.locator("#schedule")).toBeVisible();
     });
   }
+
+  test("points Past events at the organization's site, from every page", async ({ page }) => {
+    for (const path of ["/", "/faq/", "/code-of-conduct/"]) {
+      await page.goto(path);
+      await expect(page.locator(".page-nav a", { hasText: "Past events" })).toHaveAttribute(
+        "href",
+        "https://pre-cosyne-brainhack.github.io/",
+      );
+    }
+  });
 
   test("keeps a stored theme across pages", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
@@ -157,25 +202,22 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
 
   test("shows applications as opening soon, with nothing to follow", async ({ page }) => {
     await page.goto("/");
-    for (const id of ["#hero-apply", "#apply-cta"]) {
-      await expect(page.locator(id)).toHaveText("Applications open soon");
-      await expect(page.locator(id)).not.toHaveAttribute("href");
-      await expect(page.locator(id)).toHaveAttribute("aria-disabled", "true");
-    }
+    const cta = page.locator("#apply-cta");
+    await expect(cta).toHaveText("Applications open soon");
+    await expect(cta).not.toHaveAttribute("href");
+    await expect(cta).toHaveAttribute("aria-disabled", "true");
   });
 
   test("previews the open state from the ?test&applications_open injection", async ({ page }) => {
     await page.goto("/?test&applications_open");
-    for (const id of ["#hero-apply", "#apply-cta"]) {
-      await expect(page.locator(id)).toHaveText("Apply now");
-      await expect(page.locator(id)).toHaveAttribute("href", /test-injection/);
-    }
+    await expect(page.locator("#apply-cta")).toHaveText("Apply now");
+    await expect(page.locator("#apply-cta")).toHaveAttribute("href", /test-injection/);
     await expect(page.locator("#apply-status")).toContainText("open");
   });
 
   test("boots for real when ?test names nothing to fake", async ({ page }) => {
     await page.goto("/?test");
-    await expect(page.locator("#hero-apply")).toHaveText("Applications open soon");
+    await expect(page.locator("#apply-cta")).toHaveText("Applications open soon");
   });
 
   test("stacks the schedule's tracks on a phone, naming each one", async ({ page }) => {
@@ -187,7 +229,7 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
     expect(label).toBe('"Track B"');
   });
 
-  for (const path of ["/", "/faq/", "/code-of-conduct/", "/previous-editions/"]) {
+  for (const path of ["/", "/faq/", "/code-of-conduct/"]) {
     test(`shows the co-hosts' logos in the footer of ${path}`, async ({ page }) => {
       await page.goto(path);
       for (const href of ["https://centerforopenneuroscience.org", "https://github.com/neuro-galaxy/torch_brain"]) {

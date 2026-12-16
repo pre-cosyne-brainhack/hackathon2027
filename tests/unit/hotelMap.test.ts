@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
-import { type Hotel, VENUE } from "../../src/lib/hotels";
+import { DEFAULT_UNITS, type Hotel, VENUE, hotelDistance } from "../../src/lib/hotels";
 import L from "leaflet";
 import { HIGHLIGHT_CLASS, type HotelMapOptions, initHotelMap } from "../../src/ui/hotelMap";
 
@@ -37,8 +37,8 @@ function build(cardIds: (string | undefined)[], options?: HotelMapOptions) {
     return card;
   });
   document.body.append(container);
-  const map = initHotelMap(container, HOTELS, cards, options);
-  return { container, cards, map };
+  const { map, setUnits } = initHotelMap(container, HOTELS, cards, options);
+  return { container, cards, map, setUnits };
 }
 
 const tooltips = (): string[] =>
@@ -108,6 +108,22 @@ describe("initHotelMap", () => {
       if (layer instanceof L.TileLayer) layers += 1;
     });
     expect(layers).toBe(expected);
+  });
+
+  it("shows rates in US dollars and distances in miles once told to, in tooltips and labels alike", () => {
+    const { container, cards, setUnits } = build(["near", "far"]);
+    const [near] = HOTELS;
+    setUnits({ currency: "USD", distance: "mi" });
+    expect(container.querySelectorAll(".map-pin")[1].getAttribute("aria-label")).toBe(
+      `1. Near Hotel, ${hotelDistance(near, "mi")} from Mila, ~US$70–140 per night`,
+    );
+    cards[0].dispatchEvent(new MouseEvent("mouseenter"));
+    expect(tooltips()).toContainEqual(expect.stringContaining(`${hotelDistance(near, "mi")} from Mila · ~US$70–140`));
+    cards[0].dispatchEvent(new MouseEvent("mouseleave"));
+
+    setUnits(DEFAULT_UNITS);
+    cards[0].dispatchEvent(new MouseEvent("mouseenter"));
+    expect(tooltips()).toContainEqual(expect.stringContaining(`${hotelDistance(near)} from Mila · ~CA$100–200`));
   });
 
   it("still pins a hotel whose card is missing, and ignores cards that name no hotel", () => {

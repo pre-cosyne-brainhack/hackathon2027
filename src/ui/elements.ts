@@ -10,8 +10,8 @@ export function getShell() {
   };
 }
 
-/** What only the home page carries: the application calls to action, the schedule's buttons and the
- * two maps. */
+/** What only the home page carries: the application's call to action, the schedule's buttons, the
+ * unit toggles and the two maps. */
 export function getElements() {
   return {
     schedule: required<HTMLElement>("schedule"),
@@ -21,9 +21,13 @@ export function getElements() {
       required<HTMLButtonElement>("schedule-calendar-a"),
       required<HTMLButtonElement>("schedule-calendar-b"),
     ],
-    applyLinks: [required<HTMLAnchorElement>("hero-apply"), required<HTMLAnchorElement>("apply-cta")],
+    applyLink: required<HTMLAnchorElement>("apply-cta"),
     applyStatus: required<HTMLParagraphElement>("apply-status"),
     venueMap: required<HTMLIFrameElement>("venue-map"),
+    stay: required<HTMLElement>("stay"),
+    unitControls: required<HTMLDivElement>("unit-controls"),
+    distanceToggle: required<HTMLDivElement>("distance-toggle"),
+    currencyToggle: required<HTMLDivElement>("currency-toggle"),
     hotelMap: required<HTMLDivElement>("hotel-map"),
     hotelCards: Array.from(document.querySelectorAll<HTMLElement>("[data-hotel]")),
   };

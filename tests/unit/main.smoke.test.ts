@@ -6,7 +6,7 @@
 import { throwingStorage } from "@brain-bbqs/test-utils/vitest";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { CLOSED_STATE } from "../../src/lib/applications";
-import { THEME_KEY } from "../../src/lib/settings";
+import { CURRENCY_KEY, DISTANCE_KEY, THEME_KEY } from "../../src/lib/settings";
 import { bootMain, el } from "./helpers/mainHarness";
 
 beforeAll(async () => {
@@ -14,10 +14,10 @@ beforeAll(async () => {
 });
 
 describe("main.ts boot", () => {
-  it.each(["hero-apply", "apply-cta"])("leaves %s disabled while applications are closed", (id) => {
-    expect(el(id).hasAttribute("href")).toBe(false);
-    expect(el(id).getAttribute("aria-disabled")).toBe("true");
-    expect(el(id).textContent).toBe(CLOSED_STATE.label);
+  it("leaves the call to action disabled while applications are closed", () => {
+    expect(el("apply-cta").hasAttribute("href")).toBe(false);
+    expect(el("apply-cta").getAttribute("aria-disabled")).toBe("true");
+    expect(el("apply-cta").textContent).toBe(CLOSED_STATE.label);
   });
 
   it("loads both maps' OpenStreetMap content", () => {
@@ -25,12 +25,38 @@ describe("main.ts boot", () => {
     expect(el("hotel-map").querySelectorAll(".leaflet-tile-pane .leaflet-layer")).toHaveLength(1);
   });
 
+  it("shows the unit toggles, on kilometers and Canadian dollars", () => {
+    expect(el("unit-controls").hidden).toBe(false);
+    expect(el("distance-toggle").querySelector('[data-distance="km"]')?.getAttribute("aria-pressed")).toBe("true");
+    expect(el("currency-toggle").querySelector('[data-currency="CAD"]')?.getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("switches every rate to US dollars from the toggle, and remembers the choice", () => {
+    const price = (): string | null | undefined => el("stay").querySelector('[data-stat="price"]')?.textContent;
+    el("currency-toggle").querySelector<HTMLButtonElement>('[data-currency="USD"]')?.click();
+    expect(price()).toMatch(/^~US\$/);
+    expect(localStorage.getItem(CURRENCY_KEY)).toBe("USD");
+    el("currency-toggle").querySelector<HTMLButtonElement>('[data-currency="CAD"]')?.click();
+    expect(price()).toMatch(/^~CA\$/);
+  });
+
+  it("switches every distance to miles from the toggle, keeping the currency, and remembers the choice", () => {
+    const stat = (name: string): string | null | undefined =>
+      el("stay").querySelector(`[data-stat="${name}"]`)?.textContent;
+    el("distance-toggle").querySelector<HTMLButtonElement>('[data-distance="mi"]')?.click();
+    expect(stat("distance")).toMatch(/^\d+\.\d mi$/);
+    expect(stat("price")).toMatch(/^~CA\$/);
+    expect(localStorage.getItem(DISTANCE_KEY)).toBe("mi");
+    el("distance-toggle").querySelector<HTMLButtonElement>('[data-distance="km"]')?.click();
+    expect(stat("distance")).toMatch(/^\d+\.\d km$/);
+  });
+
   it("shows the schedule's print and calendar buttons", () => {
     expect(el("schedule-actions").hidden).toBe(false);
   });
 
   it("says applications are not open yet", () => {
-    expect(el("apply-status").textContent).toBe(CLOSED_STATE.status);
+    expect(el("apply-status").innerHTML).toBe(CLOSED_STATE.status.join("<br>"));
   });
 
   it("flips the theme from the header toggle and remembers the choice", () => {

@@ -10,7 +10,6 @@ const PAGES = [
   { path: "./", title: "Pre-COSYNE Brainhack 2027" },
   { path: "faq/", title: "Frequently asked questions" },
   { path: "code-of-conduct/", title: "Code of conduct" },
-  { path: "previous-editions/", title: "Previous editions" },
 ];
 
 /** Hosts that refuse automated visitors outright, so a refusal from them says nothing about the link. */

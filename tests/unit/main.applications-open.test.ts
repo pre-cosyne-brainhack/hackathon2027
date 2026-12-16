@@ -9,9 +9,9 @@ beforeAll(async () => {
 });
 
 describe("main.ts boot with ?test&applications_open", () => {
-  it.each(["hero-apply", "apply-cta"])("points %s at the placeholder form", (id) => {
-    expect(el(id).getAttribute("href")).toBe(MOCK_APPLICATION_URL);
-    expect(el(id).hasAttribute("aria-disabled")).toBe(false);
-    expect(el(id).textContent).toBe("Apply now");
+  it("points the call to action at the placeholder form", () => {
+    expect(el("apply-cta").getAttribute("href")).toBe(MOCK_APPLICATION_URL);
+    expect(el("apply-cta").hasAttribute("aria-disabled")).toBe(false);
+    expect(el("apply-cta").textContent).toBe("Apply now");
   });
 });

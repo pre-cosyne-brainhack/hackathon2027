@@ -7,6 +7,7 @@
 @import "@brain-bbqs/ui/styles/base.css";
 @import "@brain-bbqs/ui/styles/shell.css";
 @import "@brain-bbqs/ui/styles/controls.css";
+@import "@brain-bbqs/ui/styles/segmented.css";
 
 /* ------------------------------------------------------------------------------------------ */
 /* Tokens and knobs */
@@ -44,10 +45,10 @@
   /* Map tiles are drawn light; the dark theme dims and inverts them rather than glaring. */
   --map-filter: none;
   --map-pin-text: #ffffff;
-  /* One pin color per way of getting to Mila; the blue line's is the metro line's own blue. */
+  /* One pin color per way of getting to Mila, the metro's blue and orange lines in their own colors. */
   --map-pin-walk: #15803d;
   --map-pin-blue-line: #0369a1;
-  --map-pin-downtown: #1c2333;
+  --map-pin-downtown: #c2410c;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -58,7 +59,7 @@
     --map-pin-text: #12141c;
     --map-pin-walk: #4ade80;
     --map-pin-blue-line: #38bdf8;
-    --map-pin-downtown: #e8eaf2;
+    --map-pin-downtown: #fb923c;
   }
 }
 
@@ -69,7 +70,7 @@
   --map-pin-text: #12141c;
   --map-pin-walk: #4ade80;
   --map-pin-blue-line: #38bdf8;
-  --map-pin-downtown: #e8eaf2;
+  --map-pin-downtown: #fb923c;
 }
 
 html {
@@ -79,6 +80,11 @@ html {
 /* Section headings land below the sticky navigation rather than under it. */
 [id] {
   scroll-margin-top: 4.5rem;
+}
+
+/* An underline at the font's default depth hides the underscore in torch_brain. */
+a {
+  text-underline-offset: 0.25em;
 }
 
 /* ------------------------------------------------------------------------------------------ */
@@ -194,14 +200,6 @@ html {
   backdrop-filter: blur(6px);
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-top: 2rem;
-}
-
 a.hero-kicker {
   text-decoration: none;
 }
@@ -267,21 +265,6 @@ a.hero-kicker:hover {
   color: var(--muted);
   cursor: default;
 }
-.hero .cta[aria-disabled="true"] {
-  border-color: var(--hero-glass-border);
-  background: var(--hero-glass);
-  color: var(--hero-muted);
-}
-
-.cta-secondary {
-  border-color: var(--hero-glass-border);
-  background: var(--hero-glass);
-  color: var(--hero-text);
-}
-.cta-secondary:hover {
-  background: var(--hero-glass-hover);
-}
-
 .cta-outline {
   border-color: var(--accent);
   color: var(--accent);
@@ -355,14 +338,10 @@ main {
 .card {
   padding: 1.5rem 1.75rem;
 }
-.card > h2,
-.section-title {
+.card > h2 {
   margin: 0 0 1rem;
   font-size: 1.55rem;
   letter-spacing: -0.01em;
-}
-.section-title {
-  margin-top: 2.25rem;
 }
 .card h3 {
   margin: 0 0 0.5rem;
@@ -392,53 +371,62 @@ main {
   text-transform: uppercase;
 }
 
-.about-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr);
-  gap: 1.5rem;
-  align-items: start;
+/* Who, what, when and where: four cards opening the page, above Apply. */
+.glance {
+  margin: 1.25rem 0;
 }
-.about-intro p:last-child {
-  margin-bottom: 0;
-}
-
 .facts {
   display: grid;
-  gap: 0.6rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
   margin: 0;
 }
-.facts div {
-  padding: 0.85rem 1rem;
-  border-radius: 10px;
-  background: var(--bg);
+.fact {
+  padding: 1rem 1.2rem;
+  /* Longhands only: a border shorthand set from a var() beside a border-top would reach
+     Chromatic's archive with its values emptied. */
+  border-width: 4px 1px 1px;
+  border-style: solid;
+  border-color: var(--accent) var(--border) var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
 }
 .facts dt {
-  color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .facts dd {
-  margin: 0.2rem 0 0;
+  margin: 0.3rem 0 0;
   font-weight: 600;
+  line-height: 1.45;
+}
+.facts address {
+  font-style: normal;
+}
+.fact-list {
+  margin: 0;
+  padding-left: 1.1rem;
 }
 
 @media (max-width: 900px) {
-  .about-intro {
-    grid-template-columns: 1fr;
-  }
   .facts {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 720px) {
-  .facts {
-    grid-template-columns: 1fr;
-  }
   .card {
     padding: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .facts {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -834,29 +822,20 @@ main {
   }
 }
 
-.stay-summary {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem;
-  margin: 1.25rem 0;
-}
-.stay-summary div {
-  padding: 0.75rem 1rem;
-  border-radius: 10px;
-  background: var(--accent-soft);
-}
-.stay-summary dt {
+.unit-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem 1.5rem;
+  margin: 1rem 0;
   color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 600;
 }
-.stay-summary dd {
-  margin: 0.15rem 0 0;
-  font-size: 1.35rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
+.unit-control {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 
 .hotel-map {
@@ -1094,9 +1073,6 @@ main {
 }
 
 @media (max-width: 720px) {
-  .stay-summary {
-    grid-template-columns: 1fr;
-  }
   .hotel-map {
     height: 20rem;
   }
@@ -1150,10 +1126,6 @@ details summary::marker {
 details > p {
   margin-left: 1.1rem;
 }
-.faq-more {
-  margin: 1rem 0 0 !important;
-}
-
 .conduct {
   max-width: 54rem;
   margin-right: auto;
@@ -1243,35 +1215,8 @@ details > p {
 }
 
 /* ------------------------------------------------------------------------------------------ */
-/* Hosts and footer */
+/* Footer */
 /* ------------------------------------------------------------------------------------------ */
-
-.hosts {
-  margin: 2.5rem 0 0;
-  text-align: center;
-}
-.host-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem 2.5rem;
-  margin: 0 0 1rem;
-  padding: 0;
-  list-style: none;
-}
-.host-list li {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-.host-role {
-  color: var(--muted);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
 
 .site-footer {
   max-width: var(--page-max-width);
@@ -1332,8 +1277,8 @@ details > p {
   .page-nav,
   .hero-photo,
   .header-actions,
-  .hero-actions,
   .schedule-actions,
+  .unit-controls,
   .hotel-map,
   .map-legend,
   .venue-map,

@@ -7,7 +7,7 @@ import type { AppElements } from "./elements";
 /** The class on <html> that has the print stylesheet print the schedule alone. */
 export const PRINT_CLASS = "print-schedule";
 
-export const VENUE_ADDRESS = "Mila – Quebec AI Institute, 6666 Rue Saint-Urbain, Montréal, QC H2S 3H1";
+export const VENUE_ADDRESS = "Agora (floor 1), Mila – Quebec AI Institute, 6650 Rue Saint-Urbain, Montréal, QC H2S 3G9";
 export const SCHEDULE_URL = "https://pre-cosyne-brainhack.github.io/hackathon2027/#schedule";
 
 /** "08:30–09:00" or "18:30". */
