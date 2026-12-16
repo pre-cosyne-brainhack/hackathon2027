@@ -1,6 +1,7 @@
 // The unit toggles on "Where to stay": Canadian or US dollars, kilometers or miles. The cards and the
 // note under them are written in Canadian dollars and kilometers in index.html, so the page reads
-// right without JS; this rewrites them in the visitor's chosen units, which it remembers.
+// right without JS; this rewrites them in the visitor's chosen units, which it remembers (and main.ts
+// keeps in the page's address, see lib/unitLinks.ts).
 import { bindSegmented, selectSegment } from "@brain-bbqs/ui";
 import type { ChoiceStore } from "@brain-bbqs/utils";
 import { CAD_PER_USD, RATE_AS_OF } from "../lib/currency";
@@ -34,17 +35,20 @@ export interface UnitToggle {
 }
 
 /**
- * Shows the control, sets the toggle to the stored choice (the first of `choices` when none is
- * stored), and hands each new choice to `onChange` after storing it. Returns the choice it started on.
+ * Shows the control, sets the toggle to the choice the page's link names, else the stored one, else
+ * the first of `choices`, and hands each new choice to `onChange` after storing it. A linked choice is
+ * shown without being stored: the visitor's own choice is the one they click. Returns the choice it
+ * started on.
  */
 export function initUnitToggle<T extends string>(
   { control, toggle }: UnitToggle,
   store: ChoiceStore<T>,
   choices: readonly [T, ...T[]],
   onChange: (choice: T) => void,
+  linked: T | null = null,
 ): T {
   const [fallback] = choices;
-  const initial = store.load() ?? fallback;
+  const initial = linked ?? store.load() ?? fallback;
   selectSegment(toggle, initial);
   control.hidden = false;
   bindSegmented(toggle, (value) => {

@@ -4,7 +4,7 @@
 
 #### 🚀 Enhancement
 
-- Moved the distance and currency toggles below the hotel map, just above the hotel cards ([#8](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/8))
+- Moved the distance and currency toggles below the hotel map, and kept their choice in the page's address so a shared link opens in it ([#8](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/8))
 
 #### 🏠 Internal
 
