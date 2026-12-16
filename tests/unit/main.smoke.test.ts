@@ -31,13 +31,19 @@ describe("main.ts boot", () => {
     expect(el("currency-toggle").querySelector('[data-currency="CAD"]')?.getAttribute("aria-pressed")).toBe("true");
   });
 
-  it("switches every rate to US dollars from the toggle, and remembers the choice", () => {
+  it("leaves the address alone in the page's own units", () => {
+    expect(window.location.search).toBe("");
+  });
+
+  it("switches every rate to US dollars from the toggle, remembers the choice, and puts it in the address", () => {
     const price = (): string | null | undefined => el("stay").querySelector('[data-stat="price"]')?.textContent;
     el("currency-toggle").querySelector<HTMLButtonElement>('[data-currency="USD"]')?.click();
     expect(price()).toMatch(/^~US\$/);
     expect(localStorage.getItem(CURRENCY_KEY)).toBe("USD");
+    expect(window.location.search).toBe("?currency=USD");
     el("currency-toggle").querySelector<HTMLButtonElement>('[data-currency="CAD"]')?.click();
     expect(price()).toMatch(/^~CA\$/);
+    expect(window.location.search).toBe("");
   });
 
   it("switches every distance to miles from the toggle, keeping the currency, and remembers the choice", () => {

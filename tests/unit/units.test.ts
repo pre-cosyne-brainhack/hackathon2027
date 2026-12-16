@@ -46,14 +46,14 @@ describe("initUnitToggle, on the real toggles", () => {
     return { key: "test.unit", values, load: vi.fn(() => stored), save: vi.fn(), clear: vi.fn() };
   }
 
-  function buildCurrency(stored: Currency | null) {
+  function buildCurrency(stored: Currency | null, linked: Currency | null = null) {
     const root = stay();
     document.body.append(root);
     const control = root.querySelector<HTMLElement>("#unit-controls") as HTMLElement;
     const toggle = root.querySelector<HTMLElement>("#currency-toggle") as HTMLElement;
     const store = storeOf(CURRENCIES, stored);
     const onChange = vi.fn();
-    const initial = initUnitToggle({ control, toggle }, store, CURRENCIES, onChange);
+    const initial = initUnitToggle({ control, toggle }, store, CURRENCIES, onChange, linked);
     const button = (currency: string): HTMLButtonElement =>
       toggle.querySelector(`[data-currency="${currency}"]`) as HTMLButtonElement;
     return { control, toggle, store, onChange, initial, button };
@@ -71,6 +71,17 @@ describe("initUnitToggle, on the real toggles", () => {
     expect(initial).toBe("USD");
     expect(button("USD").getAttribute("aria-pressed")).toBe("true");
     expect(button("CAD").getAttribute("aria-pressed")).toBe("false");
+  });
+
+  it.each([
+    ["CAD", "USD"],
+    [null, "USD"],
+    ["USD", "CAD"],
+  ] as const)("starts on the linked choice over the stored one (%s), without storing it", (stored, linked) => {
+    const { initial, store, button } = buildCurrency(stored, linked);
+    expect(initial).toBe(linked);
+    expect(button(linked).getAttribute("aria-pressed")).toBe("true");
+    expect(store.save).not.toHaveBeenCalled();
   });
 
   it.each(["USD", "CAD"] as const)("stores and passes on a switch to %s", (currency) => {

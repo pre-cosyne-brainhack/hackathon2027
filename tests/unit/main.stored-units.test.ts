@@ -21,4 +21,8 @@ describe("main.ts boot with US dollars and miles stored", () => {
     expect(label).toContain(`${hotelDistance(hotel, "mi")} from Mila`);
     expect(label).toContain("~US$");
   });
+
+  it("names them in the address, so a link copied from it shows them too", () => {
+    expect(window.location.search).toBe("?distance=mi&currency=USD");
+  });
 });
