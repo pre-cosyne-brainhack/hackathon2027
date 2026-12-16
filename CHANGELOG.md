@@ -8,7 +8,7 @@
 
 #### 🏠 Internal
 
-- Moved the spell checker's and formatter's settings into the pre-commit config and `package.json`, and the linter's config to the repository root ([#8](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/8))
+- Moved the spell checker's and formatter's settings into the pre-commit config and `package.json`, and folded the TypeScript config into the root `tsconfig.json` ([#8](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/8))
 
 ## 0.1.1
 
