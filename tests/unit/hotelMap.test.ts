@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { DEFAULT_UNITS, type Hotel, VENUE, hotelDistance } from "../../src/lib/hotels";
 import L from "leaflet";
+import { METRO_LINES } from "../../src/lib/metro";
 import { HIGHLIGHT_CLASS, type HotelMapOptions, initHotelMap } from "../../src/ui/hotelMap";
 
 const HOTELS: Hotel[] = [
@@ -62,7 +63,7 @@ describe("initHotelMap", () => {
 
   it("labels the venue permanently and every pin for screen readers", () => {
     const { container } = build(["near", "far"]);
-    expect(tooltips()).toEqual([`${VENUE.name}Pre-COSYNE Brainhack venue`]);
+    expect(tooltips()).toEqual([VENUE.name]);
     const labels = Array.from(container.querySelectorAll(".map-pin"), (pin) => pin.getAttribute("aria-label"));
     expect(labels[0]).toBe("Mila, the venue");
     expect(labels[1]).toMatch(/^1\. Near Hotel, \d+\.\d km from Mila, ~CA\$100–200 per night$/);
@@ -88,6 +89,29 @@ describe("initHotelMap", () => {
     expect(cards[0].classList.contains(HIGHLIGHT_CLASS)).toBe(true);
     cards[0].dispatchEvent(new FocusEvent("focusout"));
     expect(cards[0].classList.contains(HIGHLIGHT_CLASS)).toBe(false);
+  });
+
+  it("draws the two metro lines under the pins, each station once, and credits the STM", () => {
+    const { container, map } = build(["near", "far"]);
+    expect(Array.from(container.querySelectorAll("path.metro-line"), (path) => path.getAttribute("class"))).toEqual([
+      expect.stringContaining("metro-line-blue"),
+      expect.stringContaining("metro-line-orange"),
+    ]);
+    const names = new Set(METRO_LINES.flatMap((line) => line.stations.map((station) => station.name)));
+    expect(container.querySelectorAll("path.metro-station")).toHaveLength(names.size);
+    // Leaflet stacks its marker pane over its overlay pane.
+    expect(container.querySelectorAll(".leaflet-overlay-pane path.metro-line")).toHaveLength(2);
+    expect(container.querySelectorAll(".leaflet-marker-pane .map-pin")).toHaveLength(3);
+    expect(container.querySelector(".leaflet-control-attribution")?.textContent).toContain("Metro: STM, CC BY 4.0");
+
+    const jeanTalon = METRO_LINES[0].stations.find((station) => station.name === "Jean-Talon");
+    map.eachLayer((layer) => {
+      if (layer instanceof L.CircleMarker) {
+        const { lat, lng } = layer.getLatLng();
+        if (lat === jeanTalon?.lat && lng === jeanTalon.lon) layer.openTooltip();
+      }
+    });
+    expect(tooltips()).toContainEqual("Jean-TalonBlue line and Orange line");
   });
 
   it("opens a hotel's details when its pin is tapped", () => {

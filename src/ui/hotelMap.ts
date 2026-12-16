@@ -1,11 +1,15 @@
-// The "Where to stay" map: Mila and the suggested hotels as numbered pins on OpenStreetMap tiles.
-// Hovering (or focusing, or tapping) a pin reveals the hotel's distance and nightly rate, and the
-// pin and its card highlight each other, so the map and the list below it read as one.
+// The "Where to stay" map: Mila and the suggested hotels as numbered pins on OpenStreetMap tiles,
+// over the blue and orange metro lines that connect them. Hovering (or focusing, or tapping) a pin
+// reveals the hotel's distance and nightly rate, and the pin and its card highlight each other, so
+// the map and the list below it read as one.
 import L from "leaflet";
 import { DEFAULT_UNITS, type Hotel, type Units, VENUE, formatPrice, hotelDistance } from "../lib/hotels";
+import { METRO_LINES, type MetroLine } from "../lib/metro";
 
 const TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const TILE_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const METRO_ATTRIBUTION =
+  'Metro: <a href="https://www.stm.info/fr/a-propos/developpeurs">STM</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>';
 const PIN_SIZE = 30;
 
 /** The class a card carries while its pin is hovered. */
@@ -36,6 +40,32 @@ function tooltip(title: string, ...lines: string[]): HTMLElement {
   return box;
 }
 
+/**
+ * Draws the metro lines as colored strokes, and each station once as a dot naming its lines on
+ * hover. Vector layers sit in a pane below the markers, so the pins stay on top, and the lines are
+ * left out of the fitted view: they run on past the hotels at both ends.
+ */
+function drawMetro(map: L.Map, lines: readonly MetroLine[]): void {
+  map.attributionControl.addAttribution(METRO_ATTRIBUTION);
+  const stations = new Map<string, { lat: number; lon: number; lines: string[] }>();
+  for (const line of lines) {
+    L.polyline(
+      line.stations.map((station): L.LatLngTuple => [station.lat, station.lon]),
+      { className: `metro-line metro-line-${line.id}`, interactive: false, weight: 5 },
+    ).addTo(map);
+    for (const { name, lat, lon } of line.stations) {
+      const entry = stations.get(name) ?? { lat, lon, lines: [] };
+      entry.lines.push(line.name);
+      stations.set(name, entry);
+    }
+  }
+  for (const [name, { lat, lon, lines: names }] of stations) {
+    L.circleMarker([lat, lon], { className: "metro-station", radius: 4, weight: 2 })
+      .bindTooltip(tooltip(name, names.join(" and ")), { direction: "top" })
+      .addTo(map);
+  }
+}
+
 /** Marks a pin for screen readers, which otherwise meet an unlabeled button. */
 function label(marker: L.Marker, text: string): void {
   marker.getElement()?.setAttribute("aria-label", text);
@@ -64,7 +94,9 @@ export function initHotelMap(
   { tiles = true }: HotelMapOptions = {},
 ): HotelMap {
   container.hidden = false;
-  const map = L.map(container, { scrollWheelZoom: false });
+  // SVG rather than a canvas, whatever Leaflet prefers: the metro lines take their colors from the
+  // theme's CSS, which a canvas cannot read.
+  const map = L.map(container, { scrollWheelZoom: false, renderer: new L.SVG() });
   // The view comes first: Leaflet creates a marker's element only once the map has one, and the
   // pins' labels are set on those elements.
   map.fitBounds(
@@ -73,14 +105,12 @@ export function initHotelMap(
   );
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
   if (tiles) L.tileLayer(TILE_URL, { attribution: TILE_ATTRIBUTION, maxZoom: 19 }).addTo(map);
+  drawMetro(map, METRO_LINES);
 
   const venue = L.marker([VENUE.lat, VENUE.lon], { icon: pin("M", "map-pin-venue"), zIndexOffset: 1000 })
-    // On the venue's left: the nearest hotel sits just above it, under where a label on top would go.
-    .bindTooltip(tooltip(VENUE.name, "Pre-COSYNE Brainhack venue"), {
-      permanent: true,
-      direction: "left",
-      offset: [-PIN_SIZE / 2, PIN_SIZE / 2],
-    })
+    // One word, on the venue's right: De Castelnau station is on its left, the nearest hotel just
+    // above it, and the orange line a little further right.
+    .bindTooltip(tooltip(VENUE.name), { permanent: true, direction: "right", offset: [PIN_SIZE / 2, PIN_SIZE / 2] })
     .addTo(map);
   label(venue, `${VENUE.name}, the venue`);
 
