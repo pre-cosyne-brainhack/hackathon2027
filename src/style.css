@@ -45,7 +45,7 @@
   /* Map tiles are drawn light; the dark theme dims and inverts them rather than glaring. */
   --map-filter: none;
   --map-pin-text: #ffffff;
-  /* One pin color per way of getting to Mila, the metro's blue and orange lines in their own colors. */
+  /* One pin color per way of getting to Mila; the blue and orange ones also draw those metro lines. */
   --map-pin-walk: #15803d;
   --map-pin-blue-line: #0369a1;
   --map-pin-downtown: #c2410c;
@@ -920,6 +920,35 @@ main {
 }
 .legend-downtown {
   --legend-color: var(--map-pin-downtown);
+}
+.map-legend .legend-line::before {
+  width: 1.2rem;
+  height: 0.3rem;
+  border-radius: 2px;
+}
+.legend-metro-blue {
+  --legend-color: var(--map-pin-blue-line);
+}
+.legend-metro-orange {
+  --legend-color: var(--map-pin-downtown);
+}
+
+/* The metro lines and their stations, drawn by Leaflet as SVG under the pins. */
+.hotel-map .metro-line {
+  stroke-opacity: 0.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hotel-map .metro-line-blue {
+  stroke: var(--map-pin-blue-line);
+}
+.hotel-map .metro-line-orange {
+  stroke: var(--map-pin-downtown);
+}
+.hotel-map .metro-station {
+  fill: var(--card);
+  fill-opacity: 1;
+  stroke: var(--text);
 }
 
 .hotel-group {

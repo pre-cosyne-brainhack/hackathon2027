@@ -244,10 +244,10 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
       test(`fits ${path} without sideways scrolling at ${viewport.name}`, async ({ page }) => {
         await page.setViewportSize({ width: viewport.width, height: viewport.height });
         await page.goto(path);
-        // The hotel map's tiles reach past its edges, where the map clips them, but the shared check
-        // measures every element whether clipped or not; it still checks that the page itself never
-        // scrolls sideways.
-        await page.addStyleTag({ content: ".leaflet-tile-pane { display: none; }" });
+        // The hotel map's tiles, and the SVG its metro lines are drawn on, reach past its edges, where
+        // the map clips them, but the shared check measures every element whether clipped or not; it
+        // still checks that the page itself never scrolls sideways.
+        await page.addStyleTag({ content: ".leaflet-tile-pane, .leaflet-overlay-pane { display: none; }" });
         await expectNoHorizontalOverflow(page);
       });
     }

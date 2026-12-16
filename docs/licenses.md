@@ -1,7 +1,7 @@
 # Licenses
 
 The site's own code and text are under the [MIT license](../LICENSES/MIT.txt), as is everything else in the repository unless [`REUSE.toml`](../REUSE.toml) says otherwise.
-The exceptions are the third-party images and the files drawn from them:
+The exceptions are the third-party images and data, and the files drawn from them:
 
 | File                                                                    | Credit                                                                                                                                                                  | License                                                                             |
 | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
@@ -9,5 +9,6 @@ The exceptions are the third-party images and the files drawn from them:
 | `src/assets/con-logo.png`                                               | The [Center for Open Neuroscience](https://centerforopenneuroscience.org)'s logo                                                                                        | [MIT](../LICENSES/MIT.txt)                                                          |
 | `src/assets/torch-brain-logo.png`                                       | [torch_brain](https://github.com/neuro-galaxy/torch_brain)'s logo, cropped and resized from `docs/source/_static/torch_brain_logo.png` there                            | [Apache 2.0](../LICENSES/Apache-2.0.txt)                                            |
 | `docs/branding/geometry.py`, `docs/branding/logo-dandi-torchbrain*.svg` | The hat of the [DANDI](https://github.com/dandi/artwork) logo (Kitware), and the flame's outline from [torch_brain](https://github.com/neuro-galaxy/torch_brain)'s logo | [CC BY 3.0](../LICENSES/CC-BY-3.0.txt) and [Apache 2.0](../LICENSES/Apache-2.0.txt) |
+| `src/lib/metro.ts` (the stations)                                       | The blue and orange metro lines' stations, from the [STM's open GTFS feed](https://www.stm.info/fr/a-propos/developpeurs)                                               | [CC BY 4.0](../LICENSES/CC-BY-4.0.txt)                                              |
 
-The site itself credits the photo in every page's footer.
+The site itself credits the photo in every page's footer, and the STM in the hotel map's attribution.

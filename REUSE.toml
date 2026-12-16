@@ -42,3 +42,10 @@ SPDX-FileCopyrightText = [
   "The torch_brain authors",
 ]
 SPDX-License-Identifier = "MIT AND CC-BY-3.0 AND Apache-2.0"
+
+# The hotel map's metro stations, from the STM's open GTFS feed; the code around them stays MIT.
+[[annotations]]
+path = "src/lib/metro.ts"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Société de transport de Montréal"
+SPDX-License-Identifier = "CC-BY-4.0"
