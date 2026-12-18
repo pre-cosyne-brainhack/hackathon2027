@@ -25,9 +25,9 @@
     <meta property="og:image" content="https://pre-cosyne-brainhack.github.io/hackathon2027/montreal-skyline.webp" />
     <meta property="og:image:alt" content="The Montréal skyline at night" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" crossorigin src="./assets/index-D-HjZplg.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/shell-qAjJCzx6.js">
-    <link rel="stylesheet" crossorigin href="./assets/shell-Dq4EwugD.css">
+    <script type="module" crossorigin src="./assets/index-BeAan0fR.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/shell-DKapnfsF.js">
+    <link rel="stylesheet" crossorigin href="./assets/shell-B-ks6Zcf.css">
     <link rel="stylesheet" crossorigin href="./assets/index-vh-t_kPv.css">
   </head>
   <body>
@@ -152,7 +152,7 @@
         <dl class="facts">
           <div class="fact">
             <dt>Who</dt>
-            <dd>Anyone with some programming experience. Space is limited, so apply in advance.</dd>
+            <dd>Anyone with some programming experience. Apply by January 10, 2027 for priority review.</dd>
           </div>
           <div class="fact">
             <dt>What</dt>
@@ -182,27 +182,29 @@
       </section>
 
       <section class="card apply" id="apply" aria-labelledby="apply-title">
-        <h2 id="apply-title">Apply</h2>
+        <h2 id="apply-title" class="apply-heading">
+          <!-- Kept in step with APPLICATION_URL in src/lib/applications.ts, so it works without script. -->
+          <a
+            id="apply-cta"
+            class="cta cta-primary"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSdP4zEL8aSW6fsesEl6ppULgQ_p0eRcb80yjy1MruHx60aSMg/viewform?usp=dialog"
+            target="_blank"
+            rel="noopener"
+            >Apply now</a
+          >
+        </h2>
         <p id="apply-status" class="apply-status">
-          Applications are not yet open.<br />
-          Join the mailing list to be notified when they open.
+          Applications are open.<br />
+          Apply by January 10, 2027 for priority review.
         </p>
         <p>
-          The application asks whether you are interested in hacking with TorchBrain.<br />
+          Space and funding are limited. Applications received by January 10, 2027 receive priority review. Any
+          remaining spots will be filled on a rolling basis until January 31.
+        </p>
+        <p>
           All participants agree to follow our <a href="code-of-conduct/">code of conduct</a>.<br />
           Questions? See the <a href="faq/">FAQ</a>.
         </p>
-        <div class="apply-actions">
-          <!-- Disabled (no href) until APPLICATION_URL in src/lib/applications.ts is set. -->
-          <a id="apply-cta" class="cta cta-primary" aria-disabled="true">Applications open soon</a>
-          <a
-            class="cta cta-outline"
-            href="https://docs.google.com/forms/d/e/1FAIpQLSdH_LikO1-7HiVcM-Utu9r_0GEWcSiuwcFLck7f9zZgKC9OOw/viewform?usp=sf_link"
-            target="_blank"
-            rel="noopener"
-            >Join the mailing list</a
-          >
-        </div>
       </section>
 
       <section class="card" id="about" aria-labelledby="about-title">
