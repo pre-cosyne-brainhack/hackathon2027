@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.12
+
+#### 🚀 Enhancement
+
+- Opened applications, linking the Apply button to the application form, and removed the mailing list signup ([#PR](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/PR))
+
 ## 0.1.11
 
 #### 🚀 Enhancement

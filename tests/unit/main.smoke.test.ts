@@ -5,7 +5,7 @@
 // missing from the page.
 import { throwingStorage } from "@brain-bbqs/test-utils/vitest";
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import { CLOSED_STATE } from "../../src/lib/applications";
+import { APPLICATION_URL, applyState } from "../../src/lib/applications";
 import { CURRENCY_KEY, DISTANCE_KEY, THEME_KEY } from "../../src/lib/settings";
 import { bootMain, el } from "./helpers/mainHarness";
 
@@ -14,10 +14,10 @@ beforeAll(async () => {
 });
 
 describe("main.ts boot", () => {
-  it("leaves the call to action disabled while applications are closed", () => {
-    expect(el("apply-cta").hasAttribute("href")).toBe(false);
-    expect(el("apply-cta").getAttribute("aria-disabled")).toBe("true");
-    expect(el("apply-cta").textContent).toBe(CLOSED_STATE.label);
+  it("points the call to action at the application form", () => {
+    expect(el("apply-cta").getAttribute("href")).toBe(APPLICATION_URL);
+    expect(el("apply-cta").hasAttribute("aria-disabled")).toBe(false);
+    expect(el("apply-cta").textContent).toBe(applyState(APPLICATION_URL).label);
   });
 
   it("loads both maps' OpenStreetMap content", () => {
@@ -61,8 +61,8 @@ describe("main.ts boot", () => {
     expect(el("schedule-actions").hidden).toBe(false);
   });
 
-  it("says applications are not open yet", () => {
-    expect(el("apply-status").innerHTML).toBe(CLOSED_STATE.status.join("<br>"));
+  it("says applications are open", () => {
+    expect(el("apply-status").innerHTML).toBe(applyState(APPLICATION_URL).status.join("<br>"));
   });
 
   it("flips the theme from the header toggle and remembers the choice", () => {

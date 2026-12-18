@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { readIndexHtml } from "@brain-bbqs/test-utils/vitest";
 import { describe, expect, it } from "vitest";
-import { CLOSED_STATE, applyState } from "../../src/lib/applications";
+import { APPLICATION_URL, CLOSED_STATE, applyState } from "../../src/lib/applications";
 import { renderApply } from "../../src/ui/apply";
 
 function build() {
@@ -39,6 +39,13 @@ describe("renderApply", () => {
     const lines = Array.from(page.querySelector("#apply-status")?.childNodes ?? [])
       .filter((node) => node.nodeType === Node.TEXT_NODE)
       .map((node) => node.textContent?.trim());
-    expect(lines).toEqual(CLOSED_STATE.status);
+    expect(lines).toEqual(applyState(APPLICATION_URL).status);
+  });
+
+  it("ships the call to action already pointing where the script points it", () => {
+    const page = new DOMParser().parseFromString(readIndexHtml(), "text/html");
+    const link = page.querySelector("#apply-cta");
+    expect(link?.getAttribute("href")).toBe(APPLICATION_URL);
+    expect(link?.textContent.trim()).toBe(applyState(APPLICATION_URL).label);
   });
 });

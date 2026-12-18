@@ -14,7 +14,7 @@ describe("applyState", () => {
     expect(state.status.join(" ")).toMatch(/open/i);
   });
 
-  it("ships with applications closed until the form is announced", () => {
-    expect(APPLICATION_URL).toBe(null);
+  it("ships with applications open, on the announced form", () => {
+    expect(APPLICATION_URL).toBe("https://forms.gle/uwg3oxmeos5b6nnv7");
   });
 });
