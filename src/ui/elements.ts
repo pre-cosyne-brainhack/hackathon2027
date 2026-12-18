@@ -17,10 +17,7 @@ export function getElements() {
     schedule: required<HTMLElement>("schedule"),
     scheduleActions: required<HTMLDivElement>("schedule-actions"),
     schedulePrint: required<HTMLButtonElement>("schedule-print"),
-    scheduleCalendars: [
-      required<HTMLButtonElement>("schedule-calendar-a"),
-      required<HTMLButtonElement>("schedule-calendar-b"),
-    ],
+    scheduleCalendar: required<HTMLButtonElement>("schedule-calendar"),
     applyLink: required<HTMLAnchorElement>("apply-cta"),
     applyStatus: required<HTMLParagraphElement>("apply-status"),
     venueMap: required<HTMLIFrameElement>("venue-map"),

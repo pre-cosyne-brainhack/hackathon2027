@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.8
+
+#### 🚀 Enhancement
+
+- Replaced the two tracks with one hackathon, where TorchBrain is optional, with one calendar file and schedule rows sized by length ([#20](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/20))
+
 ## 0.1.7
 
 #### 🐛 Bug Fix

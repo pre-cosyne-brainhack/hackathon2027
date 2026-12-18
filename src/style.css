@@ -1,7 +1,7 @@
 /* The theme tokens, page defaults, header grid, theme toggle and cards come from @brain-bbqs/ui,
    as in every app built from the BBQS web-app template. Everything below the imports is this site's
-   own: the hero, the navigation, the about section and its tracks, the schedule, the venue and
-   hotels, the FAQ and code-of-conduct pages, and the footer.
+   own: the hero, the navigation, the about section and its two kinds of project, the schedule, the
+   venue and hotels, the FAQ and code-of-conduct pages, and the footer.
    CSS allows @import only at the top, so every rule below follows the shared ones. */
 @import "@brain-bbqs/ui/styles/tokens.css";
 @import "@brain-bbqs/ui/styles/base.css";
@@ -18,12 +18,10 @@
   --page-padding: 0.5rem 1rem 2rem;
   --code-font: var(--mono);
 
-  /* Track A follows the shared accent; Track B is an orange far enough from it in hue that the
-     two stay apart for a blue-yellow colour deficiency too. */
-  --track-a: var(--accent);
-  --track-a-soft: var(--accent-soft);
-  --track-b: #c2410c;
-  --track-b-soft: #fdece1;
+  /* TorchBrain's option is an orange far enough in hue from the shared accent that the two stay
+     apart for a blue-yellow colour deficiency too. */
+  --torchbrain: #c2410c;
+  --torchbrain-soft: #fdece1;
 
   /* The hero sits on a night photo in both themes, so its colours are the same in both. */
   --hero-bg: #0d1024;
@@ -53,8 +51,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --track-b: #fb923c;
-    --track-b-soft: #3a2417;
+    --torchbrain: #fb923c;
+    --torchbrain-soft: #3a2417;
     --map-filter: invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(0.9);
     --map-pin-text: #12141c;
     --map-pin-walk: #4ade80;
@@ -64,8 +62,8 @@
 }
 
 :root[data-theme="dark"] {
-  --track-b: #fb923c;
-  --track-b-soft: #3a2417;
+  --torchbrain: #fb923c;
+  --torchbrain-soft: #3a2417;
   --map-filter: invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(0.9);
   --map-pin-text: #12141c;
   --map-pin-walk: #4ade80;
@@ -430,7 +428,7 @@ main {
 }
 
 /* ------------------------------------------------------------------------------------------ */
-/* Tracks, and the shared DataLad and STAMPED start */
+/* The shared DataLad and STAMPED start, and the two kinds of project */
 /* ------------------------------------------------------------------------------------------ */
 
 .panel {
@@ -485,48 +483,48 @@ main {
   line-height: 1.4;
 }
 
-.tracks {
+.project-options {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.25rem;
   margin-bottom: 1.25rem;
 }
-.tracks .panel {
+.project-options .panel {
   margin-top: 1.25rem;
 }
 @media (max-width: 760px) {
-  .tracks {
+  .project-options {
     grid-template-columns: 1fr;
   }
 }
 
-.track {
+.option {
   display: flex;
   flex-direction: column;
-  border-top: 4px solid var(--track-color);
+  border-top: 4px solid var(--option-color);
 }
-.track-a {
-  --track-color: var(--track-a);
-  --track-color-soft: var(--track-a-soft);
+.option-own {
+  --option-color: var(--accent);
+  --option-color-soft: var(--accent-soft);
 }
-.track-b {
-  --track-color: var(--track-b);
-  --track-color-soft: var(--track-b-soft);
+.option-torchbrain {
+  --option-color: var(--torchbrain);
+  --option-color-soft: var(--torchbrain-soft);
 }
-.track-heading {
+.option-heading {
   display: flex;
   align-items: center;
   gap: 0.85rem;
   margin-bottom: 0.75rem;
 }
-.track-heading h3 {
+.option-heading h3 {
   margin: 0;
   font-size: 1.3rem;
 }
-.track .eyebrow {
-  color: var(--track-color);
+.option .eyebrow {
+  color: var(--option-color);
 }
-.track-icon {
+.option-icon {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -534,28 +532,28 @@ main {
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 50%;
-  background: var(--track-color-soft);
-  color: var(--track-color);
+  background: var(--option-color-soft);
+  color: var(--option-color);
 }
-.track-lede {
+.option-lede {
   font-size: 1.05rem;
   font-weight: 600;
 }
-.track ul {
+.option ul {
   margin: 0 0 1rem;
   padding-left: 1.2rem;
 }
-.track li {
+.option li {
   margin-bottom: 0.5rem;
 }
-.track li::marker {
-  color: var(--track-color);
+.option li::marker {
+  color: var(--option-color);
 }
-.track-aside {
+.option-aside {
   margin-top: auto !important;
   padding: 0.75rem 0.9rem;
   border-radius: 8px;
-  background: var(--track-color-soft);
+  background: var(--option-color-soft);
   font-size: 0.9rem;
 }
 
@@ -582,42 +580,8 @@ main {
   border-color: var(--accent);
   background: var(--accent-soft);
 }
-.schedule-action.track-a svg {
-  color: var(--track-a);
-}
-.schedule-action.track-b svg {
-  color: var(--track-b);
-}
-
-.schedule-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-.legend {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--muted);
-}
-.legend::before {
-  content: "";
-  width: 0.8rem;
-  height: 0.8rem;
-  border-radius: 3px;
-  background: var(--legend-color);
-}
-.legend-both {
-  --legend-color: var(--border);
-}
-.legend-a {
-  --legend-color: var(--track-a);
-}
-.legend-b {
-  --legend-color: var(--track-b);
+.schedule-action svg {
+  color: var(--accent);
 }
 
 .day {
@@ -676,13 +640,13 @@ main {
   text-align: left;
   text-transform: uppercase;
 }
-.schedule th.track-a {
-  color: var(--track-a);
-}
-.schedule th.track-b {
-  color: var(--track-b);
+/* A session taller than about an hour grows with its length; src/ui/schedule.ts sets --minutes
+   from each row's time. */
+.schedule tbody tr {
+  --session-height: max(2.6rem, calc(var(--minutes, 0) * 0.045rem));
 }
 .schedule td {
+  height: var(--session-height);
   padding: 0.55rem 0.8rem;
   border-radius: 8px;
   background: var(--bg);
@@ -698,27 +662,21 @@ main {
   font-weight: 600;
   white-space: nowrap;
 }
-.schedule td.track-a,
-.schedule td.track-b {
-  width: 42%;
-  border-left: 4px solid var(--track-color);
-  background: var(--track-color-soft);
+.schedule th.optional {
+  color: var(--torchbrain);
 }
-.schedule td.track-a {
-  --track-color: var(--track-a);
-  --track-color-soft: var(--track-a-soft);
+.schedule td.optional {
+  width: 40%;
+  border-left: 4px solid var(--torchbrain);
+  background: var(--torchbrain-soft);
 }
-.schedule td.track-b {
-  --track-color: var(--track-b);
-  --track-color-soft: var(--track-b-soft);
-}
-.schedule tr.featured td:not(:first-child) {
+.schedule tr.featured td:not(:first-child, .optional) {
   background: var(--accent-soft);
   box-shadow: inset 0 0 0 1px var(--accent);
 }
 
-/* On a phone the three columns become stacked blocks: each split row names its track in place of
-   the column headings it can no longer line up under. */
+/* On a phone each row becomes a block, its time beside its session. An optional session stacks under
+   the one beside it and names itself in place of the column heading it can no longer line up under. */
 @media (max-width: 640px) {
   .schedule,
   .schedule tbody,
@@ -744,6 +702,10 @@ main {
     gap: 0.35rem;
     margin-bottom: 0.35rem;
   }
+  .schedule td {
+    height: auto;
+    min-height: var(--session-height);
+  }
   .schedule td:first-child {
     width: auto;
     padding-top: 0.6rem;
@@ -752,15 +714,14 @@ main {
   .schedule tr.split td:first-child {
     grid-row: span 2;
   }
-  .schedule td.track-a,
-  .schedule td.track-b {
+  .schedule td.optional {
     grid-column: 2;
     width: auto;
   }
-  .schedule td[data-track]::before {
-    content: attr(data-track);
+  .schedule td.optional::before {
+    content: attr(data-label);
     display: block;
-    color: var(--track-color);
+    color: var(--torchbrain);
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -1334,11 +1295,10 @@ details > p {
   }
   .schedule tr,
   .hotel,
-  .track {
+  .option {
     break-inside: avoid;
   }
   .schedule td,
-  .legend::before,
   .hotel-pin,
   .stamped-letter {
     print-color-adjust: exact;
