@@ -1,5 +1,5 @@
 ci:
-  autoupdate_schedule: quarterly
+  autoupdate_schedule: weekly
   # The prettier and eslint hooks below run the repo's own copies out of node_modules
   # (both configs import @brain-bbqs/config), which pre-commit.ci cannot install (no
   # network at hook runtime); the `format:check` and `lint` steps in the Lint workflow

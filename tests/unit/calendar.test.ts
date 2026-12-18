@@ -1,19 +1,19 @@
 import { describe, expect, it } from "vitest";
 import {
+  CALENDAR_NAME,
   DEFAULT_MINUTES,
   type Session,
   addMinutes,
   buildCalendar,
   escapeText,
   foldLine,
-  sessionsFor,
+  minutesBetween,
 } from "../../src/lib/calendar";
 
 const SESSIONS: Session[] = [
-  { date: "2027-03-09", start: "08:30", end: "09:00", title: "Breakfast, coffee; check-in", track: "both" },
-  { date: "2027-03-09", start: "10:45", end: "12:30", title: "Hacking", track: "a" },
-  { date: "2027-03-09", start: "10:45", end: "12:30", title: "torch_brain I", track: "b" },
-  { date: "2027-03-09", start: "18:30", title: "Group dinner", track: "both", offsite: true },
+  { date: "2027-03-09", start: "08:30", end: "09:00", title: "Breakfast, coffee; check-in" },
+  { date: "2027-03-09", start: "10:30", end: "11:30", title: "Hacking, or optional: Getting started" },
+  { date: "2027-03-09", start: "18:30", title: "Group dinner", offsite: true },
 ];
 
 const OPTIONS = {
@@ -57,24 +57,25 @@ describe("addMinutes", () => {
   });
 });
 
-describe("sessionsFor", () => {
+describe("minutesBetween", () => {
   it.each([
-    ["a", ["Breakfast, coffee; check-in", "Hacking", "Group dinner"]],
-    ["b", ["Breakfast, coffee; check-in", "torch_brain I", "Group dinner"]],
-  ] as const)("keeps the shared sessions and Track %s's own", (track, titles) => {
-    expect(sessionsFor(SESSIONS, track).map((session) => session.title)).toEqual(titles);
+    ["09:00", "09:15", 15],
+    ["10:00", "12:30", 150],
+    ["08:30", "08:30", 0],
+  ])("counts from %s to %s as %d minutes", (start, end, expected) => {
+    expect(minutesBetween(start, end)).toBe(expected);
   });
 });
 
 describe("buildCalendar", () => {
-  const calendar = buildCalendar(SESSIONS, { ...OPTIONS, track: "a" });
+  const calendar = buildCalendar(SESSIONS, OPTIONS);
 
-  it("is a calendar of the track's sessions, in CRLF lines", () => {
+  it("is a calendar of every session, in CRLF lines", () => {
     expect(calendar.startsWith("BEGIN:VCALENDAR\r\nVERSION:2.0\r\n")).toBe(true);
     expect(calendar.endsWith("END:VCALENDAR\r\n")).toBe(true);
     expect(calendar.replace(/\r\n/g, "")).not.toContain("\n");
     expect(events(calendar)).toHaveLength(3);
-    expect(unfold(calendar)).toContain("X-WR-CALNAME:Pre-COSYNE Brainhack 2027 · Track A (open hacking)");
+    expect(unfold(calendar)).toContain(`X-WR-CALNAME:${CALENDAR_NAME}\r\n`);
   });
 
   it("carries Montréal's time zone and gives every time in it", () => {
@@ -90,8 +91,7 @@ describe("buildCalendar", () => {
     expect(first).toContain("DTSTAMP:20261215T120000Z\r\n");
     expect(first).toContain("URL:https://example.org/#schedule\r\n");
     expect(first).toContain("LOCATION:Mila\\, 6666 Rue Saint-Urbain\r\n");
-    expect(first).toContain("both tracks");
-    expect(unfold(events(calendar)[1])).toContain("Track A (open hacking)");
+    expect(first).toContain(`DESCRIPTION:${CALENDAR_NAME}. The schedule is tentative`);
   });
 
   it(`gives a session with no end time ${DEFAULT_MINUTES} minutes, and an off-site one no location`, () => {
@@ -103,7 +103,7 @@ describe("buildCalendar", () => {
   it("gives every event its own identifier, stable across builds", () => {
     const uids = events(calendar).map((event) => /UID:(.*)\r\n/.exec(unfold(event))?.[1]);
     expect(new Set(uids).size).toBe(uids.length);
-    const later = buildCalendar(SESSIONS, { ...OPTIONS, track: "a", now: new Date("2027-01-01T00:00:00Z") });
+    const later = buildCalendar(SESSIONS, { ...OPTIONS, now: new Date("2027-01-01T00:00:00Z") });
     expect(events(later).map((event) => /UID:(.*)\r\n/.exec(unfold(event))?.[1])).toEqual(uids);
   });
 });

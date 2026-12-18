@@ -1,9 +1,6 @@
-// Builds an iCalendar (.ics) file of the schedule, for one track: the sessions both tracks share
-// plus that track's own. Times are Montréal wall-clock times, so the file carries the
-// America/Toronto zone's rules and every time names it; a calendar app then shows each session at
+// Builds an iCalendar (.ics) file of the schedule. Times are Montréal wall-clock times, so the file
+// carries the America/Toronto zone's rules and every time names it; a calendar app then shows each session at
 // the right local time wherever its owner is.
-
-export type Track = "a" | "b";
 
 /** One row of the schedule, as the page shows it. */
 export interface Session {
@@ -14,14 +11,11 @@ export interface Session {
   /** "09:00", or absent for a session the page gives only a start time. */
   end?: string;
   title: string;
-  /** Which track it belongs to, or "both" for a shared session. */
-  track: Track | "both";
   /** Held away from the venue (the group dinner), so it carries no location. */
   offsite?: boolean;
 }
 
 export interface CalendarOptions {
-  track: Track;
   /** Where every session but the off-site ones takes place. */
   location: string;
   /** The page the schedule comes from, linked from every event. */
@@ -30,10 +24,7 @@ export interface CalendarOptions {
   now: Date;
 }
 
-export const TRACK_NAMES: Record<Track, string> = {
-  a: "Track A (open hacking)",
-  b: "Track B (torch_brain training)",
-};
+export const CALENDAR_NAME = "Pre-COSYNE Brainhack 2027";
 
 /** A session the page gives no end time for is put down as this long. */
 export const DEFAULT_MINUTES = 60;
@@ -91,6 +82,15 @@ function localDateTime(date: string, time: string): string {
   return `${date.replace(/-/g, "")}T${time.replace(":", "")}00`;
 }
 
+/** The minutes from one time of day to a later one: 150 from "10:00" to "12:30". */
+export function minutesBetween(start: string, end: string): number {
+  const minutes = (time: string): number => {
+    const [hours, mins] = time.split(":").map(Number);
+    return hours * 60 + mins;
+  };
+  return minutes(end) - minutes(start);
+}
+
 /** A start time moved on by `minutes`, within the same day. */
 export function addMinutes(time: string, minutes: number): string {
   const [hours, mins] = time.split(":").map(Number);
@@ -112,27 +112,22 @@ function uid(session: Session): string {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
-  return `${session.date}-${session.start.replace(":", "")}-${session.track}-${slug}@pre-cosyne-brainhack.github.io`;
+  return `${session.date}-${session.start.replace(":", "")}-${slug}@pre-cosyne-brainhack.github.io`;
 }
 
-/** The sessions one track's attendees follow: the shared ones and their own, in schedule order. */
-export function sessionsFor(sessions: readonly Session[], track: Track): Session[] {
-  return sessions.filter((session) => session.track === "both" || session.track === track);
-}
-
-/** The .ics text of one track's schedule. */
-export function buildCalendar(sessions: readonly Session[], { track, location, url, now }: CalendarOptions): string {
+/** The .ics text of the schedule. */
+export function buildCalendar(sessions: readonly Session[], { location, url, now }: CalendarOptions): string {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
     "PRODID:-//Pre-COSYNE Brainhack//hackathon2027//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
-    `X-WR-CALNAME:${escapeText(`Pre-COSYNE Brainhack 2027 · ${TRACK_NAMES[track]}`)}`,
+    `X-WR-CALNAME:${escapeText(CALENDAR_NAME)}`,
     `X-WR-TIMEZONE:${TIME_ZONE}`,
     ...VTIMEZONE,
   ];
-  for (const session of sessionsFor(sessions, track)) {
+  for (const session of sessions) {
     const end = session.end ?? addMinutes(session.start, DEFAULT_MINUTES);
     lines.push(
       "BEGIN:VEVENT",
@@ -141,9 +136,7 @@ export function buildCalendar(sessions: readonly Session[], { track, location, u
       `DTSTART;TZID=${TIME_ZONE}:${localDateTime(session.date, session.start)}`,
       `DTEND;TZID=${TIME_ZONE}:${localDateTime(session.date, end)}`,
       `SUMMARY:${escapeText(session.title)}`,
-      `DESCRIPTION:${escapeText(
-        `Pre-COSYNE Brainhack 2027, ${session.track === "both" ? "both tracks" : TRACK_NAMES[track]}. The schedule is tentative; see ${url} for the latest.`,
-      )}`,
+      `DESCRIPTION:${escapeText(`${CALENDAR_NAME}. The schedule is tentative; see ${url} for the latest.`)}`,
       ...(session.offsite ? [] : [`LOCATION:${escapeText(location)}`]),
       `URL:${url}`,
       "END:VEVENT",
