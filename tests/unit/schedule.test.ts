@@ -69,6 +69,21 @@ describe("readSchedule, on hand-built markup", () => {
       </div>`;
     expect(readSchedule(root).map((session) => session.title)).toEqual(["Lunch"]);
   });
+
+  it("leaves a cell's decorative parts, such as its emoji, out of the title", () => {
+    const root = document.createElement("div");
+    root.innerHTML = `
+      <div class="day" data-date="2027-03-09">
+        <table><tbody>
+          <tr class="split">
+            <td>10:30–11:30</td>
+            <td><span aria-hidden="true">💻</span><strong>Hacking</strong></td>
+            <td class="optional"><span aria-hidden="true">🎤</span><strong>Getting started</strong></td>
+          </tr>
+        </tbody></table>
+      </div>`;
+    expect(readSchedule(root).map((session) => session.title)).toEqual(["Hacking", "Optional: Getting started"]);
+  });
 });
 
 describe("sizeScheduleRows", () => {
