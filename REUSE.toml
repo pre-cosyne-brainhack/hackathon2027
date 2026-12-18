@@ -27,6 +27,22 @@ precedence = "override"
 SPDX-FileCopyrightText = "The torch_brain authors"
 SPDX-License-Identifier = "Apache-2.0"
 
+# The branding scripts' geometry and the 2027 edition of the logo carry the DANDI logo's hat (from
+# pics/dandi-logo-square.svg in dandi/artwork) and the outline of the torch_brain logo's flame.
+[[annotations]]
+path = [
+  "docs/branding/geometry.yaml",
+  "src/assets/logo.svg",
+  "src/assets/logo-dark.svg",
+]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2026 The Pre-COSYNE Brainhack organizers",
+  "2018 Kitware",
+  "The torch_brain authors",
+]
+SPDX-License-Identifier = "MIT AND CC-BY-3.0 AND Apache-2.0"
+
 # The hotel map's metro stations, from the STM's open GTFS feed; the code around them stays MIT.
 [[annotations]]
 path = "src/lib/metro.ts"

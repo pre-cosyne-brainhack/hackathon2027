@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.9
+
+#### 🚀 Enhancement
+
+- Replaced the placeholder logo in every page's header and favicon with the 2027 edition of the organization logo, wearing the DANDI hat inside the torch_brain flame ([#2](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/2))
+
 ## 0.1.8
 
 #### 🚀 Enhancement

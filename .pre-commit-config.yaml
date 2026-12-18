@@ -44,7 +44,7 @@ repos:
     rev: v2.4.3
     hooks:
       - id: codespell
-        exclude: ^package-lock\.json$|\.svg$
+        exclude: ^package-lock\.json$|\.svg$|^LICENSES/
         # vitest's afterAll hook reads as "after all" to codespell.
         args: [--ignore-words-list=afterall]
 
