@@ -4,7 +4,7 @@
 
 #### 🐛 Bug Fix
 
-- Directed visitors from downtown and the Plateau to Beaubien station on the orange line, a short walk from Mila, instead of changing lines ([#21](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/21))
+- Directed visitors from downtown and the Plateau to Beaubien station on the orange line, a short walk from Mila, and updated hotel list ([#21](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/21))
 
 ## 0.1.9
 
