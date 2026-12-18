@@ -11,8 +11,8 @@ export interface PriceRange {
 }
 
 /**
- * How a hotel gets to Mila, whose metro station (De Castelnau) is on the blue line: on foot, by
- * the blue line directly, or from downtown, changing to the blue line at Jean-Talon.
+ * How a hotel gets to Mila: on foot, by the blue line to De Castelnau, or from downtown and the
+ * Plateau by the orange line to Beaubien.
  */
 export type HotelGroup = "walk" | "blue-line" | "downtown";
 
@@ -44,16 +44,6 @@ export const HOTELS: readonly Hotel[] = [
     lat: 45.53252,
     lon: -73.61322,
     price: { min: 100, max: 250 },
-  },
-  {
-    id: "maison-du-mile-end",
-    group: "walk",
-    name: "La Maison du Mile-End",
-    area: "Mile End · bed and breakfast",
-    address: "204 Rue Bernard Ouest",
-    lat: 45.52462,
-    lon: -73.60453,
-    price: { min: 60, max: 170 },
   },
   {
     id: "terrasse-royale",

@@ -1,5 +1,5 @@
 // The metro lines the hotel map draws, checked against what the page says about getting around:
-// Mila is a short walk from De Castelnau, the lines meet at Jean-Talon, and each hotel grouped by a
+// Mila is a short walk from De Castelnau and Beaubien, the lines meet at Jean-Talon, and each hotel grouped by a
 // line is near one of its stations.
 import { describe, expect, it } from "vitest";
 import { distanceKm } from "../../src/lib/geo";
@@ -27,10 +27,13 @@ describe("METRO_LINES", () => {
     expect(new Set(stations.map((stop) => stop.name)).size).toBe(count);
   });
 
-  it("puts Mila about a 10-minute walk from De Castelnau, on the blue line", () => {
-    const castelnau = station("blue", "De Castelnau");
-    expect(castelnau).toBeDefined();
-    expect(distanceKm(VENUE, castelnau as MetroStation)).toBeLessThan(1);
+  it.each([
+    ["De Castelnau", "blue", 1],
+    ["Beaubien", "orange", 1.25],
+  ] as const)("puts Mila a short walk from %s, on the %s line", (name, id, maxKm) => {
+    const stop = station(id, name);
+    expect(stop).toBeDefined();
+    expect(distanceKm(VENUE, stop as MetroStation)).toBeLessThan(maxKm);
   });
 
   it.each(["Jean-Talon", "Snowdon"])("meets the two lines at %s, at one place", (name) => {
