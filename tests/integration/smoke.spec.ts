@@ -51,7 +51,7 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
     await expect(page.locator('[data-hotel="laurence"]')).toHaveClass(/is-highlighted/);
 
     await page.locator('[data-hotel="westin"]').hover();
-    await expect(map.locator(".leaflet-tooltip").last()).toHaveText(/8\. Le Westin Montréal/);
+    await expect(map.locator(".leaflet-tooltip").last()).toHaveText(/7\. Le Westin Montréal/);
     await expect(page.locator('[data-hotel="laurence"]')).not.toHaveClass(/is-highlighted/);
   });
 
