@@ -1,7 +1,7 @@
-// The schedule's print and calendar buttons. The tables in index.html are the one source of the
-// schedule: the calendar files are read out of them when a button is pressed, so they always match
-// what the page shows.
-import { type Session, type Track, buildCalendar } from "../lib/calendar";
+// The schedule's print and calendar buttons, and its rows' heights. The tables in index.html are the
+// one source of the schedule: the calendar file is read out of them when its button is pressed, so
+// it always matches what the page shows.
+import { type Session, buildCalendar, minutesBetween } from "../lib/calendar";
 import type { AppElements } from "./elements";
 
 /** The class on <html> that has the print stylesheet print the schedule alone. */
@@ -15,33 +15,46 @@ const TIME = /^(\d{2}:\d{2})(?:\s*[–-]\s*(\d{2}:\d{2}))?$/;
 
 const text = (element: Element): string => element.textContent.replace(/\s+/g, " ").trim();
 
-/** The sessions in the schedule tables under `root`, in the order the page lists them. */
-export function readSchedule(root: ParentNode): Session[] {
-  const sessions: Session[] = [];
+/** Each timed row of the schedule tables under `root`, with its date and its time's parts. */
+function* timedRows(
+  root: ParentNode,
+): Generator<{ row: HTMLTableRowElement; date: string; start: string; end?: string }> {
   for (const day of root.querySelectorAll<HTMLElement>(".day[data-date]")) {
     // Present: the selector requires it.
     const date = day.dataset.date as string;
     for (const row of day.querySelectorAll<HTMLTableRowElement>("tbody tr")) {
-      const [timeCell, ...cells] = Array.from(row.cells);
-      const time = TIME.exec(text(timeCell));
+      const time = TIME.exec(text(row.cells[0]));
       if (!time) continue;
       const [, start, end] = time;
-      const offsite = row.hasAttribute("data-offsite");
-      for (const cell of cells) {
-        const track: Session["track"] = cell.classList.contains("track-a")
-          ? "a"
-          : cell.classList.contains("track-b")
-            ? "b"
-            : "both";
-        sessions.push({ date, start, ...(end ? { end } : {}), title: text(cell), track, offsite });
-      }
+      yield { row, date, start, ...(end ? { end } : {}) };
+    }
+  }
+}
+
+/** The sessions in the schedule tables under `root`, in the order the page lists them. */
+export function readSchedule(root: ParentNode): Session[] {
+  const sessions: Session[] = [];
+  for (const { row, date, start, end } of timedRows(root)) {
+    const offsite = row.hasAttribute("data-offsite");
+    for (const cell of Array.from(row.cells).slice(1)) {
+      // The optional column's heading says what its sessions are; a calendar event has to say so itself.
+      const title = cell.classList.contains("optional") ? `Optional: ${text(cell)}` : text(cell);
+      sessions.push({ date, start, ...(end ? { end } : {}), title, offsite });
     }
   }
   return sessions;
 }
 
-/** The file one track's calendar downloads as. */
-export const calendarFileName = (track: Track): string => `pre-cosyne-brainhack-2027-track-${track}.ics`;
+/** Gives each row with an end time its length in minutes, as `--minutes`, which the stylesheet turns
+ * into its height. */
+export function sizeScheduleRows(root: ParentNode): void {
+  for (const { row, start, end } of timedRows(root)) {
+    if (end) row.style.setProperty("--minutes", String(minutesBetween(start, end)));
+  }
+}
+
+/** The file the calendar downloads as. */
+export const CALENDAR_FILE_NAME = "pre-cosyne-brainhack-2027.ics";
 
 function download(contents: string, fileName: string): void {
   const url = URL.createObjectURL(new Blob([contents], { type: "text/calendar;charset=utf-8" }));
@@ -55,10 +68,11 @@ function download(contents: string, fileName: string): void {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/** Shows the schedule's buttons and wires them up. */
-export function initScheduleExport(
-  els: Pick<AppElements, "scheduleActions" | "schedulePrint" | "scheduleCalendars" | "schedule">,
+/** Sizes the schedule's rows, and shows its buttons and wires them up. */
+export function initSchedule(
+  els: Pick<AppElements, "scheduleActions" | "schedulePrint" | "scheduleCalendar" | "schedule">,
 ): void {
+  sizeScheduleRows(els.schedule);
   els.scheduleActions.hidden = false;
 
   els.schedulePrint.addEventListener("click", () => {
@@ -67,16 +81,12 @@ export function initScheduleExport(
   });
   window.addEventListener("afterprint", () => document.documentElement.classList.remove(PRINT_CLASS));
 
-  for (const button of els.scheduleCalendars) {
-    const track: Track = button.dataset.track === "b" ? "b" : "a";
-    button.addEventListener("click", () => {
-      const calendar = buildCalendar(readSchedule(els.schedule), {
-        track,
-        location: VENUE_ADDRESS,
-        url: SCHEDULE_URL,
-        now: new Date(),
-      });
-      download(calendar, calendarFileName(track));
+  els.scheduleCalendar.addEventListener("click", () => {
+    const calendar = buildCalendar(readSchedule(els.schedule), {
+      location: VENUE_ADDRESS,
+      url: SCHEDULE_URL,
+      now: new Date(),
     });
-  }
+    download(calendar, CALENDAR_FILE_NAME);
+  });
 }

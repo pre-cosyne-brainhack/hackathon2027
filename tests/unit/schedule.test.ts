@@ -1,13 +1,15 @@
 // @vitest-environment jsdom
 import { readIndexHtml } from "@brain-bbqs/test-utils/vitest";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { CALENDAR_NAME } from "../../src/lib/calendar";
 import {
+  CALENDAR_FILE_NAME,
   PRINT_CLASS,
   SCHEDULE_URL,
   VENUE_ADDRESS,
-  calendarFileName,
-  initScheduleExport,
+  initSchedule,
   readSchedule,
+  sizeScheduleRows,
 } from "../../src/ui/schedule";
 
 const page = (): Document => new DOMParser().parseFromString(readIndexHtml(), "text/html");
@@ -30,17 +32,16 @@ describe("readSchedule, on the real schedule", () => {
       start: "08:30",
       end: "09:00",
       title: "Breakfast and check-in",
-      track: "both",
       offsite: false,
     });
   });
 
-  it("reads the shared DataLad and STAMPED session, and a split row as one session per track", () => {
+  it("reads a split row as two sessions, naming the optional one so", () => {
     expect(sessions).toContainEqual(
-      expect.objectContaining({ track: "both", title: "Track your work: DataLad & the STAMPED principles" }),
+      expect.objectContaining({ title: "Track your work: DataLad & the STAMPED principles" }),
     );
-    const at1045 = sessions.filter((session) => session.date === "2027-03-09" && session.start === "10:45");
-    expect(at1045.map((session) => session.track)).toEqual(["a", "b"]);
+    const at1030 = sessions.filter((session) => session.date === "2027-03-09" && session.start === "10:30");
+    expect(at1030.map((session) => session.title)).toEqual(["Hacking", "Optional: Getting started with TorchBrain"]);
   });
 
   it("gives every session a time, and marks the group dinner off-site with no end time", () => {
@@ -50,10 +51,9 @@ describe("readSchedule, on the real schedule", () => {
     expect(dinner?.end).toBeUndefined();
   });
 
-  it("finds as many Track A sessions as Track B ones", () => {
-    const count = (track: string): number => sessions.filter((session) => session.track === track).length;
-    expect(count("a")).toBeGreaterThan(0);
-    expect(count("a")).toBe(count("b"));
+  it("lists the optional TorchBrain sessions, one on each day", () => {
+    const optional = sessions.filter((session) => session.title.startsWith("Optional: "));
+    expect(optional.map((session) => session.date)).toEqual(["2027-03-09", "2027-03-10"]);
   });
 });
 
@@ -64,14 +64,32 @@ describe("readSchedule, on hand-built markup", () => {
       <div class="day" data-date="2027-03-09">
         <table><tbody>
           <tr><td>To be announced</td><td colspan="2">Lightning talks</td></tr>
-          <tr class="both"><td>12:30–13:30</td><td colspan="2">Lunch</td></tr>
+          <tr><td>12:30–13:30</td><td colspan="2">Lunch</td></tr>
         </tbody></table>
       </div>`;
     expect(readSchedule(root).map((session) => session.title)).toEqual(["Lunch"]);
   });
 });
 
-describe("initScheduleExport", () => {
+describe("sizeScheduleRows", () => {
+  it("gives each row with an end time its length in minutes, and leaves the rest alone", () => {
+    const root = document.createElement("div");
+    root.innerHTML = `
+      <div class="day" data-date="2027-03-10">
+        <table><tbody>
+          <tr><td>09:00–09:15</td><td>Morning stand-up</td></tr>
+          <tr><td>10:00–12:30</td><td>Hacking</td></tr>
+          <tr><td>18:30</td><td>Group dinner</td></tr>
+          <tr><td>To be announced</td><td>Lightning talks</td></tr>
+        </tbody></table>
+      </div>`;
+    sizeScheduleRows(root);
+    const minutes = Array.from(root.querySelectorAll("tr"), (row) => row.style.getPropertyValue("--minutes"));
+    expect(minutes).toEqual(["15", "150", "", ""]);
+  });
+});
+
+describe("initSchedule", () => {
   afterEach(() => {
     vi.restoreAllMocks();
     document.body.replaceChildren();
@@ -86,15 +104,17 @@ describe("initScheduleExport", () => {
       schedule: el("schedule"),
       scheduleActions: el<HTMLDivElement>("schedule-actions"),
       schedulePrint: el<HTMLButtonElement>("schedule-print"),
-      scheduleCalendars: [el<HTMLButtonElement>("schedule-calendar-a"), el<HTMLButtonElement>("schedule-calendar-b")],
+      scheduleCalendar: el<HTMLButtonElement>("schedule-calendar"),
     };
-    initScheduleExport(els);
+    initSchedule(els);
     return els;
   }
 
-  it("shows the buttons", () => {
+  it("shows the buttons and sizes the rows", () => {
     const els = build();
     expect(els.scheduleActions.hidden).toBe(false);
+    const rows = els.schedule.querySelectorAll<HTMLTableRowElement>(".day[data-date] tbody tr");
+    expect(rows[0].style.getPropertyValue("--minutes")).toBe("30");
   });
 
   it("prints the schedule alone, and goes back to the whole page afterwards", () => {
@@ -108,7 +128,7 @@ describe("initScheduleExport", () => {
     expect(document.documentElement.classList.contains(PRINT_CLASS)).toBe(false);
   });
 
-  it.each(["a", "b"] as const)("downloads Track %s's calendar, built from the schedule", async (track) => {
+  it("downloads the calendar, built from the schedule", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout"] });
     const blobs: Blob[] = [];
     const create = vi.fn((blob: Blob) => {
@@ -123,15 +143,17 @@ describe("initScheduleExport", () => {
     });
 
     const els = build();
-    els.scheduleCalendars[track === "a" ? 0 : 1].click();
+    els.scheduleCalendar.click();
 
     expect(clicked).toHaveLength(1);
-    expect(clicked[0].download).toBe(calendarFileName(track));
+    expect(clicked[0].download).toBe(CALENDAR_FILE_NAME);
     expect(clicked[0].getAttribute("href")).toBe("blob:calendar");
     expect(clicked[0].isConnected).toBe(false);
     const calendar = await readBlob(blobs[0]);
     expect(blobs[0].type).toBe("text/calendar;charset=utf-8");
-    expect(calendar).toContain(track === "a" ? "Track A (open hacking)" : "Track B (TorchBrain training)");
+    expect(calendar.replace(/\r\n /g, "")).toContain(`X-WR-CALNAME:${CALENDAR_NAME}`);
+    const events = calendar.split("BEGIN:VEVENT").length - 1;
+    expect(events).toBe(readSchedule(els.schedule).length);
     expect(calendar.replace(/\r\n /g, "")).toContain(`URL:${SCHEDULE_URL}`);
     expect(calendar.replace(/\r\n /g, "")).toContain(VENUE_ADDRESS.replace(/,/g, "\\,"));
 

@@ -99,25 +99,20 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
     await expect(page).toHaveURL(/\/#stay$/);
   });
 
-  for (const track of ["a", "b"] as const) {
-    test(`downloads Track ${track.toUpperCase()}'s schedule as a calendar file`, async ({ page }) => {
-      await page.goto("/#schedule");
-      const [download] = await Promise.all([
-        page.waitForEvent("download"),
-        page.locator(`#schedule-calendar-${track}`).click(),
-      ]);
-      expect(download.suggestedFilename()).toBe(`pre-cosyne-brainhack-2027-track-${track}.ics`);
-      const stream = await download.createReadStream();
-      const chunks: Buffer[] = [];
-      for await (const chunk of stream) chunks.push(chunk as Buffer);
-      const calendar = Buffer.concat(chunks).toString("utf-8");
-      expect(calendar.startsWith("BEGIN:VCALENDAR\r\n")).toBe(true);
-      expect(calendar).toContain("DTSTART;TZID=America/Toronto:20270309T083000");
-      const events = calendar.split("BEGIN:VEVENT").length - 1;
-      const rows = await page.locator(`#schedule td[colspan], #schedule td.track-${track}`).count();
-      expect(events).toBe(rows);
-    });
-  }
+  test("downloads the schedule as a calendar file", async ({ page }) => {
+    await page.goto("/#schedule");
+    const [download] = await Promise.all([page.waitForEvent("download"), page.locator("#schedule-calendar").click()]);
+    expect(download.suggestedFilename()).toBe("pre-cosyne-brainhack-2027.ics");
+    const stream = await download.createReadStream();
+    const chunks: Buffer[] = [];
+    for await (const chunk of stream) chunks.push(chunk as Buffer);
+    const calendar = Buffer.concat(chunks).toString("utf-8");
+    expect(calendar.startsWith("BEGIN:VCALENDAR\r\n")).toBe(true);
+    expect(calendar).toContain("DTSTART;TZID=America/Toronto:20270309T083000");
+    const events = calendar.split("BEGIN:VEVENT").length - 1;
+    const sessions = await page.locator("#schedule .day[data-date] tbody td:not(:first-child)").count();
+    expect(events).toBe(sessions);
+  });
 
   test("prints the schedule alone from its print button", async ({ page }) => {
     await page.goto("/#schedule");
@@ -231,13 +226,26 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
     await expect(page.locator("#apply-cta")).toHaveText("Applications open soon");
   });
 
-  test("stacks the schedule's tracks on a phone, naming each one", async ({ page }) => {
+  for (const width of [1280, 390]) {
+    test(`draws a long session taller than a short one at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("/#schedule");
+      const day2 = page.locator('.day[data-date="2027-03-10"] tbody tr');
+      const height = async (time: string): Promise<number> =>
+        (await day2.filter({ hasText: time }).locator("td").last().boundingBox())?.height ?? 0;
+      const standUp = await height("09:00–09:15");
+      const hacking = await height("10:00–12:30");
+      expect(hacking).toBeGreaterThan(2 * standUp);
+    });
+  }
+
+  test("labels an optional session on a phone, where the column headings are hidden", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/#schedule");
-    const firstTrackB = page.locator("td.track-b").first();
-    await expect(firstTrackB).toBeVisible();
-    const label = await firstTrackB.evaluate((cell) => getComputedStyle(cell, "::before").content);
-    expect(label).toBe('"Track B"');
+    const optional = page.locator("td.optional").first();
+    await expect(optional).toBeVisible();
+    const label = await optional.evaluate((cell) => getComputedStyle(cell, "::before").content);
+    expect(label).toBe('"Optional · TorchBrain"');
   });
 
   for (const path of ["/", "/faq/", "/code-of-conduct/"]) {
