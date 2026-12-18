@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.11
+
+#### 🚀 Enhancement
+
+- Added the TorchBrain logo to its project card and schedule columns, and an emoji for each kind of session in the schedule ([#22](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/22))
+
 ## 0.1.10
 
 #### 🐛 Bug Fix

@@ -15,6 +15,13 @@ const TIME = /^(\d{2}:\d{2})(?:\s*[–-]\s*(\d{2}:\d{2}))?$/;
 
 const text = (element: Element): string => element.textContent.replace(/\s+/g, " ").trim();
 
+/** A cell's text without its decorative parts, such as the session emoji. */
+function titleText(cell: Element): string {
+  const copy = cell.cloneNode(true) as Element;
+  for (const hidden of copy.querySelectorAll('[aria-hidden="true"]')) hidden.remove();
+  return text(copy);
+}
+
 /** Each timed row of the schedule tables under `root`, with its date and its time's parts. */
 function* timedRows(
   root: ParentNode,
@@ -38,7 +45,7 @@ export function readSchedule(root: ParentNode): Session[] {
     const offsite = row.hasAttribute("data-offsite");
     for (const cell of Array.from(row.cells).slice(1)) {
       // The optional column's heading says what its sessions are; a calendar event has to say so itself.
-      const title = cell.classList.contains("optional") ? `Optional: ${text(cell)}` : text(cell);
+      const title = cell.classList.contains("optional") ? `Optional: ${titleText(cell)}` : titleText(cell);
       sessions.push({ date, start, ...(end ? { end } : {}), title, offsite });
     }
   }
