@@ -1,15 +1,37 @@
 """Draws the DANDI and torch_brain edition of the logo: the organization logo inside the torch_brain flame, wearing the DANDI hat.
 
-Usage: python make_logo_dandi_torchbrain.py    (needs shapely and pyyaml)
+The organization logo itself is drawn in the organization site's repository; this reads its light and dark SVGs,
+from that repository's main branch by default, or from a local checkout's branding/ folder given as the one argument.
+
+Usage: python make_logo_dandi_torchbrain.py [path/to/pre-cosyne-brainhack.github.io/branding]    (needs pyyaml)
 """
 
+import sys
+import urllib.request
 from pathlib import Path
 
-from make_logo import DARK, GEOMETRY, LIGHT, brain, n
+import yaml
 
 HERE = Path(__file__).parent
+GEOMETRY = yaml.safe_load((HERE / "geometry.yaml").read_text())
 FLAME = GEOMETRY["flame"]
 HAT = GEOMETRY["hat"]
+ORGANIZATION_LOGOS = "https://raw.githubusercontent.com/pre-cosyne-brainhack/pre-cosyne-brainhack.github.io/main/branding"
+
+
+def n(value):
+    """A coordinate, trimmed to two decimals."""
+    return f"{value:.2f}".rstrip("0").rstrip(".")
+
+
+def brain(name, source):
+    """The organization logo's drawing: the inside of its SVG, after the title."""
+    if source.startswith("https://"):
+        with urllib.request.urlopen(f"{source}/{name}") as response:
+            text = response.read().decode()
+    else:
+        text = (Path(source) / name).read_text()
+    return text.split("</title>", 1)[1].rsplit("</svg>", 1)[0]
 
 # Where the brain sits in the flame, and the hat on the brain (position, tilt in degrees, scale).
 BRAIN_AT = (21.0, 21.0, 0.67)
@@ -49,9 +71,9 @@ def hat(halo):
     )
 
 
-def edition(theme, halo):
+def edition(drawing, halo):
     x, y, scale = BRAIN_AT
-    return flame() + f'<g transform="translate({x} {y}) scale({scale})">{brain(theme)}</g>' + hat(halo)
+    return flame() + f'<g transform="translate({x} {y}) scale({scale})">{drawing}</g>' + hat(halo)
 
 
 def svg(inner):
@@ -62,8 +84,9 @@ def svg(inner):
 
 
 def main():
-    (HERE / "logo-dandi-torchbrain.svg").write_text(svg(edition(LIGHT, "#F4F0E6")))
-    (HERE / "logo-dandi-torchbrain-dark.svg").write_text(svg(edition(DARK, "#EAF0F8")))
+    source = sys.argv[1] if len(sys.argv) > 1 else ORGANIZATION_LOGOS
+    (HERE / "logo-dandi-torchbrain.svg").write_text(svg(edition(brain("logo.svg", source), "#F4F0E6")))
+    (HERE / "logo-dandi-torchbrain-dark.svg").write_text(svg(edition(brain("logo-dark.svg", source), "#EAF0F8")))
 
 
 if __name__ == "__main__":

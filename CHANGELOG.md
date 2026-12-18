@@ -4,7 +4,7 @@
 
 #### 🏠 Internal
 
-- Added the organization logo, its DANDI and torch_brain edition, the scripts that draw them from a YAML geometry file and an artistic statement, under `docs/branding` ([#2](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/2))
+- Added the 2027 edition of the organization logo, with the DANDI hat and torch_brain flame, and the script that draws it, under `docs/branding` ([#2](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/2))
 
 ## 0.1.8
 
