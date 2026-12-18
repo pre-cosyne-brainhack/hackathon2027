@@ -4,7 +4,7 @@
 
 #### 🚀 Enhancement
 
-- Opened applications, linking the Apply button to the application form, and removed the mailing list signup ([#23](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/23))
+- Opened applications with a large Apply now button heading the Apply section, and removed the mailing list signup ([#23](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/23))
 
 ## 0.1.11
 
