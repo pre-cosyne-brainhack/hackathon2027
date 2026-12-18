@@ -14,7 +14,9 @@ describe("applyState", () => {
     expect(state.status.join(" ")).toMatch(/open/i);
   });
 
-  it("ships with applications closed until the form is announced", () => {
-    expect(APPLICATION_URL).toBe(null);
+  it("ships with applications open, on the announced form", () => {
+    expect(APPLICATION_URL).toBe(
+      "https://docs.google.com/forms/d/e/1FAIpQLSdP4zEL8aSW6fsesEl6ppULgQ_p0eRcb80yjy1MruHx60aSMg/viewform?usp=dialog",
+    );
   });
 });

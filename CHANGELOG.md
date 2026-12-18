@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.12
+
+#### 🚀 Enhancement
+
+- Opened applications with a large Apply now button and the January deadlines, and removed the mailing list signup ([#23](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/23))
+
 ## 0.1.11
 
 #### 🚀 Enhancement

@@ -39,6 +39,7 @@
   --cta: #4f46e5;
   --cta-hover: #4338ca;
   --cta-text: #ffffff;
+  --cta-glow: rgb(79 70 229 / 0.35);
 
   /* Map tiles are drawn light; the dark theme dims and inverts them rather than glaring. */
   --map-filter: none;
@@ -58,6 +59,7 @@
     --map-pin-walk: #4ade80;
     --map-pin-blue-line: #38bdf8;
     --map-pin-downtown: #fb923c;
+    --cta-glow: rgb(129 140 248 / 0.45);
   }
 }
 
@@ -69,6 +71,7 @@
   --map-pin-walk: #4ade80;
   --map-pin-blue-line: #38bdf8;
   --map-pin-downtown: #fb923c;
+  --cta-glow: rgb(129 140 248 / 0.45);
 }
 
 html {
@@ -1094,12 +1097,29 @@ main {
   font-size: 1.1rem;
   font-weight: 700;
 }
-.apply-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
+/* The section's heading is its call to action, drawn as the page's largest button. */
+.card > h2.apply-heading {
+  margin-bottom: 1.25rem;
+}
+.apply-heading .cta {
+  min-height: 3.75rem;
+  padding: 0.9rem 2.75rem;
+  font-size: 1.6rem;
+  letter-spacing: 0.01em;
+  box-shadow: 0 0.5rem 1.5rem var(--cta-glow);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+.apply-heading .cta-primary:hover {
+  box-shadow: 0 0.75rem 2rem var(--cta-glow);
+  transform: translateY(-2px);
+}
+.apply-heading .cta[aria-disabled="true"] {
+  box-shadow: none;
+  font-size: 1.25rem;
 }
 
 /* ------------------------------------------------------------------------------------------ */
@@ -1341,5 +1361,8 @@ details > p {
   .cta,
   .hotel {
     transition: none;
+  }
+  .apply-heading .cta-primary:hover {
+    transform: none;
   }
 }
