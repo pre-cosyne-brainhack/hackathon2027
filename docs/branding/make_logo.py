@@ -134,7 +134,7 @@ def tiles(free, pitch, theme):
     return out
 
 
-def brain(theme, fold_width=2.0, glyph_weight=1.1, pitch=5.6):
+def brain(theme, fold_width=2.0, glyph_weight=1.1, pitch=7.0):
     """The logo's drawing, as SVG elements on a 100 x 100 canvas.
 
     The tile pitch is picked to leave the fewest slivers between the tiles' joints and the folds.
