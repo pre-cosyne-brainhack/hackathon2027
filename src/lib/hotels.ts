@@ -11,8 +11,8 @@ export interface PriceRange {
 }
 
 /**
- * How a hotel gets to Mila, whose metro station (De Castelnau) is on the blue line: on foot, by
- * the blue line directly, or from downtown, changing to the blue line at Jean-Talon.
+ * How a hotel gets to Mila: on foot, by the blue line to De Castelnau, or from downtown and the
+ * Plateau by the orange line to Beaubien.
  */
 export type HotelGroup = "walk" | "blue-line" | "downtown";
 

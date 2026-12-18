@@ -1,5 +1,5 @@
 // The two metro lines the hotel map draws: the blue line, which stops at De Castelnau near Mila, and
-// the orange line, which serves downtown and meets the blue line at Jean-Talon. Each is its stations
+// the orange line, which serves downtown and stops at Beaubien, also near Mila. Each is its stations
 // in order, end to end, from the STM's GTFS feed (feed_version 20261111085000_27J, valid to March 21,
 // 2027: the stations of shapes 5_1763 and 2_237, at their parent stations' coordinates), so the map
 // joins them in straight lines rather than tracing the tunnels.
