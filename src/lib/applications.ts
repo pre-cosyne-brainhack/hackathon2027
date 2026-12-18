@@ -2,7 +2,8 @@
 // APPLICATION_URL, so it reads correctly before (or without) any script: keep the two in step.
 
 /** The application form, or null while applications are closed. */
-export const APPLICATION_URL: string | null = "https://forms.gle/uwg3oxmeos5b6nnv7";
+export const APPLICATION_URL: string | null =
+  "https://docs.google.com/forms/d/e/1FAIpQLSdP4zEL8aSW6fsesEl6ppULgQ_p0eRcb80yjy1MruHx60aSMg/viewform?usp=dialog";
 
 /** What the Apply section shows. */
 export interface ApplyState {
@@ -26,6 +27,6 @@ export function applyState(url: string | null): ApplyState {
   return {
     href: url,
     label: "Apply now",
-    status: ["Applications are open.", "Space is limited, so apply early."],
+    status: ["Applications are open.", "Apply by January 10, 2027 for priority review."],
   };
 }

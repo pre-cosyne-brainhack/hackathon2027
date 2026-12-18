@@ -210,7 +210,10 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
     await page.goto("/");
     const cta = page.locator("#apply-cta");
     await expect(cta).toHaveText("Apply now");
-    await expect(cta).toHaveAttribute("href", "https://forms.gle/uwg3oxmeos5b6nnv7");
+    await expect(cta).toHaveAttribute(
+      "href",
+      "https://docs.google.com/forms/d/e/1FAIpQLSdP4zEL8aSW6fsesEl6ppULgQ_p0eRcb80yjy1MruHx60aSMg/viewform?usp=dialog",
+    );
     await expect(cta).not.toHaveAttribute("aria-disabled");
   });
 
@@ -223,7 +226,10 @@ test.describe("Pre-COSYNE Brainhack 2027 site", () => {
 
   test("boots for real when ?test names nothing to fake", async ({ page }) => {
     await page.goto("/?test");
-    await expect(page.locator("#apply-cta")).toHaveAttribute("href", "https://forms.gle/uwg3oxmeos5b6nnv7");
+    await expect(page.locator("#apply-cta")).toHaveAttribute(
+      "href",
+      "https://docs.google.com/forms/d/e/1FAIpQLSdP4zEL8aSW6fsesEl6ppULgQ_p0eRcb80yjy1MruHx60aSMg/viewform?usp=dialog",
+    );
   });
 
   for (const width of [1280, 390]) {

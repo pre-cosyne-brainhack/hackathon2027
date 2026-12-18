@@ -26,7 +26,7 @@ describe("renderApply", () => {
     expect(els.applyLink.getAttribute("href")).toBe("https://forms.example/apply");
     expect(els.applyLink.hasAttribute("aria-disabled")).toBe(false);
     expect(els.applyLink.textContent).toBe("Apply now");
-    expect(els.applyStatus.innerHTML).toBe("Applications are open.<br>Space is limited, so apply early.");
+    expect(els.applyStatus.innerHTML).toBe("Applications are open.<br>Apply by January 10, 2027 for priority review.");
 
     renderApply(els, CLOSED_STATE);
     expect(els.applyLink.hasAttribute("href")).toBe(false);

@@ -15,6 +15,8 @@ describe("applyState", () => {
   });
 
   it("ships with applications open, on the announced form", () => {
-    expect(APPLICATION_URL).toBe("https://forms.gle/uwg3oxmeos5b6nnv7");
+    expect(APPLICATION_URL).toBe(
+      "https://docs.google.com/forms/d/e/1FAIpQLSdP4zEL8aSW6fsesEl6ppULgQ_p0eRcb80yjy1MruHx60aSMg/viewform?usp=dialog",
+    );
   });
 });
