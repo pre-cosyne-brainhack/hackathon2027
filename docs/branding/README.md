@@ -3,10 +3,12 @@
 The 2027 edition of the Pre-COSYNE Brainhack logo, and the script that draws it.
 The organization logo it is built on, its artistic statement and the script that draws it live in the organization site's repository, under [`branding/`](https://github.com/pre-cosyne-brainhack/pre-cosyne-brainhack.github.io/tree/main/branding).
 
-| File                             | What it is                                                                                   |
-| -------------------------------- | -------------------------------------------------------------------------------------------- |
-| `logo-dandi-torchbrain.svg`      | The 2027 edition: the organization logo inside the torch_brain flame, wearing the DANDI hat. |
-| `logo-dandi-torchbrain-dark.svg` | The same, for dark backgrounds.                                                              |
+The script writes the two versions straight into the site's assets, where every page's header and favicon use them:
+
+| File                       | What it is                                                                                   |
+| -------------------------- | -------------------------------------------------------------------------------------------- |
+| `src/assets/logo.svg`      | The 2027 edition: the organization logo inside the torch_brain flame, wearing the DANDI hat. |
+| `src/assets/logo-dark.svg` | The same, for dark backgrounds.                                                              |
 
 ## Artistic statement
 

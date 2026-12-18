@@ -13,6 +13,7 @@ from pathlib import Path
 import yaml
 
 HERE = Path(__file__).parent
+ASSETS = HERE.parent.parent / "src" / "assets"
 GEOMETRY = yaml.safe_load((HERE / "geometry.yaml").read_text())
 FLAME = GEOMETRY["flame"]
 HAT = GEOMETRY["hat"]
@@ -85,8 +86,8 @@ def svg(inner):
 
 def main():
     source = sys.argv[1] if len(sys.argv) > 1 else ORGANIZATION_LOGOS
-    (HERE / "logo-dandi-torchbrain.svg").write_text(svg(edition(brain("logo.svg", source), "#F4F0E6")))
-    (HERE / "logo-dandi-torchbrain-dark.svg").write_text(svg(edition(brain("logo-dark.svg", source), "#EAF0F8")))
+    (ASSETS / "logo.svg").write_text(svg(edition(brain("logo.svg", source), "#F4F0E6")))
+    (ASSETS / "logo-dark.svg").write_text(svg(edition(brain("logo-dark.svg", source), "#EAF0F8")))
 
 
 if __name__ == "__main__":

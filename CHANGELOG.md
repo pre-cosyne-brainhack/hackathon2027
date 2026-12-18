@@ -2,9 +2,9 @@
 
 ## 0.1.9
 
-#### 🏠 Internal
+#### 🚀 Enhancement
 
-- Added the 2027 edition of the organization logo, with the DANDI hat and torch_brain flame, and the script that draws it, under `docs/branding` ([#2](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/2))
+- Replaced the placeholder logo in every page's header and favicon with the 2027 edition of the organization logo, wearing the DANDI hat inside the torch_brain flame ([#2](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/2))
 
 ## 0.1.8
 

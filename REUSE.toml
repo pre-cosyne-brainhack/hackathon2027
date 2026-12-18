@@ -32,8 +32,8 @@ SPDX-License-Identifier = "Apache-2.0"
 [[annotations]]
 path = [
   "docs/branding/geometry.yaml",
-  "docs/branding/logo-dandi-torchbrain.svg",
-  "docs/branding/logo-dandi-torchbrain-dark.svg",
+  "src/assets/logo.svg",
+  "src/assets/logo-dark.svg",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = [
