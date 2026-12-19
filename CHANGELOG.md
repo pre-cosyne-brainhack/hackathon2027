@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.13
+
+#### 🚀 Enhancement
+
+- Removed the FAQ question about prizes ([#24](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/24))
+
 ## 0.1.12
 
 #### 🚀 Enhancement
