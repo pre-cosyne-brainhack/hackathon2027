@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.14
+
+#### 🚀 Enhancement
+
+- Removed the links from the hacking bullets in the at-a-glance cards ([#25](https://github.com/pre-cosyne-brainhack/hackathon2027/pull/25))
+
 ## 0.1.13
 
 #### 🚀 Enhancement
